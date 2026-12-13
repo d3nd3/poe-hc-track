@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T21:30:01Z",
+    "generatedAt": "2026-12-13T22:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 14 Warrior. 11 levels ahead.",
+      "quip": "Level 14 Warrior. 9 levels ahead.",
       "notes": "poe.ninja sheet: Level 14 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (14). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -491,16 +491,16 @@
       "status": "alive",
       "class": "Shadow",
       "ascendancy": null,
-      "level": 3,
+      "level": 5,
       "createdAt": "2026-12-13T21:10:48Z",
-      "lastSeen": "2026-12-13T21:29:21Z",
-      "lastSeenNote": "Clearfell",
-      "currentArea": "Clearfell",
+      "lastSeen": "2026-12-13T21:56:25Z",
+      "lastSeenNote": "Act 1, area 4",
+      "currentArea": "Act 1, area 4",
       "act": 1,
       "deaths": 4,
       "attempts": 5,
-      "timeToLevelHours": 0.309,
-      "levelsPerHour": 6.47,
+      "timeToLevelHours": 0.76,
+      "levelsPerHour": 5.26,
       "rank": null,
       "xp": null,
       "build": [
@@ -511,8 +511,8 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 3. 4 deaths this league.",
-      "notes": "Alive and level 3, last seen in Clearfell. The rival is 11 level(s) ahead.",
+      "quip": "Level 5. 4 deaths this league.",
+      "notes": "Alive and level 5, last seen in Act 1, area 4. The rival is 9 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-13T21:10:48Z",
@@ -525,12 +525,20 @@
         {
           "t": "2026-12-13T21:29:21Z",
           "level": 3
+        },
+        {
+          "t": "2026-12-13T21:43:55Z",
+          "level": 4
+        },
+        {
+          "t": "2026-12-13T21:56:25Z",
+          "level": 5
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Clearfell Encampment",
-        "currentArea": "Clearfell",
+        "furthestArea": "Act 1, area 4",
+        "currentArea": "Act 1, area 4",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -545,17 +553,17 @@
           {
             "label": "Encampment",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 3",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": false,
-            "current": false
+            "done": true,
+            "current": true
           },
           {
             "label": "Area 5",
@@ -569,7 +577,7 @@
           }
         ]
       },
-      "wallClockHours": 0.309
+      "wallClockHours": 0.76
     }
   ],
   "graveyard": {
@@ -630,10 +638,10 @@
     "current": {
       "name": "hidden_from_sight",
       "class": "Shadow",
-      "level": 3,
+      "level": 5,
       "createdAt": "2026-12-13T21:10:48Z",
       "status": "alive",
-      "note": "Alive. Level 3."
+      "note": "Alive. Level 5."
     }
   },
   "ladder": {
