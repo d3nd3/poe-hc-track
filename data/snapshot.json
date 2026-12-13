@@ -4,13 +4,13 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T17:30:01Z",
+    "generatedAt": "2026-12-13T18:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
-    "tagline": "Two exiles. One ladder. No second chances.",
-    "subtitle": "A highly unofficial survival ledger for two hardcore exiles who have absolutely nothing to prove. Probably.",
+    "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
+    "subtitle": "Levels, deaths, builds, skill groups, and equipment for two Hardcore SSF characters.",
     "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's class, stats, skills, equipped items, and league character list come from his public poe.ninja character model (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
-    "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, no cookies, no tracking. Death predictions are ceremonial guesswork, not financial advice or a real betting pool.",
+    "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, cookies, or tracking.",
     "autoSync": {
       "enabled": true,
       "intervalMinutes": 30
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 12 Warrior. 1 level ahead and radiating confidence.",
+      "quip": "Level 12 Warrior. 1 level ahead.",
       "notes": "poe.ninja sheet: Level 12 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (12). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -430,7 +430,59 @@
         ],
         "pob": "eNrtPWl32ziSn1u_gs_7Zr8kbfM-ss7Mk-Vz2k68kpPs7Jd-IAFKHPNQ87Cj7jf_fQsAT4mUQCfd492d_uCmgKpCoapQBwAyp3_5GoXSE0mzIInfHynH8pFEYi_BQbx8f_Tp4fJH--gvf56c3qN89dE_K4KQ9qh_nvxwyn5IKPNIjGchyrIPKCLvjz4kMTmSvBVKkZeT9JY8kXBa5MldgqHXR2FGuxv4LyhNgyQ9kkIKCSyoR1KEgniReI8kv0qTYv3-SDuScpQuSf654lT-WTmSngLyzOk-zC8ujoCrH07vQ7Qh6SJHuZTBn_dHU5gdWpJzFMFfwEFhQegwx5ZiOartmEcnexHPijTLx2Mv1oTgGkE-tq0hyPuUXPg-8fLgiczSIJ-tUOw1YxnHhjGE2gOuHFuWuQ_-rgjzYB0GJK1x1CH46x3y2iDsQ5Kj8Px-0XAC1mTqhmMrjnEAK8kbSQ1Bfgny1VkIQh09xs0yDnLSRpOPZVmVZUtXVFs1dM3S9426i8-GNU3ZMGVbVo19yPdJkCXxi-XyMq5nRRjCOu0gD8HOSUbSJ5QHXS4H4WdJ5AZxjxoOy-MOxWiWZI2yFXMf6D1JwbnkHQz5AMKCeAn4o84g2rGjCozTjz044G3gE3HIUXMpEcZy87J5XCxE4UYTfhlDEBFGQI4SbIkwhps5-H0xyEVShIKQeeN7TXN4Yf7SBlSVIcBz8rWGsvZQE4K7iXMhYm04RR9m7SmhnuWwTB7SwC1yIgBIPePF9X0NqavWsS3LpqMZmqPZg2F2tckCD4V36GsQFRGEtgf0SBrOdN0eXlzLVR6DQx3C1dRBCVwGKRlCU609XjbEg6PJw2grlGSDeI497AaD-BrFeOp5BSRum1amM-g6z1H6GJMsEw0xEDKEMRbrAFKVhov9cJ_itBxhPEbpPxpEea-PbQlzzxDEe0eBb2JPzHP3TGAPfYoxBxdG81M3JKIoL57znCxJXA7YWIZ1bOxDuiXEW12BWc1Re1VDMmvaB_GmUVLEOVvpYgJkWOdguh1no-yL-q38QNurSQospEkK2GeKw_S7GCPUQhH71WIc7x1tQC0HUUZppMYS18hFTNLlZrEKSIgF4kobvBLBDK0FMJlK2-hCqu2O1yd3IdSR0t9BHaWFHWxxbdA8SSybGikMmk2Nld8TytpMD1egXLUcXEyrTwiTrQJ32KgJFJ-jMO7T5O-0rA_HocE0wnA8xgtHOyd-SNESapOQ4ghjiA4wTcFomzRWt_fHTQ7eVp9uHErp-O7MnODC69j3IGK933IWJt7j1kxU8yAaE_g43GmeI-_xPMHLcWodhdFlcFGs1xBb6HIQJUCzVcjWglYV86MhAP0R1nLb_-7Na7cH0IzD0MID1Ln69iiqIYgiPheabG8NIwIsPECtzjvwlRGkBmxT8S5p7ysOb23c07wCtD5HOCiyO5LD72ZRDeq0CEOhfSAGuLVBNchK8gxTXtEt3GwcNNQyjecfZCUl8a8bYfodcKEBLmIMsRNkKTzGNkbfMGeF72f88SGIILxk2TnKkYTLovkzSgMU5woN1NuNKmvMCEq91S3Y1Puj9q9LFIYuuBtopfRPT9hmPX2aodDL2JA38brIpZhtwkdB5v3sAjt0Nx0I5Snb_7-4vLyYPdx8vigZbqNkj0EY_hwXkUs3kvn_m6kteEiRvCQM0TojuN76D-BxQXEXhEYRGKxwMw79_uhzQJ5Z5znJURBmQtSgzq2259u0GJ2mT4QSJDReGlD1tgldRGtqkART9YqxxDa0d5jhnNC0h6pbTFL8FKFNigeSGcpylkSKUJmxWrpNhLaITeUmWqNwS7Rlm7CqHzZrwoW3K5Qc-jII_IEfeOICbh1MdGRTbV-I0GCHCV183iSCzLf1u9hlm5BU2ZHCllR5m5B9EQ9tuti8SQS5LkK6BOrmJAbpClG6CMk0CGlg2tLshyRmxg5epAYQIXgHfogHvS2CH_MVSaseEUqwSviGYrazeqp2IVmxLZ-OmGiL0FzYHkMblbWIrfpgZ8WWbUJq6dTSHVfW7hH0iFsk5kUceKxZBL_KjjoUWJugGsvioaNC3iYkiap27AihbBRaaMxlT5-SAO96m-3ObybIKorvwBctGb4DmboyFKJ1GaLscWu1lW2D6Hla7MH-BMVskG--jQhdr99GgS7bb6NAc8BICHu-k8bM9yYvDWadmW4PvCTZi_HrLPbFFHiu_WJ0VgoIhw6wWFrw9MWOuuvbaC3yIq630QQmdYArAd8hTosH2lET5eu_PCXadW2849sJQRpwLZpvDlKqi-FrgkJ6ryIJv43g9jGZgAoGadHtzGKNYlxR-zgmyx-WXpJnQJRVb-d02zT7Ji4h_EebFp3Tk6ocPJ0lsR8sJcRvIbEfC5LTIpONV7ewAXhjVQ-6oAmC4ooDXh6eBxk9m7q4vqcp5ce4Fdr24tGD-YBye0YIzUNBsGDU4WYMKi1uXoLHxMNKALoPOhZxtoJqpqoeRuDxtH8U3idQOKtVN_3TLIv6-qLXB4JSd0NHY8VtVawrIlhzlJKP6ac4-KUghyjUXJe2zSkCYpZPvVxSZtCb-nTrlAQpGocLgWSTr5I0_gmUI93E0sOKSHdNIilK5-NyhSIJYnqSzmBphSRC2TgSKk3FSSYlvnROMohaC-CCpKzhCqXFIxSm0mKVBjEZRVeb_ooepbNkCRaBlrh4HIf9V9AQioN_R-sk-48MZuitghilQRGdhch7_Dt6HkVPv9gQOqNrmMZjkqJFEIKlSdcoDIXp3MQgl7DARFJ_AjkF0ixNsozeo0jCnIwWUkNO-ykNUCp9hhUHnu4WDAM19nQP0yWrJMQkLbHZ0lzQbZM-292FX3hJ6q3GIKzAu42Ab1xVkqbFmp67zNINEFh2Vpe8lwI45DMQ5yV0naUJc_YVpjOMiEmUxJdJGu2wu2c0Qh1VVYtVCLZsagdQ2KZ3tTlX7xHapghaVTpWaIfYo2cF20M5piGAdd8WnSaAsM2acZC31j3dGkkAZ0d0IgPRE7EvBLGbNqOVXB6lQVoxR3F7aOsgJoikO0P1EEpdntfsKdYhsdAzp_Fqplij1Nw-CBNWM7vs3log6iH46uBp_IRq1FGz2jkcE55a96h1DKflFnZjR3uGAtdEQymv-oTsqElXZkUKtWbe3fxq7F6IxnkARQalMo2ihJoAFnLnPQSu4A_C5CU0aI0ZE1ynduOweV5IM8SXEghoNclOO7zHGb1vsiChL-ZCsmAZhB99pr-daFahzYosT6K7BAc-DMcKAwmEBdVCXcXkQR4StgOFgC9ebfzAkE96sFmFclKXKLywYb_o4020TtJcIl_p_-5Rmm_q3KLIyBXYKJTzBN_kJHogX_OSBVYe0basrInoc1kRSdkqeaZnFZW2odyuOH8mkH_F7dKJIrarJkiog3zzTrqbXt3MJnMSxD5kGwRDchREGdR0U9AFFFqQe92BWDwy4cm3dHP-TnI8ImPf8pCPdWS6nuFiz1d9YtuW7XlY1bDrm5ZjIUMzFWJhjWAdIxupSHEti7gTxg3zU0Bswh7m5Jd3kj4BOYWBB2X6O0mZaMeqRHfOJHZZh_AND2kNis7Y3emJov9JCmIvJQgsTeKpwURR2o1VLIIUMpd49GMqBN2x2FIKRUrpD3Y1sLKQDoR6EELbhTg9oRPtyl_tyn8-nV9MrkH10j0V8jwplisJli16ItmET-idZNpt6SNb9pFp-p6BiK_YxDE11TN0w_NtxVEUQkVvq4ZtEc3GGqjAx4aBZOQQWXM11dqS_n8WKGSsyC1FmG1FyJM3uinlSSXgN6pDf0V854JpaPLGok2LHOxwma8mbxT5T7ShdvUS9_VM_G8UjQMXtH6CIoau3j9MKVsQ-kEIQ0yxWo9iPwdenqQb6TMJwskcfAY1yAKqzqylXLOjXNU2NayqsIZMpHuuJ6u2ZhqOizzZtUzfVDzN0lVLVXVTVUxHtohtKorrIsv1fcXrKNdslKsPrTJQrmJ3lGvvKtfsVS4NK229KgeXK8XSpCqKg_Khks4kzKL5_yoD2IIwxUxE7_O9V2EQ52w3IQVpzekTOF2IftIsTArcNg7bRIqqKSZysGyonudi25U900C-YvqyQlRTlZFKfN3AvmOA6bgWtgxb94hJVLCbjnFYLYuQu353inEmMWXpjbJ4zsUshZ39Zy0wbR_YXl_wz3TFRp86FkEUEXrxhHlhSAPpLg2S2IFKpZgvAe7EQ5Cxobq6gbCmua6sabajuwRj1SGgDsWVkeFDsPR0-KtrGMmurjmO7yNi2Aos8o5eFKXfJStyd9mqIFXgp7rCKqE1TZywdBNT0ULGNVGNdiCsVnR5wvGdJN8nV7NPrrMkWkMOU0uVOYqOVGcJ57wtWR-5huWp4P1cC9mmqtsOwhD3HKSDpXu24RqyRzRYAcQzsWE5DvZ0G6s-MlQV23JXsqqYZA25k1Ww286VnAmeqFonv-DilJaIvo74O0rV6okvdxBKvJBIV0GKQzK5BRZi6YyE-YQd9kmLMOEruiVSDTuKbmFDNcEOFcVWLEQIMmzTxaZjGwRhLCNfRjakdDqSIXPTPcjgPMPQFNexrG1jbeRot8WoQlZDvUPDyEQz24Jjy6q2Xj9NIm4O4DBUczcEKXq7jSJvJXrclrpUaU5N_U8nfP3fjzP2UI75kBTeCpLMNaw2eu2vTkJUe8JLVonXrKBZvW00RHZt3bHAQnQfuzoBLwf5Paw00_FczUYmeDfTMDVI8nV49BRHVQxd0Q3FBtNRva3I07sMje20xGinJZ2spMMrQPbZi7ZjL2_M4ThEz4ckk3slmrGwTQPpkR2m_D-wGKfHYr7A6lmVCTpJJ4sISnIqtWtEI2THpXjI0Q0ZQ5Jh-q5s2hZUpJop25oBxuEhVfeJTDBxLd8A-0AWBD0oVwj1L8S3jY512G3r4N9fAHtYQPock3cAlGWgnnP6shI4ZWgbSmPUyW9QE0PBl__jtxTg_sHSFeZFTJ668lRlG-wMMlUCC0DrRAF-PgZ2RP9fQPj_zaefliggIHDCzFjB07QpNyNa2wlS5dCqu4ISf-9hcgXayjNJbSyRHc_R6nXSCefMiiV-q_oVGdcWhCVmforclzKcgQsPd9Pis7TIO-mXCc4IGZAWeMQhukJcHXIrDcmGRzzfl31VAYPDtoN95EAlrDmu7Lu6pWmGgyB7cL9zWtwXqrj7-sNDUK-se3eAoBjHYPbSPfhBWqU-0M2z0sFSwT-sAu9RWjwGcR0zrE6EMC3MVrSKEax3z_dcGWPfcGwZUzFDnquosiU7kFkoru4bru84kE1oiCAoa11PKAc2uwopFwu7wQtOCwUZqWOCrrSjh_VP3HDoVcLWNtCHj_O76e1kAUn8ijoQljW1xQsVhuWBkYNxW4oNwnaJgSDttRRkKthWoABUIONVTaJD7acTB8KvqjuaiogLntjsilcWiMCQNFI_87yClHKTFFKOHmmODubA63WesiHmmQYm2bcl8lNKb4RIn4MsSSdnKa22sHRNwqi2K02blEcy4MSNthCwqsAC9k3ZQI5FbF-3kawhU1c83VEIGJEiq47rQgjCYH6OBWJBHjY13dB104CsYLQQ5K0iivMooRhLJY8Tu93Pp0oXDN-19aF2AGN0hhMP5VjZv2nyepKPLR0393C2d8p3959_OKUVgAQhNLph6QZ7vHc_zW_pOyN83_4Lw5LqLfoOirwXRVo8o_WL8GASWi8i-Mk9mOr4wdQXMqnuY1LrxaTrieS9GP0IZwneSO0rzVtYdi_WVQhlVtaLoA4Mk-T98P3C5ocQvQh6LwLLE_oNSJGHMcZokyH0a8PqnzTU4x1wfpRT35Wr-OsXGa-fFQEC8h589RvxNQF8sxefl-Ui_Bt78McoaLojr8PwY-jfkuUo-hS-pk8rFoZDa432t-oyaPzQWrystpH-TRmB2FrE3wV7DNPcFbxoWHAJXTweZ6ozVBZI6dOHJCfspUHaWv04ZWepkPUlz1P8RCPqQ5KEWX24CgkViZt7rphkUGah8hWO8hLZKUsgqyPW8rXAvHzfkUW0KxLd8g8Dxkka1V_vafeXuQRABCE_mwW9Q2EHXQ037Mi2WNMzYGinL6RB3_T2Fnp4U3a2Ob9fVCuj03hJ89ruh8_4JdyS386dWNa4fZ4NaQq9t3YTl2_XlryGyKUz4x88nDYyYALYamM3dcuXPukroSWfhL4JWs2R5FrzA_TcCuwwoyL1mkyhrJnKo_VTmKvk8btopbhhRZUNrcvKHt2QZUzwCYLtuSisuWk3qt3GWhRLvmDvSI4wyhE3shMY_4RNEx74u7Qln8r1HaJ3isqvQ-p8adMvBdAL3B6hlV3wCAC_VFYAjLN3U_koISGcBKdK38Fl78_S3r6BTgYFwjTWEkn5-_cTSHbSGOwsiellDnZTgV-Ebz6Y2RZJGw5cCkEDgikpt8EpdI-QtkFKzNcqKLoJdBP7Bb9X1icitk0E1g9-L2Jf29knoCktzZsrZz3y2YLoiueUG_X39Aysu983cP833juojXegMn2nKO_ENyVeowfhfPJXDnptoL1hMWQADY0erbdH-N1U_Q1BgHUIauaPWJ-lYs4gBclWKM9J2u_SOwC9emlB9Oiljf9KPdQNO41lN8af0RPpN1AOJLWgeoWxRascpEcu_YCvVURsr98P9oe6GojFOelmvyOvoQfCXKf_tTvxV7q6uVPkx_K1zrS2zsoAUoHscbwcZNDzlhT-paBRCrqAim0FQn8cSKjb_b26aQB6NNPCfkV6qZ9fr1ou0yTLz6C67F80rFvi_b1aqfF7lNLQ_pdOxugEagiSxiic0U8U9mmlApAYRH90bmj0heSylw3xigJxKw4_QFkTsu_19gXgpndf4K2geiRQdf0r3L7IROlLWkG8XIQoGqhyOIDEIXqV1KLRo6D2CK82VUzzAIUPJFonQ7XeOsDVFYFDaSIDLmH7BNLq_r5Wyy9k_z7eta7uy0FepEn2vKXLnTa101ZPvU8tA3rgLJai3xFt-VhtUPPdY_r4kBJS7SIz8uXLN_RH-9-oKc8KeAuKvQ17pxi8MO0o_12a8kSFP7e6TaoH-nrapvwQFTtoSDDdSdYczXxrWIr81jRU561lqcpbFf6abzVVV-CvZhjmW11TTP2tbmqq8Va3FMt4axi6pR2VB84o3Uy7rDJh5jC3-t-9UX4uL-ycfprfckWu8nydvTs5eX5-Pl6jfJX45GsQkmMviU7WQAhk8iOT74-U0skU_jtb_m06WzrLy0f9v5dzfe1eGD8mN3effvnrRnZw8BVA3nPRV6OclvfBSpXQz1ukAeanAvC7_qxW1SFh8vUDlw01_bx-zvK0eq7U2yEGWgWdMfVSpVbKpV8GLD9wuMhTRmj4Jaxfk6Q6NdD4r_9iaqdPfyvfJD492fk3jf4HFKSnPQ=="
       },
-      "gearFetchedAt": "2026-12-13T16:31:44.559379Z"
+      "gearFetchedAt": "2026-12-13T16:31:44.559379Z",
+      "skillGroups": [
+        {
+          "main": "Mace Strike",
+          "level": 4,
+          "supports": [
+            "Concentrated Area",
+            "Fire Attunement"
+          ]
+        },
+        {
+          "main": "Boneshatter",
+          "level": 4,
+          "supports": [
+            "Impact Shockwave",
+            "Magnified Area I"
+          ]
+        },
+        {
+          "main": "Infernal Cry",
+          "level": 3,
+          "supports": [
+            "Tireless"
+          ]
+        },
+        {
+          "main": "Rolling Slam",
+          "level": 1,
+          "supports": [
+            "Rapid Attacks I"
+          ]
+        },
+        {
+          "main": "Raise Shield",
+          "level": 1,
+          "supports": []
+        },
+        {
+          "main": "Shield Charge",
+          "level": 3,
+          "supports": []
+        },
+        {
+          "main": "Earthquake",
+          "level": 4,
+          "supports": []
+        },
+        {
+          "main": "Frost Bomb",
+          "level": 3,
+          "supports": []
+        }
+      ]
     },
     {
       "id": "taste",
@@ -441,9 +493,9 @@
       "ascendancy": null,
       "level": 11,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T17:27:29Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-13T17:54:37Z",
+      "lastSeenNote": "Act 1, area 7",
+      "currentArea": "Act 1, area 7",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
@@ -459,8 +511,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 11. 3 deaths behind. Still breathing.",
-      "notes": "Alive and level 11, last seen in Clearfell Encampment. The rival is 1 level(s) ahead.",
+      "quip": "Level 11. 3 deaths this league.",
+      "notes": "Alive and level 11, last seen in Act 1, area 7. The rival is 1 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -510,7 +562,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "Act 1, area 7",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -560,7 +612,7 @@
     "averageLifeMinutes": 30,
     "longestLifeMinutes": 45,
     "furthestLevel": 11,
-    "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four below are the league-start attempts recovered from Client.txt.",
+    "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
         "name": "Dovrak_gardingo",
@@ -569,9 +621,9 @@
         "createdAt": "2026-12-11T23:11:18Z",
         "diedAt": "2026-12-11T23:56:20Z",
         "area": "Clearfell",
-        "cause": "Suspected mud-related incident",
+        "cause": "Cause not recorded",
         "lifespanMinutes": 45,
-        "note": "The first sacrifice. Lasted 45 minutes, which the mud clearly found generous."
+        "note": "Level 2 · Clearfell · 45 minutes."
       },
       {
         "name": "Wingardium_levioso",
@@ -580,9 +632,9 @@
         "createdAt": "2026-12-12T00:21:34Z",
         "diedAt": "2026-12-12T00:52:41Z",
         "area": "Clearfell",
-        "cause": "The same mud, apparently",
+        "cause": "Cause not recorded",
         "lifespanMinutes": 31,
-        "note": "A promising name. The mud was not leviosa'd."
+        "note": "Level 2 · Clearfell · 31 minutes."
       },
       {
         "name": "unkillable_THE_INFINITE",
@@ -591,9 +643,9 @@
         "createdAt": "2026-12-12T00:56:47Z",
         "diedAt": "2026-12-12T01:11:45Z",
         "area": "Clearfell",
-        "cause": "The mud again. A pattern emerges.",
+        "cause": "Cause not recorded",
         "lifespanMinutes": 15,
-        "note": "The name lasted longer than the character. Fifteen minutes, to be precise."
+        "note": "Level 2 · Clearfell · 15 minutes."
       }
     ],
     "current": {
@@ -602,7 +654,7 @@
       "level": 11,
       "createdAt": "2026-12-12T21:08:31Z",
       "status": "alive",
-      "note": "The sole survivor of the local ledger. Currently breathing."
+      "note": "Alive. Level 11."
     }
   },
   "ladder": {
@@ -694,38 +746,36 @@
   },
   "oracle": {
     "locations": [
-      "The Mud Burrow, while inspecting a suspicious puddle",
-      "The Grim Tangle, two screens from the waypoint",
-      "Cemetery of the Eternals, during a completely unnecessary detour",
-      "The Grelwood, to a rare mob with a name longer than your health bar",
-      "The Red Vale, mid-dodge-roll into a wall",
-      "Clearfell, because the mud remembers",
-      "The Rust King's chamber, with the boss at 2% health",
-      "A totally safe rare chest, obviously"
+      "The Mud Burrow",
+      "The Grim Tangle",
+      "Cemetery of the Eternals",
+      "The Grelwood",
+      "The Red Vale",
+      "Clearfell",
+      "The Rust King's chamber",
+      "A rare chest detour"
     ],
     "causes": [
-      "a rare mob with an unpronounceable modifier",
-      "standing in the poison to finish one last cast",
-      "a dodge roll with a strong sense of irony",
+      "a rare mob",
+      "ground damage",
+      "a dodge roll",
       "the mud",
-      "a pack of ranged mobs just off-screen",
-      "alt-tabbing during a loading screen",
-      "reading a tooltip instead of moving",
-      "a perfectly timed body block by a corpse",
-      "the second pack, after the first pack",
-      "the floor, which was lava the whole time",
-      "greed, specifically the loot kind",
-      "a 'quick' detour for a strongbox"
+      "ranged mobs off-screen",
+      "a loading-screen alt-tab",
+      "a tooltip",
+      "a corpse body-block",
+      "the second pack",
+      "the floor",
+      "greed",
+      "a strongbox detour"
     ],
     "etas": [
       "within two levels",
       "before the next waypoint",
-      "next session, roughly 40 minutes in",
-      "the moment you say 'I'm safe here'",
-      "after one more map, definitely",
-      "sometime after the next patch note",
-      "when your flasks are empty and your confidence is not",
-      "within the next 12 minutes of actual gameplay"
+      "next session",
+      "after one more map",
+      "when flasks are empty",
+      "within 12 minutes"
     ],
     "confidence": [
       23,
