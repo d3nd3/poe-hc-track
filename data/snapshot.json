@@ -742,7 +742,7 @@
         "count": 26
       }
     ],
-    "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible weather."
+    "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
   },
   "oracle": {
     "locations": [
@@ -756,18 +756,18 @@
       "A rare chest detour"
     ],
     "causes": [
-      "a rare mob",
+      "a rare monster",
       "ground damage",
-      "a dodge roll",
-      "the mud",
-      "ranged mobs off-screen",
-      "a loading-screen alt-tab",
-      "a tooltip",
-      "a corpse body-block",
-      "the second pack",
-      "the floor",
-      "greed",
-      "a strongbox detour"
+      "a dodge roll into a wall",
+      "a rare monster pack",
+      "ranged attacks off-screen",
+      "an alt-tab during a loading screen",
+      "a loot detour",
+      "a strongbox ambush",
+      "a boss slam",
+      "low life entering a new pack",
+      "an unfamiliar rare modifier",
+      "a corpse blocking the dodge roll"
     ],
     "etas": [
       "within two levels",

@@ -91,7 +91,7 @@ def build_ladder(entries: list[dict]) -> dict:
         ],
         "note": (
             "Snapshot of the top 1,000 characters on the HC SSF Conquerors of "
-            "Wraeclast ladder. The real ladder is longer; this is the visible weather."
+            "Wraeclast ladder. The real ladder is longer; this is the visible portion."
         ),
     }
 

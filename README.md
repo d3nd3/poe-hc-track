@@ -11,9 +11,9 @@ Path of Exile 2's **Conquerors of Wraeclast** league:
   <https://poe.ninja/poe2/profile/4lfalfa-4706>
 - **a_question_of_taste** — the local exile. Recovered from the PoE2 client log.
 
-The site compares level, campaign pace, deaths, attempts, survival rate, and
-current danger, then makes increasingly unqualified predictions about who dies
-first. It is a fan project, not affiliated with Grinding Gear Games.
+The site compares level, campaign pace, deaths, attempts, and current area in
+horizontal tabs, and shows Drevakthar's public equipment and skill groups. It is
+a fan project, not affiliated with Grinding Gear Games.
 
 ## Run it locally
 
@@ -34,15 +34,15 @@ Opening `index.html` directly with `file://` will block the `fetch()` of
 | --- | --- | --- |
 | a_question_of_taste's level-ups, areas, deaths | local `Client.txt` | confirmed |
 | The three dead league-start characters | local `Client.txt` | confirmed |
-| Drevakthar's level 8 and three league characters | his public poe.ninja profile | confirmed |
+| Drevakthar's level 12 and three league characters | his public poe.ninja profile | confirmed |
 | Drevakthar's two suspected deaths | two level 3 characters in SSF Conquerors, the parent league for dead HC characters | **inferred** |
 | Drevakthar's class, stats, and skills | his public poe.ninja character sheet | confirmed |
 | Drevakthar's equipped items, flasks, and PoB code | the character model fetched by his poe.ninja sheet | confirmed |
 | Drevakthar's level-up history | not exposed by poe.ninja | unknown |
 | All-time character count since PoE2 release | not available from a public profile without a full account index | unknown |
-| Ladder weather | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
+| Ladder snapshot | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
 
-The footnote under the Tale of the Tape says this too. Drevakthar's class and
+The footnote under Head to Head says this too. Drevakthar's class and
 stats are from his public poe.ninja sheet. The site deliberately does not invent
 his level-up timeline.
 
@@ -190,16 +190,16 @@ the account's PoE2 characters indexable at any level, which is the only
 practical way to get the all-time character count and the class/gear layer.
 
 For now, the local client log covers a_question_of_taste's levels and areas, and
-Drevakthar's profile covers his class, stats, skills, gear, and visible character
-list. The remaining fog is the Sorceress sheet and equipped inventory, pending
-the account support fix.
+Drevakthar's profile covers his class, stats, skill groups, gear, and visible
+character list. The remaining gap is the Sorceress sheet and equipped inventory,
+pending the account support fix.
 
 ## Files
 
 ```
 index.html                    the page
 assets/css/style.css          the whole look
-assets/js/app.js              data loading, charts, oracle, clocks
+assets/js/app.js              data loading, tabs, charts, clocks
 assets/img/*.webp             class portraits from the official PoE2 site
 data/snapshot.json            the single source of truth
 scripts/parse_client_log.py   local log extractor

@@ -309,14 +309,14 @@ def relative_quip(rival: dict, taste_level: int | None) -> str:
         else ""
     )
     if taste_level is None or rival_level is None:
-        return f"Level {rival_level or '?'}{class_bit}. The scoreboard is under construction."
+        return f"Level {rival_level or '?'}{class_bit}. Awaiting data."
     if rival_level > taste_level:
         diff = rival_level - taste_level
-        return f"Level {rival_level}{class_bit}. {diff} level{'s' if diff != 1 else ''} ahead and radiating confidence."
+        return f"Level {rival_level}{class_bit}. {diff} level{'s' if diff != 1 else ''} ahead."
     if rival_level == taste_level:
-        return f"Level {rival_level}{class_bit}. Dead level with you. Unacceptable."
+        return f"Level {rival_level}{class_bit}. Tied."
     diff = taste_level - rival_level
-    return f"Level {rival_level}{class_bit}. {diff} level{'s' if diff != 1 else ''} behind. The oracle is surprised."
+    return f"Level {rival_level}{class_bit}. {diff} level{'s' if diff != 1 else ''} behind."
 
 
 def active_hours(character: dict, through: datetime) -> float:
@@ -430,8 +430,8 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
                 "lifespanMinutes": lifespan,
             }
         )
-        record.setdefault("cause", "Cause not recorded. The mud declined to comment.")
-        record.setdefault("note", "Recovered by the auto-sync. Another name for the wall.")
+        record.setdefault("cause", "Cause not recorded.")
+        record.setdefault("note", "Recovered by the auto-sync.")
         new_dead.append(record)
 
     new_dead.sort(key=lambda item: item["diedAt"])
@@ -459,9 +459,9 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
         "createdAt": iso_z(current["created_at"]),
         "status": "dead" if current["death_at"] else "alive",
         "note": (
-            "The latest name on the wall. The next attempt is awaited."
+            f"Deceased at level {current['last_level']}."
             if current["death_at"]
-            else "The sole survivor of the local ledger. Currently breathing."
+            else f"Alive. Level {current['last_level']}."
         ),
     }
 
@@ -470,14 +470,14 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
 
     rival_level = rival.get("level") if rival else None
     if current["death_at"]:
-        taste["quip"] = f"Level {current['last_level']}. The mud finally got a vote."
+        taste["quip"] = f"Level {current['last_level']}. Deceased."
         taste["notes"] = (
-            f"Killed in {area_info(current['last_area'])[0] if current['last_area'] else 'unknown territory'} "
-            f"at level {current['last_level']}. The next attempt is awaited."
+            f"Deceased in {area_info(current['last_area'])[0] if current['last_area'] else 'unknown territory'} "
+            f"at level {current['last_level']}."
         )
     else:
         taste["quip"] = (
-            f"Level {current['last_level']}. {graveyard['leagueDeaths']} deaths behind. Still breathing."
+            f"Level {current['last_level']}. {graveyard['leagueDeaths']} deaths this league."
         )
         lead = ""
         if rival_level is not None and current["last_level"] is not None:
@@ -486,7 +486,7 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
             elif rival_level < current["last_level"]:
                 lead = f" The rival is {current['last_level'] - rival_level} level(s) behind."
             else:
-                lead = " The rival is dead level with you."
+                lead = " The rival is tied."
         taste["notes"] = (
             f"Alive and level {current['last_level']}, last seen in "
             f"{area_info(current['last_area'])[0] if current['last_area'] else 'unknown territory'}."
@@ -596,6 +596,7 @@ def update_rival(
             "sheetFetchedAt",
             "gear",
             "gearFetchedAt",
+            "skillGroups",
             "deaths",
             "attempts",
             "status",
@@ -632,6 +633,10 @@ def update_rival(
             rival["gearFetchedAt"] = (
                 active_payload.get("gearFetchedAt") or new_gear.get("updatedAt")
             )
+
+    new_skill_groups = active_payload.get("skillGroups")
+    if new_skill_groups:
+        rival["skillGroups"] = new_skill_groups
 
     rival["attempts"] = len(characters)
     rival["deaths"] = len(ssf)
@@ -714,6 +719,7 @@ def update_rival(
             "sheetFetchedAt",
             "gear",
             "gearFetchedAt",
+            "skillGroups",
             "deaths",
             "attempts",
             "status",

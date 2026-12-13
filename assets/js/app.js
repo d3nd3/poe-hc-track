@@ -114,18 +114,17 @@
     state.now = Date.now();
     renderHeader();
     renderHero();
-    renderFighters();
     renderTape();
     renderBuilds();
+    renderSkillGroups();
     renderGear();
     renderChart(true);
     renderGraveyard();
     renderLadder();
     renderOracle();
-    renderDoom();
     setupOracleControls();
     setupGearControls();
-    setupReveal();
+    setupTabs();
 
     tick();
     window.setInterval(tick, 1000);
@@ -146,15 +145,14 @@
       state.now = Date.now();
       renderHeader();
       renderHero();
-      renderFighters();
       renderTape();
       renderBuilds();
+      renderSkillGroups();
       renderGear();
       renderChart(false);
       renderGraveyard();
       renderLadder();
       renderOracle();
-      renderDoom();
       tick();
       flashUpdate();
     } catch (err) {
@@ -174,14 +172,17 @@
   function showDataError(err) {
     console.error("Could not load snapshot.json", err);
     const fallback = `<div class="panel" style="padding:24px;color:var(--muted);font-family:var(--mono);font-size:.72rem;line-height:1.6">
-      The scrying glass is fogged. Could not load <code>data/snapshot.json</code>.<br>
+      Could not load <code>data/snapshot.json</code>.<br>
       If you opened this file directly, serve the folder over HTTP instead (Python: <code>python3 -m http.server</code>).
     </div>`;
     const hero = $("#hero-stats");
     if (hero) hero.innerHTML = `<div class="hero-stat" style="grid-column:1/-1"><span class="hero-stat-value">?</span><span class="hero-stat-label">data unavailable</span></div>`;
-    $$(".fighter").forEach((el) => { el.innerHTML = fallback; });
+    const rivalCard = $("#score-rival");
+    const tasteCard = $("#score-taste");
+    if (rivalCard) rivalCard.innerHTML = fallback;
+    if (tasteCard) tasteCard.innerHTML = fallback;
     const tape = $("#tape-body");
-    if (tape) tape.innerHTML = `<tr><td colspan="3" class="loading-cell">The bones are unreachable.</td></tr>`;
+    if (tape) tape.innerHTML = `<tr><td colspan="3" class="loading-cell">Data unavailable.</td></tr>`;
   }
 
   /* ---------------------------------------------------------------
@@ -220,10 +221,57 @@
     $("#stat-scouted").textContent = `${scouted} / ${state.data.players.length}`;
     const footnote = $("#hero-footnote");
     if (footnote) footnote.textContent = `${graveyard.leagueDeaths} confirmed on a_question_of_taste · ${rival.deaths} suspected on Drevakthar`;
+
+    const rivalCard = $("#score-rival");
+    const tasteCard = $("#score-taste");
+    if (rivalCard) rivalCard.innerHTML = scoreCardMarkup(rival);
+    if (tasteCard) tasteCard.innerHTML = scoreCardMarkup(taste);
+
+    const gap = $("#score-gap");
+    if (gap) {
+      if (rival.level != null && taste.level != null) {
+        const diff = rival.level - taste.level;
+        gap.textContent = diff === 0
+          ? "Level"
+          : diff > 0
+            ? `Drevakthar +${diff}`
+            : `Taste +${Math.abs(diff)}`;
+      } else {
+        gap.textContent = "—";
+      }
+    }
+  }
+
+  function scoreCardMarkup(p) {
+    const sheet = p.sheet || {};
+    const metrics = [];
+    if (p.deaths != null || p.attempts != null) {
+      metrics.push(`${p.deaths ?? "—"} deaths · ${p.attempts ?? "—"} attempts`);
+    }
+    if (p.levelsPerHour != null) metrics.push(`${p.levelsPerHour.toFixed(2)} levels/h`);
+    if (sheet.life != null) metrics.push(`${sheet.life} life`);
+    if (sheet.armour != null) metrics.push(`${sheet.armour} armour`);
+    if (p.currentArea) metrics.push(p.currentArea);
+
+    return `
+      <div class="score-person-head">
+        <span class="score-role">${p.id === "drevakthar" ? "Rival" : "You"}</span>
+        <span class="status-pill ${statusClass(p.status)}">${statusLabel(p.status)}</span>
+      </div>
+      <div class="score-person-main">
+        <div class="score-portrait"><img src="${esc(p.portrait)}" alt="" width="48" height="48" loading="lazy"></div>
+        <div>
+          <h2>${esc(p.name)}</h2>
+          <p>${esc(p.class)} · Level ${p.level ?? "?"}</p>
+        </div>
+      </div>
+      <div class="score-person-metrics">
+        ${metrics.map((metric) => `<span>${esc(metric)}</span>`).join("")}
+      </div>`;
   }
 
   /* ---------------------------------------------------------------
-     Fighter cards
+     Legacy fighter cards (kept for reference; the score strip is used)
   --------------------------------------------------------------- */
 
   function renderFighters() {
@@ -379,26 +427,21 @@
     const tasteAhead = rival.level != null && taste.level != null && taste.level > rival.level;
     const rivalDiesLess = rival.deaths != null && taste.deaths != null && rival.deaths < taste.deaths;
     const tasteFaster = rival.levelsPerHour == null && taste.levelsPerHour != null;
-    const rivalRead = rivalAhead
-      ? "Ahead by one. Suspicious."
-      : (rival.level != null && taste.level != null && rival.level === taste.level
-          ? "Dead level. Suspicious."
-          : "Behind. Delicious.");
+
 
     const rivalBuildLabel = rival.class === "Unknown"
       ? "—"
       : `${rival.class}${(rival.sheet?.skills || []).some((skill) => skill.name === "Boneshatter") ? " · Boneshatter" : ""}`;
-    const tasteBuildLabel = taste.class === "Sorceress" ? "Sorceress · undisclosed" : (taste.class || "—");
+    const tasteBuildLabel = taste.class === "Sorceress" ? "Sorceress · not public" : (taste.class || "—");
     const gearLabel = (p) => p.gear
       ? `${p.gear.items?.length || 0} items · ${p.gear.flasks?.length || 0} flasks`
-      : "Hidden";
+      : "Not public";
 
     const rows = [
       ["Class", rival.class || "—", taste.class || "—", false, false],
       ["Build", rivalBuildLabel, tasteBuildLabel, false, false],
       ["Inventory", gearLabel(rival), gearLabel(taste), false, false],
       ["Level", rival.level != null ? `${rival.level}` : "—", taste.level != null ? `${taste.level}` : "—", rivalAhead, tasteAhead],
-      ["Visible characters", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", false, false],
       ["League deaths", rival.deaths != null ? `${rival.deaths}` : "—", taste.deaths != null ? `${taste.deaths}` : "—", rivalDiesLess, false],
       ["Survival rate", survival(rival), survival(taste), rivalDiesLess, false],
       ["League attempts", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", rivalDiesLess, false],
@@ -407,8 +450,7 @@
       ["Furthest area", "—", taste.campaign ? taste.campaign.furthestArea : "—", false, false],
       ["Ladder rank", "—", taste.rank != null ? `#${fmtNum(taste.rank)}` : "Not in top 1,000", false, false],
       ["Last seen", rival.lastSeen ? `${fmtUTC(rival.lastSeen)} UTC` : "—", taste.lastSeen ? `${fmtUTC(taste.lastSeen)} UTC` : "—", false, false],
-      ["Public profile", rival.profileUrl ? "Linked" : "Not linked", taste.profileUrl ? "Linked" : "Pending support", false, false],
-      ["Oracle's read", rivalRead, "Doomed, probably.", false, false]
+      ["Public profile", rival.profileUrl ? "Linked" : "Not linked", taste.profileUrl ? "Linked" : "Pending support", false, false]
     ];
 
     const body = $("#tape-body");
@@ -438,9 +480,6 @@
 
   function buildCardMarkup(p) {
     const sheet = p.sheet || null;
-    const skills = sheet?.skills || [];
-    const mainSkills = skills.filter((s) => s.level != null);
-    const supports = skills.filter((s) => s.level == null);
     const isRival = p.id === "drevakthar";
     const accent = p.class === "Warrior"
       ? "#c86b4a"
@@ -476,12 +515,6 @@
         <strong>${value == null ? "—" : esc(value)}</strong>
       </div>`).join("");
 
-    const mainMarkup = mainSkills.map((skill) => `
-      <span class="skill-chip"><b>${esc(skill.name)}</b><i>${skill.level}</i></span>`).join("");
-
-    const supportMarkup = supports.map((skill) => `
-      <span class="skill-chip is-support">${esc(skill.name)}</span>`).join("");
-
     const resistLine = sheet?.resistances
       ? `<div class="build-resists"><span>Resistances</span><strong>${esc(sheet.resistances)}</strong></div>`
       : "";
@@ -492,8 +525,8 @@
            ${p.profileUrl ? `<a href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>` : ""}
          </div>`
       : `<div class="build-foot">
-           <span>No public sheet. The log knows levels, areas, and screams.</span>
-           <a href="#join">How to fix</a>
+           <span>No public sheet. The client log has levels and areas only.</span>
+           <a href="#data">How to fix</a>
          </div>`;
 
     return `
@@ -511,22 +544,57 @@
         </div>
         <div class="build-stat-grid">${statMarkup}</div>
         ${resistLine}
-        <div class="build-skills">
-          <div class="build-skill-block">
-            <h4>Main skills</h4>
-            <div class="skill-chips">${mainMarkup || '<span class="skill-none">Undisclosed</span>'}</div>
-          </div>
-          <div class="build-skill-block">
-            <h4>Supports</h4>
-            <div class="skill-chips">${supportMarkup || '<span class="skill-none">Undisclosed</span>'}</div>
-          </div>
-        </div>
         <div class="build-extra">
+          <span>Skill groups: <b>${p.skillGroups?.length ?? "—"}</b></span>
           <span>Passive tree: <b>${sheet?.passiveTree ?? "—"}</b></span>
           <span>Attributes: <b>${sheet?.attributes ?? "—"}</b></span>
         </div>
         ${foot}
       </article>`;
+  }
+
+  /* ---------------------------------------------------------------
+     Skill gems
+  --------------------------------------------------------------- */
+
+  function renderSkillGroups() {
+    const grid = $("#skill-groups");
+    if (!grid) return;
+    const { rival, taste } = players();
+
+    const groupCards = (player) => {
+      const groups = player.skillGroups || [];
+      if (!groups.length) {
+        return `<div class="skill-side-empty">
+          <p>No public gem data. The client log does not record skills.</p>
+          ${player.id === "taste" ? '<a class="text-link" href="#data">How to connect</a>' : ""}
+        </div>`;
+      }
+      return `<div class="skill-group-grid">
+        ${groups.map((group) => `
+          <article class="skill-group">
+            <div class="skill-group-head">
+              <span class="skill-level">${group.level != null ? `Lv ${group.level}` : "—"}</span>
+              <h4>${esc(group.main)}</h4>
+            </div>
+            <div class="skill-group-supports">
+              ${(group.supports || []).length
+                ? group.supports.map((support) => `<span>${esc(support)}</span>`).join("")
+                : '<span class="is-none">No supports</span>'}
+            </div>
+          </article>`).join("")}
+      </div>`;
+    };
+
+    grid.innerHTML = `
+      <div class="skill-side">
+        <h4 class="skill-side-title">Drevakthar <span>Level ${rival.level ?? "?"} ${esc(rival.class || "")}</span></h4>
+        ${groupCards(rival)}
+      </div>
+      <div class="skill-side">
+        <h4 class="skill-side-title">a_question_of_taste <span>Level ${taste.level ?? "?"} ${esc(taste.class || "")}</span></h4>
+        ${groupCards(taste)}
+      </div>`;
   }
 
   /* ---------------------------------------------------------------
@@ -631,7 +699,7 @@
         <div class="gear-empty-slots">
           ${slots.map((slot) => `<span><b>${esc(slot)}</b><i>?</i></span>`).join("")}
         </div>
-        <a class="btn btn-ghost is-small" href="#join">How to connect</a>
+        <a class="btn btn-ghost is-small" href="#data">How to connect</a>
       </article>`;
   }
 
@@ -700,8 +768,9 @@
     svg.innerHTML = "";
 
     const title = el("title", { id: "race-chart-title" }, "League timeline of levels and deaths");
+    const deadCount = state.data.graveyard.characters.length;
     const desc = el("desc", { id: "race-chart-desc" },
-      `All four local league attempts plotted over league time. Three characters died at level 2 in the first six hours; a_question_of_taste was created about ${lateHours} hours into the league and reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. Drevakthar's current level 8 is known from his public profile, but his level-up history is not.`);
+      `Local league attempts plotted over league time. ${deadCount} earlier characters died before a_question_of_taste was created about ${lateHours} hours into the league; the current run reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. Drevakthar is level ${rival.level ?? "?"} on his public profile; his level-up history is not public.`);
     svg.append(title, desc);
 
     const defs = el("defs");
@@ -788,7 +857,7 @@
       const gx2 = x(lastGrave) + 8;
       const gy = y(2) + 30;
       plot.append(el("path", { d: `M${gx1} ${gy} v-6 H${gx2} v6`, fill: "none", stroke: "rgba(212,81,63,.45)", "stroke-width": "1" }));
-      plot.append(el("text", { x: (gx1 + gx2) / 2, y: gy + 16, "text-anchor": "middle", fill: "rgba(212,81,63,.75)", "font-size": "9", "letter-spacing": ".08em" }, "3 ATTEMPTS · 3 DEATHS"));
+      plot.append(el("text", { x: (gx1 + gx2) / 2, y: gy + 16, "text-anchor": "middle", fill: "rgba(212,81,63,.75)", "font-size": "9", "letter-spacing": ".08em" }, "3 deaths"));
     }
 
     // current run line
@@ -840,7 +909,7 @@
               "font-size": "9",
               "letter-spacing": ".12em"
             },
-            `${Math.round(gap.hours)}h BREAK`
+            `${Math.round(gap.hours)}h gap`
           )
         );
       });
@@ -888,8 +957,8 @@
     const boxY = m.top + 12;
     plot.append(el("rect", { x: boxX, y: boxY, width: boxW, height: boxH, fill: "rgba(0,0,0,.22)", stroke: "rgba(196,154,74,.3)", "stroke-dasharray": "4 4" }));
     plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 24, "text-anchor": "middle", class: "unknown-text", "font-size": "15" }, "DREVAKTHAR"));
-    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 42, "text-anchor": "middle", class: "unknown-sub" }, "LEVEL 8 · CLASS NOT FETCHED"));
-    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 56, "text-anchor": "middle", class: "unknown-sub" }, "NO LEVEL-UP TIMELINE"));
+    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 42, "text-anchor": "middle", class: "unknown-sub" }, `LEVEL ${rival.level ?? "?"} · ${(rival.class || "CLASS UNKNOWN").toUpperCase()}`));
+    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 56, "text-anchor": "middle", class: "unknown-sub" }, "CURRENT LEVEL ONLY"));
 
     // gap between the last corpse and the current run
     if (taste.createdAt && graves.length) {
@@ -898,8 +967,8 @@
       const gapHours = Math.round((parse(taste.createdAt) - parse(graves[0].diedAt)) / 3600000);
       const gapX = (lastDeathX + createdX) / 2;
       if (createdX - lastDeathX > 80) {
-        plot.append(el("text", { x: gapX, y: y(6), "text-anchor": "middle", fill: "rgba(235,225,204,.18)", "font-family": "Cinzel, serif", "font-size": "13", "letter-spacing": ".12em" }, `${gapHours}h INTERMISSION`));
-        plot.append(el("text", { x: gapX, y: y(6) + 15, "text-anchor": "middle", fill: "rgba(235,225,204,.14)", "font-size": "8", "letter-spacing": ".14em" }, "SLEEP? FEAR? THE MUD?"));
+        plot.append(el("text", { x: gapX, y: y(6), "text-anchor": "middle", fill: "rgba(235,225,204,.18)", "font-family": "Cinzel, serif", "font-size": "13", "letter-spacing": ".12em" }, `${gapHours}h gap`));
+        plot.append(el("text", { x: gapX, y: y(6) + 15, "text-anchor": "middle", fill: "rgba(235,225,204,.14)", "font-size": "8", "letter-spacing": ".14em" }, "no recorded events"));
       }
     }
 
@@ -908,14 +977,14 @@
     if (legend) {
       legend.innerHTML = `
         <span class="legend-item"><i class="legend-swatch"></i> a_question_of_taste</span>
-        <span class="legend-item"><i class="legend-swatch" style="background:var(--blood-bright)"></i> fallen attempts</span>
-        <span class="legend-item"><i class="legend-swatch is-unknown"></i> Drevakthar · current level only</span>`;
+        <span class="legend-item"><i class="legend-swatch" style="background:var(--blood-bright)"></i> deaths</span>
+        <span class="legend-item"><i class="legend-swatch is-unknown"></i> Drevakthar · current level</span>`;
     }
 
     // callout
     const callout = $("#chart-callout");
     if (callout) {
-      callout.innerHTML = `<strong>${levelClock} of active play to level ${taste.level}.</strong> ${wallClock ? `${wallClock} of wall clock — long gaps are capped at 30 minutes in the estimate. ` : ""}Created +${lateHours}h into the league, which means the other three attempts had already donated their corpses to Clearfell before this run began. The rival's diamond is level ${rival.level ?? "?"}; his level-up history is not public.`;
+      callout.innerHTML = `<strong>Active time: ${levelClock} to level ${taste.level}.</strong> ${wallClock ? `Wall clock: ${wallClock} (gaps over 30 minutes are capped in the active estimate). ` : ""}Character created +${lateHours}h into the league. ${esc(rival.name)} is level ${rival.level ?? "?"}; only his current level is public, not his level-up timeline.`;
     }
 
     // start mobile readers at the live end of the timeline, where the gold line is
@@ -966,10 +1035,9 @@
         </div>
         <h3 class="grave-name">${esc(g.name)}</h3>
         <p class="grave-meta">${esc(g.class)} · Level ${g.level}</p>
-        <div class="grave-life"><strong>${fmtMinutes(g.lifespanMinutes)}</strong><span>alive</span></div>
+        <div class="grave-life"><strong>${fmtMinutes(g.lifespanMinutes)}</strong><span>lifespan</span></div>
         <p class="grave-area">Died in <b>${esc(g.area)}</b></p>
         <p class="grave-cause">${esc(g.cause)}</p>
-        <p class="grave-note">${esc(g.note)}</p>
       </article>`).join("");
 
     const cur = graveyard.current;
@@ -978,14 +1046,13 @@
       <article class="grave-card is-current">
         <div class="grave-top">
           <span class="grave-icon"><svg><use href="#i-eye"></use></svg></span>
-          <span class="grave-tag">Still breathing</span>
+          <span class="grave-tag">Alive</span>
         </div>
         <h3 class="grave-name">${esc(cur.name)}</h3>
         <p class="grave-meta">${esc(cur.class)} · Level ${cur.level}</p>
-        <div class="grave-life"><strong data-age-since="${esc(cur.createdAt)}">—</strong><span>alive</span></div>
-        <p class="grave-area">Currently in <b>Clearfell Encampment</b></p>
-        <p class="grave-cause">Cause of death: not yet. Suspicious.</p>
-        <p class="grave-note">${esc(cur.note)}</p>
+        <div class="grave-life"><strong data-age-since="${esc(cur.createdAt)}">—</strong><span>wall clock</span></div>
+        <p class="grave-area">Currently in <b>${esc(getPlayer("taste")?.currentArea || "unknown")}</b></p>
+        <p class="grave-cause">Status: ${cur.status === "alive" ? "alive" : "deceased"}.</p>
       </article>`;
 
     list.innerHTML = dead + currentCard;
@@ -1007,7 +1074,7 @@
         ? `${hc.map(label).join(" and ")} ${hc.length === 1 ? "is" : "are"} still in HC SSF.`
         : "No hardcore character is currently visible.";
       const sheetLine = rival.class && rival.class !== "Unknown"
-        ? `His ${rival.class} sheet and gear are now public; the cause of the suspected deaths remains a mystery.`
+        ? `His ${rival.class} sheet and gear are public; the cause of the suspected deaths is not recorded.`
         : "poe.ninja has not fetched his class or gear yet, so the cause of the suspected deaths remains a mystery.";
       const profileLink = rival.profileUrl
         ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">
@@ -1029,7 +1096,7 @@
           <div><strong>${rival.deaths}</strong><span>suspected deaths</span></div>
           <div><strong>${rival.level}</strong><span>active level</span></div>
         </div>
-        <p class="rival-grave-note">${ssfLine} ${hcLine} ${sheetLine} The mud has not commented.</p>
+        <p class="rival-grave-note">${ssfLine} ${hcLine} ${sheetLine}</p>
         <p class="rival-grave-fine">League-cycle view only. The all-time character count is hidden until the account is fully indexed.</p>`;
     }
   }
@@ -1072,7 +1139,7 @@
 
     const copy = $("#ladder-copy");
     if (copy) {
-      copy.innerHTML = `The visible ladder starts at <strong>level ${ladder.cutoffLevel}</strong>. a_question_of_taste is <strong>${ladder.cutoffLevel - you} levels below the cutoff</strong> and <strong>${ladder.topLevel - you} below the leader</strong>. At the very top, the leader has more levels than hours played. The gap is not a gap; it is a geological feature.`;
+      copy.innerHTML = `The visible ladder starts at <strong>level ${ladder.cutoffLevel}</strong>. a_question_of_taste is <strong>${ladder.cutoffLevel - you} levels below the cutoff</strong> and <strong>${ladder.topLevel - you} below the leader</strong> (level ${ladder.topLevel}).`;
     }
 
     const classBars = $("#class-bars");
@@ -1100,21 +1167,6 @@
     };
   }
 
-  const oracleQuotes = [
-    "You will survive the boss and die on the walk back. The bones are very specific about this.",
-    "A perfectly safe corridor. A perfectly reasonable detour. A perfectly avoidable death.",
-    "The mud has filed a formal complaint about your dodge timing.",
-    "A rare mob will introduce itself. You will say 'one more cast.' The bones have already left the room.",
-    "The good news: your flasks are full. The bad news: the bones saw what you did with them.",
-    "You will die with the waypoint on screen and the boss at two percent.",
-    "The bones see a strongbox, a rare pack, and a decision that felt correct at the time.",
-    "A corpse will body-block your dodge roll. The corpse has been waiting all league.",
-    "You will be killed by the second pack, after confidently killing the first pack.",
-    "The bones recommend a defensive layer. The bones have been recommending it for three deaths now.",
-    "Everything is fine until the ground starts glowing. The bones note that the ground is always glowing.",
-    "You will look at your health bar, decide it is enough, and become briefly famous in the global chat."
-  ];
-
   function renderOracle() {
     const { oracle } = state.data;
     const { rival, taste } = players();
@@ -1129,21 +1181,10 @@
     if (subject) subject.textContent = target.name;
 
     if (!isKnown) {
-      const quotes = [
-        "The bones are silent. A name is not a character sheet, and the scrying glass is not a fan of mystery.",
-        "Somewhere, Drevakthar is either level 40 or standing in the mud at level 2. The bones refuse to speculate.",
-        "The oracle can see the whisper. It cannot see the level. This is deeply unsatisfying for everyone.",
-        "A challenger with no public profile is not mysterious. He is just a blank field in a JSON file.",
-        "The bones have requested a poe.ninja link. Until then, they are filing him under 'rumour'."
-      ];
-      const rng = seededRandom(state.oracleRoll + 99);
-      const quote = quotes[Math.floor(rng() * quotes.length)];
-
       setOracle(
-        quote,
-        "Unknown — no public profile",
-        "Unknown — the mud is keeping his secrets",
-        "After the poe.ninja link",
+        "No public profile",
+        "Unknown",
+        "When poe.ninja data exists",
         0
       );
       return;
@@ -1155,18 +1196,11 @@
     const cause = pick(oracle.causes);
     const eta = pick(oracle.etas);
     const confidence = pick(oracle.confidence);
-    const quoteTemplate = pick(oracleQuotes);
 
-    const quote = quoteTemplate
-      .replace("the ground", "the ground")
-      .replace("You will", "You will");
-
-    setOracle(quote, location, cause, eta, confidence);
+    setOracle(location, cause, eta, confidence);
   }
 
-  function setOracle(quote, location, cause, eta, confidence) {
-    const q = $("#oracle-quote");
-    if (q) q.textContent = `“${quote}”`;
+  function setOracle(location, cause, eta, confidence) {
     const loc = $("#oracle-location");
     if (loc) loc.textContent = location;
     const c = $("#oracle-cause");
@@ -1260,11 +1294,102 @@
       headerDay.textContent = `League day ${Math.floor((state.now - start) / 86400000) + 1}`;
     }
 
-    if (state.data) renderDoom();
   }
 
   /* ---------------------------------------------------------------
-     Reveal
+     Horizontal tabs
+  --------------------------------------------------------------- */
+
+  const TAB_ALIASES = {
+    overview: "overview",
+    tape: "overview",
+    duel: "overview",
+    builds: "builds",
+    skills: "builds",
+    gear: "gear",
+    inventory: "gear",
+    race: "race",
+    chart: "race",
+    history: "history",
+    graveyard: "history",
+    casualties: "history",
+    oracle: "history",
+    ladder: "ladder",
+    data: "data",
+    join: "data",
+    methodology: "data"
+  };
+
+  function tabFromHash(hash) {
+    const key = String(hash || "").replace(/^#/, "").trim().toLowerCase();
+    return TAB_ALIASES[key] || null;
+  }
+
+  function activateTab(name, updateHash = true, scroll = true) {
+    const target = TAB_ALIASES[name] || "overview";
+    $$(".tab-button").forEach((button) => {
+      const active = button.dataset.tab === target;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+      button.tabIndex = active ? 0 : -1;
+    });
+    $$(".tab-panel").forEach((panel) => {
+      const active = panel.dataset.panel === target;
+      panel.hidden = !active;
+      panel.classList.toggle("is-active", active);
+    });
+
+    const activeButton = $(".tab-button.is-active");
+    const bar = activeButton?.closest(".tabbar");
+    if (bar && activeButton) {
+      const barRect = bar.getBoundingClientRect();
+      const btnRect = activeButton.getBoundingClientRect();
+      if (btnRect.left < barRect.left || btnRect.right > barRect.right) {
+        bar.scrollLeft += btnRect.left - barRect.left - (barRect.width - btnRect.width) / 2;
+      }
+    }
+
+    if (target === "race") renderChart(true);
+    if (target === "builds") renderSkillGroups();
+    if (target === "gear") renderGear();
+
+    if (updateHash) {
+      history.replaceState(null, "", `#${target}`);
+    }
+    if (scroll && window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    tick();
+  }
+
+  function setupTabs() {
+    const buttons = $$(".tab-button");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => activateTab(button.dataset.tab));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const index = buttons.indexOf(button);
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+        if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = buttons.length - 1;
+        buttons[next].focus();
+        activateTab(buttons[next].dataset.tab);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const tab = tabFromHash(location.hash);
+      if (tab) activateTab(tab, false, false);
+    });
+
+    activateTab(tabFromHash(location.hash) || "overview", false, false);
+  }
+
+  /* ---------------------------------------------------------------
+     Reveal (legacy, unused after the tab layout)
   --------------------------------------------------------------- */
 
   function setupReveal() {

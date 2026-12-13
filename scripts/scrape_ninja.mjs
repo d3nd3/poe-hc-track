@@ -112,6 +112,22 @@ const itemProperties = (item) => {
   return result;
 };
 
+const compactSkills = (model) =>
+  (model.skills || [])
+    .map((group) => {
+      const gems = group.allGems || [];
+      const main = gems.find((gem) => !gem.itemData?.support);
+      if (!main) return null;
+      return {
+        main: main.name,
+        level: main.level ?? null,
+        supports: gems
+          .filter((gem) => gem.itemData?.support)
+          .map((gem) => gem.name)
+      };
+    })
+    .filter(Boolean);
+
 const compactGear = (model) => {
   const slotLabels = {
     Helm: "Helmet",
@@ -343,6 +359,7 @@ const main = async () => {
         if (model) {
           active.gear = compactGear(model);
           active.gearFetchedAt = model.updatedUtc || model.lastCheckedUtc || null;
+          active.skillGroups = compactSkills(model);
         }
       } catch (error) {
         console.error(
@@ -369,7 +386,7 @@ const main = async () => {
   }
 };
 
-export { compactGear, parseCharacterPage };
+export { compactGear, compactSkills, parseCharacterPage };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error) => {
