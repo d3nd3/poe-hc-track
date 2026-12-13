@@ -5,7 +5,8 @@
 #   */30 * * * * /home/dinda/poe_alf_fun/scripts/autoupdate.sh
 #
 # Safety:
-#   * poe.ninja scraping is headless-only and is skipped entirely while PoE2 runs
+#   * poe.ninja scraping is headless-only; while PoE2 runs it only refreshes the
+#     profile list (no character sheet), with nice 19 and no GPU
 #   * the local log read and ladder fetch are tiny; they are safe during play
 #   * nice keeps the refresh below the game's scheduling priority
 

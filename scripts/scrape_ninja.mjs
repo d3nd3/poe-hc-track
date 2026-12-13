@@ -18,7 +18,9 @@
 import { chromium } from "playwright";
 
 const DEFAULT_URL = "https://poe.ninja/poe2/profile/4lfalfa-4706";
-const url = process.argv[2] || DEFAULT_URL;
+const args = process.argv.slice(2);
+const listOnly = args.includes("--list-only");
+const url = args.find((arg) => !arg.startsWith("--")) || DEFAULT_URL;
 
 const parseCharacterPage = (text) => {
   const grab = (label) => {
@@ -205,7 +207,7 @@ const main = async () => {
 
     // The profile table only knows name/level. The character sheet has the
     // class, skills, and defensive stats. Fetch it only after the list.
-    if (activeCharacter?.href) {
+    if (!listOnly && activeCharacter?.href) {
       try {
         // Cloudflare challenges a same-page jump from the profile table, but
         // a direct navigation in a fresh browser passes. Use a fresh browser.

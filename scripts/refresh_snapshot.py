@@ -518,20 +518,27 @@ def update_rival(
     verbose: bool,
     log_path: Path,
     ninja_json: Path | None = None,
+    allow_list_while_playing: bool = True,
 ) -> bool:
     rival = next((p for p in snapshot["players"] if p["id"] == "drevakthar"), None)
     if rival is None:
         raise SystemExit("snapshot is missing the drevakthar player")
 
+    list_only = False
     if skip_if_playing and ninja_json is None:
-        if is_game_running():
-            if verbose:
-                print("PoE2 is running; skipping the poe.ninja browser scrape.")
-            return False
-        if log_recently_active(log_path):
-            if verbose:
-                print("Client.txt was written recently; assuming PoE2 is active and skipping the browser scrape.")
-            return False
+        playing = is_game_running() or log_recently_active(log_path)
+        if playing:
+            if allow_list_while_playing:
+                list_only = True
+                if verbose:
+                    print(
+                        "PoE2 active; refreshing the poe.ninja profile list only "
+                        "(headless, no character sheet)."
+                    )
+            else:
+                if verbose:
+                    print("PoE2 active; skipping the poe.ninja browser entirely.")
+                return False
 
     if ninja_json is not None:
         try:
@@ -540,9 +547,12 @@ def update_rival(
             print(f"Could not read --ninja-json: {exc}", file=sys.stderr)
             return False
     else:
+        command = ["node", str(ROOT / "scripts/scrape_ninja.mjs"), url]
+        if list_only:
+            command.append("--list-only")
         try:
             result = subprocess.run(
-                ["node", str(ROOT / "scripts/scrape_ninja.mjs"), url],
+                command,
                 cwd=ROOT,
                 capture_output=True,
                 text=True,
@@ -767,7 +777,12 @@ def main() -> int:
         default=120,
         help="only refresh the ladder if its snapshot is older than this (default: 120)",
     )
-    parser.add_argument("--scrape-while-playing", action="store_true", help="allow the browser scrape while PoE2 runs (not recommended)")
+    parser.add_argument("--scrape-while-playing", action="store_true", help="allow the full character-sheet scrape while PoE2 runs (not recommended)")
+    parser.add_argument(
+        "--no-list-while-playing",
+        action="store_true",
+        help="do not run the lightweight profile-list check while PoE2 is active",
+    )
     parser.add_argument("--push", action="store_true", help="commit and push snapshot changes")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--verbose", action="store_true")
@@ -798,6 +813,7 @@ def main() -> int:
                 verbose=args.verbose,
                 log_path=args.log,
                 ninja_json=args.ninja_json,
+                allow_list_while_playing=not args.no_list_while_playing,
             )
             or changed
         )

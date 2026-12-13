@@ -73,8 +73,8 @@ What it does on each run:
    clock, and the graveyard.
 2. Refreshes the public HC SSF ladder if the existing snapshot is more than two
    hours old.
-3. Scrapes Drevakthar's poe.ninja character list and active character sheet
-   **only when PoE2 is not running**.
+3. Refreshes Drevakthar's poe.ninja character list while the game is active,
+   and fetches the full character sheet when the game is closed.
 4. Commits and pushes `data/snapshot.json` if anything meaningful changed.
    That push triggers the GitHub Pages workflow.
 
@@ -82,12 +82,15 @@ Safety rails:
 
 - The poe.ninja browser is **headless-only**. It does not open a window. This
   matters when the player is in a hardcore fight.
-- While a `PathOfExile*.exe` process is running, the browser scrape is skipped
-  entirely. As a second safety net, it is also skipped if `Client.txt` was
-  written in the last 10 minutes — the log is the game's heartbeat. The local
-  log read and ladder request still run; both are tiny.
-- The refresh runs at `nice 10`, below the game's scheduling priority. The
-  headless browser also runs with `--disable-gpu`.
+- While a `PathOfExile*.exe` process is running, the tracker only refreshes the
+  poe.ninja **profile list** — a short headless check with no window, no GPU,
+  and `nice 19` — to keep his level and character count current. The full
+  character-sheet scrape waits until the game is closed.
+- As a second safety net, if `Client.txt` was written in the last 10 minutes,
+  it also stays in list-only mode. The log is the game's heartbeat.
+- The refresh runs at `nice 10`, and the headless browser also runs with
+  `--disable-gpu`. Use `--no-list-while-playing` to disable even the list check
+  while PoE2 is active.
 - A `flock` lock prevents overlapping runs.
 
 The log lives outside the repo:
