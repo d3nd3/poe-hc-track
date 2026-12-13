@@ -594,6 +594,8 @@ def update_rival(
             "class",
             "sheet",
             "sheetFetchedAt",
+            "gear",
+            "gearFetchedAt",
             "deaths",
             "attempts",
             "status",
@@ -618,6 +620,18 @@ def update_rival(
             rival["sheetFetchedAt"] = active_payload.get("sheetFetchedAt")
         elif not rival.get("sheetFetchedAt"):
             rival["sheetFetchedAt"] = active_payload.get("sheetFetchedAt")
+
+    new_gear = active_payload.get("gear")
+    if new_gear:
+        if new_gear != rival.get("gear"):
+            rival["gear"] = new_gear
+            rival["gearFetchedAt"] = (
+                active_payload.get("gearFetchedAt") or new_gear.get("updatedAt")
+            )
+        elif not rival.get("gearFetchedAt"):
+            rival["gearFetchedAt"] = (
+                active_payload.get("gearFetchedAt") or new_gear.get("updatedAt")
+            )
 
     rival["attempts"] = len(characters)
     rival["deaths"] = len(ssf)
@@ -698,6 +712,8 @@ def update_rival(
             "class",
             "sheet",
             "sheetFetchedAt",
+            "gear",
+            "gearFetchedAt",
             "deaths",
             "attempts",
             "status",

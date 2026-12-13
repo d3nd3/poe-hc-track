@@ -9,7 +9,7 @@
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
     "subtitle": "A highly unofficial survival ledger for two hardcore exiles who have absolutely nothing to prove. Probably.",
-    "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's class, stats, skills, and league character list come from his public poe.ninja profile (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
+    "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's class, stats, skills, equipped items, and league character list come from his public poe.ninja character model (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
     "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, no cookies, no tracking. Death predictions are ceremonial guesswork, not financial advice or a real betting pool.",
     "autoSync": {
       "enabled": true,

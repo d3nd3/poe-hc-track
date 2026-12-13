@@ -117,12 +117,14 @@
     renderFighters();
     renderTape();
     renderBuilds();
+    renderGear();
     renderChart(true);
     renderGraveyard();
     renderLadder();
     renderOracle();
     renderDoom();
     setupOracleControls();
+    setupGearControls();
     setupReveal();
 
     tick();
@@ -147,6 +149,7 @@
       renderFighters();
       renderTape();
       renderBuilds();
+      renderGear();
       renderChart(false);
       renderGraveyard();
       renderLadder();
@@ -386,10 +389,14 @@
       ? "—"
       : `${rival.class}${(rival.sheet?.skills || []).some((skill) => skill.name === "Boneshatter") ? " · Boneshatter" : ""}`;
     const tasteBuildLabel = taste.class === "Sorceress" ? "Sorceress · undisclosed" : (taste.class || "—");
+    const gearLabel = (p) => p.gear
+      ? `${p.gear.items?.length || 0} items · ${p.gear.flasks?.length || 0} flasks`
+      : "Hidden";
 
     const rows = [
       ["Class", rival.class || "—", taste.class || "—", false, false],
       ["Build", rivalBuildLabel, tasteBuildLabel, false, false],
+      ["Inventory", gearLabel(rival), gearLabel(taste), false, false],
       ["Level", rival.level != null ? `${rival.level}` : "—", taste.level != null ? `${taste.level}` : "—", rivalAhead, tasteAhead],
       ["Visible characters", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", false, false],
       ["League deaths", rival.deaths != null ? `${rival.deaths}` : "—", taste.deaths != null ? `${taste.deaths}` : "—", rivalDiesLess, false],
@@ -520,6 +527,141 @@
         </div>
         ${foot}
       </article>`;
+  }
+
+  /* ---------------------------------------------------------------
+     Equipped inventory
+  --------------------------------------------------------------- */
+
+  function renderGear() {
+    const grid = $("#gear-grid");
+    if (!grid) return;
+    const { rival, taste } = players();
+    grid.innerHTML = gearPanelMarkup(rival) + gearPlaceholderMarkup(taste);
+  }
+
+  function gearPanelMarkup(p) {
+    const gear = p.gear;
+    if (!gear || !gear.items?.length) {
+      return `
+        <article class="gear-panel gear-empty-panel">
+          <div class="gear-empty-head">
+            <div>
+              <p class="kicker">${p.id === "drevakthar" ? "The rival" : "You"}</p>
+              <h3>${esc(p.name)}</h3>
+              <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
+            </div>
+            <span class="build-badge is-local">No inventory</span>
+          </div>
+          <p class="gear-empty-copy">No public character model has been fetched for this side yet.</p>
+        </article>`;
+    }
+
+    const items = gear.items || [];
+    const flasks = gear.flasks || [];
+
+    return `
+      <article class="gear-panel">
+        <div class="gear-panel-head">
+          <div>
+            <p class="kicker">The rival's kit</p>
+            <h3>${esc(p.name)}</h3>
+            <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
+          </div>
+          <span class="build-badge is-public">${items.length} items · ${flasks.length} flasks</span>
+        </div>
+        <div class="gear-items">
+          ${items.map((item) => gearItemMarkup(item, false)).join("")}
+        </div>
+        <div class="gear-flask-row">
+          ${flasks.map((item) => gearItemMarkup(item, true)).join("")}
+        </div>
+        <div class="gear-footer">
+          <span>Model updated ${fmtUTC(gear.updatedAt)} UTC</span>
+          <div class="gear-actions">
+            ${gear.pob ? `<button type="button" class="btn btn-ghost is-small" id="copy-pob">Copy PoB code</button>` : ""}
+            ${p.profileUrl ? `<a class="gear-link" href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function gearItemMarkup(item, isFlask) {
+    const rarity = (item.rarity || "normal").toLowerCase().replace(/[^a-z]/g, "");
+    const mods = [
+      ...(item.implicit || []).map((mod) => ({ mod, kind: "is-implicit" })),
+      ...(item.mods || []).map((mod) => ({ mod, kind: "" })),
+      ...(item.runes || []).map((mod) => ({ mod, kind: "is-rune" }))
+    ];
+
+    return `
+      <article class="gear-item rarity-${rarity} ${isFlask ? "is-flask" : ""}">
+        <div class="gear-item-icon">
+          <img src="${esc(item.icon || "")}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gear-item-body">
+          <div class="gear-item-top">
+            <span class="gear-slot">${esc(item.slot)}</span>
+            ${item.ilvl != null ? `<span class="gear-ilvl">ilvl ${item.ilvl}</span>` : ""}
+          </div>
+          <h4>${esc(item.name)}</h4>
+          <p class="gear-base">${esc(item.base)}</p>
+          ${(item.properties || []).length ? `<p class="gear-props">${item.properties.map((prop) => `<span>${esc(prop)}</span>`).join("")}</p>` : ""}
+          ${mods.length ? `<ul class="gear-mods">${mods.map(({ mod, kind }) => `<li class="${kind}">${esc(mod)}</li>`).join("")}</ul>` : ""}
+        </div>
+      </article>`;
+  }
+
+  function gearPlaceholderMarkup(p) {
+    const slots = ["Helmet", "Amulet", "Body Armour", "Weapon", "Offhand", "Gloves", "Belt", "Ring 1", "Ring 2", "Boots", "Life Flask", "Mana Flask", "Charm"];
+    return `
+      <article class="gear-panel gear-empty-panel">
+        <div class="gear-empty-head">
+          <div class="build-portrait">
+            <img src="${esc(p.portrait)}" alt="" width="56" height="56" loading="lazy">
+          </div>
+          <div>
+            <p class="kicker">Your side</p>
+            <h3>${esc(p.name)}</h3>
+            <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
+          </div>
+          <span class="build-badge is-local">No public sheet</span>
+        </div>
+        <p class="gear-empty-copy">The client log records levels, areas, and deaths. It does not record what you're wearing. Connect poe.ninja after support fixes the account and this panel fills with the actual equipped inventory.</p>
+        <div class="gear-empty-slots">
+          ${slots.map((slot) => `<span><b>${esc(slot)}</b><i>?</i></span>`).join("")}
+        </div>
+        <a class="btn btn-ghost is-small" href="#join">How to connect</a>
+      </article>`;
+  }
+
+  function setupGearControls() {
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest("#copy-pob");
+      if (!button) return;
+      const rival = getPlayer("drevakthar");
+      const code = rival?.gear?.pob;
+      if (!code) return;
+
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied to clipboard";
+      } catch (err) {
+        const textarea = document.createElement("textarea");
+        textarea.value = code;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+        button.textContent = "Copied to clipboard";
+      }
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 2400);
+    });
   }
 
   /* ---------------------------------------------------------------
@@ -865,7 +1007,7 @@
         ? `${hc.map(label).join(" and ")} ${hc.length === 1 ? "is" : "are"} still in HC SSF.`
         : "No hardcore character is currently visible.";
       const sheetLine = rival.class && rival.class !== "Unknown"
-        ? `His ${rival.class} sheet is now public; the cause of the suspected deaths remains a mystery.`
+        ? `His ${rival.class} sheet and gear are now public; the cause of the suspected deaths remains a mystery.`
         : "poe.ninja has not fetched his class or gear yet, so the cause of the suspected deaths remains a mystery.";
       const profileLink = rival.profileUrl
         ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">

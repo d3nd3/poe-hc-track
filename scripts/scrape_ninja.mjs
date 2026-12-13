@@ -16,6 +16,7 @@
  */
 
 import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
 
 const DEFAULT_URL = "https://poe.ninja/poe2/profile/4lfalfa-4706";
 const args = process.argv.slice(2);
@@ -84,6 +85,98 @@ const parseCharacterPage = (text) => {
       passiveTree: grab("Passive tree"),
       skills
     }
+  };
+};
+
+const cleanGameText = (value) =>
+  String(value || "")
+    .replace(/\[([^|\]]+)\|([^\]]+)\]/g, "$2")
+    .replace(/\[([^\]]+)\]/g, "$1");
+
+const itemProperties = (item) => {
+  const result = [];
+  for (const property of item.properties || []) {
+    const name = cleanGameText(property.name || "");
+    const values = (property.values || []).map((value) => cleanGameText(value[0]));
+    if (!values.length) continue;
+    if (name.includes("{")) {
+      let text = name;
+      values.forEach((value, index) => {
+        text = text.replace(new RegExp(`\\{${index}\\}`, "g"), value);
+      });
+      result.push(text);
+    } else {
+      result.push(`${name}: ${values.join(" / ")}`);
+    }
+  }
+  return result;
+};
+
+const compactGear = (model) => {
+  const slotLabels = {
+    Helm: "Helmet",
+    BodyArmour: "Body Armour",
+    Ring: "Ring 1",
+    Ring2: "Ring 2"
+  };
+  const order = {
+    Helm: 0,
+    Amulet: 1,
+    BodyArmour: 2,
+    Weapon: 3,
+    Offhand: 4,
+    Gloves: 5,
+    Belt: 6,
+    Ring: 7,
+    Ring2: 8,
+    Boots: 9
+  };
+  const flaskLabels = { 0: "Life Flask", 1: "Mana Flask", 2: "Charm" };
+
+  const items = (model.items || []).map((entry) => {
+    const item = entry.itemData || {};
+    return {
+      slot: slotLabels[item.inventoryId] || item.inventoryId || "Item",
+      slotKey: item.inventoryId || "Item",
+      name: cleanGameText(item.name || item.typeLine || item.baseType),
+      base: cleanGameText(item.baseType || item.typeLine),
+      rarity: item.rarity || "Normal",
+      ilvl: item.ilvl ?? null,
+      icon: item.icon || "",
+      properties: itemProperties(item),
+      mods: (item.explicitMods || []).map(cleanGameText),
+      implicit: (item.implicitMods || []).map(cleanGameText),
+      runes: (item.runeMods || []).map(cleanGameText),
+      sockets: (item.sockets || []).length
+    };
+  });
+  items.sort((left, right) => (order[left.slotKey] ?? 99) - (order[right.slotKey] ?? 99));
+
+  const flasks = (model.flasks || []).map((entry) => {
+    const item = entry.itemData || {};
+    const x = item.x ?? 0;
+    return {
+      slot: flaskLabels[x] || "Flask",
+      name: cleanGameText(item.name || item.typeLine || item.baseType),
+      base: cleanGameText(item.baseType || item.typeLine),
+      rarity: item.rarity || "Normal",
+      ilvl: item.ilvl ?? null,
+      icon: item.icon || "",
+      properties: itemProperties(item),
+      mods: (item.explicitMods || []).map(cleanGameText),
+      implicit: (item.implicitMods || []).map(cleanGameText),
+      runes: [],
+      sockets: 0
+    };
+  });
+  const flaskOrder = { "Life Flask": 0, "Mana Flask": 1, Charm: 2 };
+  flasks.sort((left, right) => (flaskOrder[left.slot] ?? 9) - (flaskOrder[right.slot] ?? 9));
+
+  return {
+    updatedAt: model.updatedUtc || model.lastCheckedUtc || null,
+    items,
+    flasks,
+    pob: model.pathOfBuildingExport || null
   };
 };
 
@@ -216,6 +309,17 @@ const main = async () => {
         browser = characterSession.browser;
         page = characterSession.page;
 
+        let model = null;
+        page.on("response", async (response) => {
+          if (!/\/model\//.test(response.url())) return;
+          try {
+            const payload = await response.json();
+            if (payload?.charModel) model = payload.charModel;
+          } catch {
+            /* non-JSON model response; the DOM fallback still works */
+          }
+        });
+
         await page.goto(activeCharacter.href, {
           waitUntil: "domcontentloaded",
           timeout: 60000
@@ -228,11 +332,17 @@ const main = async () => {
           active = {
             ...active,
             ...parsed,
+            level: parsed.level ?? model?.level ?? active.level,
+            class: parsed.class ?? model?.class ?? null,
             sheetFetchedAt:
               minutes === null
                 ? null
                 : new Date(Date.now() - minutes * 60000).toISOString()
           };
+        }
+        if (model) {
+          active.gear = compactGear(model);
+          active.gearFetchedAt = model.updatedUtc || model.lastCheckedUtc || null;
         }
       } catch (error) {
         console.error(
@@ -259,7 +369,11 @@ const main = async () => {
   }
 };
 
-main().catch((error) => {
-  console.error(error?.stack || String(error));
-  process.exitCode = 1;
-});
+export { compactGear, parseCharacterPage };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error?.stack || String(error));
+    process.exitCode = 1;
+  });
+}
