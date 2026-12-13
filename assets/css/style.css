@@ -16,6 +16,13 @@
   --alive: #86a96b;
   --alive-bright: #b3d58f;
   --unknown: #c49a4a;
+  --chart-taste: #5fc8ff;
+  --chart-taste-glow: rgba(95, 200, 255, 0.22);
+  --chart-death: #ff715d;
+  --chart-rival: #f2c766;
+  --chart-created: #9fb0c0;
+  --chart-grid: rgba(228, 234, 240, 0.1);
+  --chart-axis: #b5aa98;
   --line: rgba(201, 162, 39, 0.16);
   --line-strong: rgba(201, 162, 39, 0.32);
   --line-soft: rgba(235, 225, 204, 0.08);
@@ -1022,20 +1029,32 @@ p { margin: 0; }
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-family: var(--mono);
   font-size: 0.61rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--bone-dim);
 }
 
 .legend-item { display: inline-flex; align-items: center; gap: 8px; }
-.legend-swatch { width: 20px; height: 3px; border-radius: 2px; background: var(--gold); }
-.legend-swatch.is-unknown {
-  background: repeating-linear-gradient(90deg, var(--faint) 0 5px, transparent 5px 9px);
+.legend-swatch { width: 20px; height: 3px; border-radius: 2px; background: var(--chart-taste); }
+.legend-swatch.is-taste {
+  background: var(--chart-taste);
+  box-shadow: 0 0 8px rgba(95, 200, 255, 0.45);
 }
-.legend-swatch.is-ref { height: 1px; background: var(--blood); }
+.legend-swatch.is-deaths {
+  background: var(--chart-death);
+  box-shadow: 0 0 8px rgba(255, 113, 93, 0.35);
+}
+.legend-swatch.is-rival {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: var(--chart-rival);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(242, 199, 102, 0.35);
+}
 
 .chart-scroll {
   overflow-x: auto;
@@ -1070,26 +1089,68 @@ p { margin: 0; }
 #race-chart text {
   font-family: var(--mono);
   font-size: 10px;
-  fill: var(--faint);
+  fill: var(--chart-axis);
   letter-spacing: 0.04em;
 }
 
-#race-chart .grid-line { stroke: rgba(235, 225, 204, 0.055); stroke-width: 1; }
-#race-chart .axis-line { stroke: rgba(201, 162, 39, 0.22); stroke-width: 1; }
-#race-chart .axis-title { fill: var(--faint); font-size: 9px; letter-spacing: 0.12em; }
-#race-chart .line-glow { fill: none; stroke: rgba(201, 162, 39, 0.18); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
-#race-chart .line-main { fill: none; stroke: var(--gold-bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-#race-chart .level-dot { fill: var(--bg); stroke: var(--gold-bright); stroke-width: 2; }
-#race-chart .level-dot:hover { fill: var(--gold-bright); }
+#race-chart .grid-line { stroke: var(--chart-grid); stroke-width: 1; }
+#race-chart .axis-title { fill: var(--chart-axis); font-size: 9.5px; letter-spacing: 0.12em; }
+#race-chart .axis-tick { fill: var(--chart-axis); font-size: 10px; }
+#race-chart .axis-tick.is-snapshot { fill: var(--muted); }
+
+#race-chart .line-glow {
+  fill: none;
+  stroke: var(--chart-taste-glow);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#race-chart .line-main {
+  fill: none;
+  stroke: var(--chart-taste);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(95, 200, 255, 0.3));
+}
+#race-chart .level-dot { fill: #0a141c; stroke: var(--chart-taste); stroke-width: 2.4; }
+#race-chart .level-dot:hover { fill: var(--chart-taste); }
+
 #race-chart .level-label { fill: var(--bone-dim); font-size: 9px; }
-#race-chart .start-band { fill: rgba(168, 52, 42, 0.06); }
-#race-chart .start-line { stroke: rgba(168, 52, 42, 0.5); stroke-width: 1; stroke-dasharray: 3 4; }
-#race-chart .start-label { fill: rgba(212, 81, 63, 0.8); font-size: 9px; letter-spacing: 0.08em; }
-#race-chart .unknown-zone { fill: url(#fogPattern); opacity: 0.35; }
-#race-chart .unknown-text { fill: rgba(235, 225, 204, 0.45); font-family: var(--serif); font-size: 22px; letter-spacing: 0.06em; }
-#race-chart .unknown-sub { fill: var(--faint); font-size: 9px; letter-spacing: 0.12em; }
-#race-chart .ref-line { stroke: rgba(168, 52, 42, 0.35); stroke-width: 1; stroke-dasharray: 2 5; }
-#race-chart .ref-label { fill: rgba(212, 81, 63, 0.55); font-size: 9px; }
+#race-chart .level-label.is-created { fill: var(--chart-created); }
+#race-chart .level-label.is-snapshot { fill: var(--muted); }
+#race-chart .taste-label { fill: var(--chart-taste); font-size: 10px; font-weight: 600; }
+#race-chart .rival-label { fill: var(--chart-rival); font-size: 10px; font-weight: 600; }
+#race-chart .gap-label { fill: rgba(235, 225, 204, 0.55); font-size: 9px; letter-spacing: 0.12em; }
+#race-chart .gap-title { fill: rgba(235, 225, 204, 0.46); font-family: var(--serif); font-size: 13px; letter-spacing: 0.12em; }
+#race-chart .gap-subtitle { fill: rgba(235, 225, 204, 0.4); font-size: 8px; letter-spacing: 0.14em; }
+
+#race-chart .start-band { fill: rgba(159, 176, 192, 0.04); }
+#race-chart .start-line { stroke: rgba(159, 176, 192, 0.45); stroke-width: 1; stroke-dasharray: 4 5; }
+#race-chart .start-label { fill: rgba(159, 176, 192, 0.8); font-size: 9px; letter-spacing: 0.08em; }
+
+#race-chart .death-bar { stroke: var(--chart-death); stroke-width: 4; stroke-linecap: round; }
+#race-chart .death-x { stroke: var(--chart-death); stroke-width: 2.2; stroke-linecap: round; }
+#race-chart .death-bracket { fill: none; stroke: rgba(255, 113, 93, 0.7); stroke-width: 1; }
+#race-chart .death-count { fill: var(--chart-death); font-size: 9px; font-weight: 600; letter-spacing: 0.08em; }
+
+#race-chart .rival-line {
+  stroke: rgba(242, 199, 102, 0.55);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 6;
+}
+#race-chart .rival-diamond {
+  fill: var(--chart-rival);
+  stroke: rgba(8, 7, 6, 0.9);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px rgba(242, 199, 102, 0.35));
+}
+
+#race-chart .snapshot-tail {
+  stroke: rgba(95, 200, 255, 0.55);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 5;
+}
 
 .chart-foot {
   display: grid;

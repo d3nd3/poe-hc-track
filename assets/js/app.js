@@ -753,7 +753,8 @@
     const m = { top: 32, right: 28, bottom: 58, left: 58 };
     const plotW = W - m.left - m.right;
     const plotH = H - m.top - m.bottom;
-    const yMax = 12;
+    const tasteLevels = (taste.history || []).map((h) => h.level);
+    const yMax = Math.max(12, rival.level ?? 0, taste.level ?? 0, ...tasteLevels) + 1;
 
     const x = (ms) => m.left + ((ms - t0) / (t1 - t0)) * plotW;
     const y = (level) => m.top + (1 - (level - 1) / (yMax - 1)) * plotH;
@@ -773,20 +774,6 @@
       `Local league attempts plotted over league time. ${deadCount} earlier characters died before a_question_of_taste was created about ${lateHours} hours into the league; the current run reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. Drevakthar is level ${rival.level ?? "?"} on his public profile; his level-up history is not public.`);
     svg.append(title, desc);
 
-    const defs = el("defs");
-    const gradient = el("linearGradient", { id: "lineGradient", x1: "0", y1: "0", x2: "0", y2: "1" });
-    gradient.append(
-      el("stop", { offset: "0%", "stop-color": "rgba(230,198,90,.22)" }),
-      el("stop", { offset: "100%", "stop-color": "rgba(230,198,90,.01)" })
-    );
-    const fog = el("pattern", { id: "fogPattern", width: "8", height: "8", patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
-    fog.append(
-      el("rect", { width: "8", height: "8", fill: "rgba(196,154,74,.05)" }),
-      el("line", { x1: "0", y1: "0", x2: "0", y2: "8", stroke: "rgba(196,154,74,.18)", "stroke-width": "2" })
-    );
-    defs.append(gradient, fog);
-    svg.append(defs);
-
     const plot = el("g");
     svg.append(plot);
 
@@ -795,7 +782,7 @@
       const yy = y(lvl);
       plot.append(el("line", { x1: m.left, y1: yy, x2: W - m.right, y2: yy, class: "grid-line" }));
       if (lvl === 1 || lvl % 2 === 1) {
-        plot.append(el("text", { x: m.left - 12, y: yy + 3.5, "text-anchor": "end" }, lvl));
+        plot.append(el("text", { x: m.left - 12, y: yy + 3.5, "text-anchor": "end", class: "axis-tick" }, lvl));
       }
     }
 
@@ -804,10 +791,10 @@
     for (let h = 0; h <= maxH; h += tickStep) {
       const xx = x(t0 + h * 3600000);
       plot.append(el("line", { x1: xx, y1: m.top, x2: xx, y2: H - m.bottom, class: "grid-line" }));
-      plot.append(el("text", { x: xx, y: H - m.bottom + 20, "text-anchor": "middle" }, `+${h}h`));
+      plot.append(el("text", { x: xx, y: H - m.bottom + 20, "text-anchor": "middle", class: "axis-tick" }, `+${h}h`));
     }
     const lastX = x(t1);
-    plot.append(el("text", { x: lastX, y: H - m.bottom + 20, "text-anchor": "end" }, "snapshot"));
+    plot.append(el("text", { x: lastX, y: H - m.bottom + 20, "text-anchor": "end", class: "axis-tick is-snapshot" }, "snapshot"));
 
     // axis labels
     plot.append(el("text", { x: m.left + plotW / 2, y: H - 12, "text-anchor": "middle", class: "axis-title" }, "LEAGUE TIME SINCE START"));
@@ -824,23 +811,22 @@
 
     // dead attempts
     const graves = (graveyard.characters || []).slice().reverse();
-    const graveColors = ["rgba(212,81,63,.85)", "rgba(168,52,42,.8)", "rgba(120,42,36,.75)"];
     graves.forEach((g, i) => {
       const start = parse(g.createdAt);
       const end = parse(g.diedAt);
       const x1 = x(start);
       const x2 = x(end);
-      const yy = y(2) + (i - 1) * 9;
+      const yy = y(2) + (i - 1) * 10;
+      const opacity = Math.max(0.55, 0.95 - i * 0.14);
       const group = el("g");
       group.append(
         el("line", {
           x1, y1: yy, x2, y2: yy,
-          stroke: graveColors[i % graveColors.length],
-          "stroke-width": 3,
-          "stroke-linecap": "round",
-          opacity: 0.9
+          class: "death-bar",
+          opacity
         }),
-        el("circle", { cx: x2, cy: yy, r: 3.4, fill: "var(--blood-bright)", opacity: 0.95 })
+        el("line", { x1: x2 - 3.2, y1: yy - 3.2, x2: x2 + 3.2, y2: yy + 3.2, class: "death-x", opacity }),
+        el("line", { x1: x2 - 3.2, y1: yy + 3.2, x2: x2 + 3.2, y2: yy - 3.2, class: "death-x", opacity })
       );
       const hit = el("circle", { cx: (x1 + x2) / 2, cy: yy, r: 10, fill: "transparent" });
       const tip = el("title", {}, `${g.name} · ${g.class} · level ${g.level} · ${fmtDuration(g.lifespanMinutes / 60)} alive · died in ${g.area}`);
@@ -855,9 +841,15 @@
     if (firstGrave && lastGrave) {
       const gx1 = x(firstGrave) - 5;
       const gx2 = x(lastGrave) + 8;
-      const gy = y(2) + 30;
-      plot.append(el("path", { d: `M${gx1} ${gy} v-6 H${gx2} v6`, fill: "none", stroke: "rgba(212,81,63,.45)", "stroke-width": "1" }));
-      plot.append(el("text", { x: (gx1 + gx2) / 2, y: gy + 16, "text-anchor": "middle", fill: "rgba(212,81,63,.75)", "font-size": "9", "letter-spacing": ".08em" }, "3 deaths"));
+      const gy = y(2) - 20;
+      plot.append(el("path", { d: `M${gx1} ${gy} v6 H${gx2} v-6`, fill: "none", class: "death-bracket" }));
+      plot.append(el("text", { x: (gx1 + gx2) / 2, y: gy - 6, "text-anchor": "middle", class: "death-count" }, `${graves.length} deaths`));
+    }
+
+    // rival current level: reference line only, not a timeline
+    if (rival.level != null) {
+      const ry = y(rival.level);
+      plot.append(el("line", { x1: m.left, y1: ry, x2: lastX, y2: ry, class: "rival-line" }));
     }
 
     // current run line
@@ -893,9 +885,7 @@
             y1: m.top,
             x2: gx,
             y2: H - m.bottom,
-            stroke: "rgba(235,225,204,.08)",
-            "stroke-width": "1",
-            "stroke-dasharray": "2 5"
+            class: "gap-line"
           })
         );
         plot.append(
@@ -905,9 +895,7 @@
               x: gx,
               y: y(10),
               "text-anchor": "middle",
-              fill: "rgba(235,225,204,.25)",
-              "font-size": "9",
-              "letter-spacing": ".12em"
+              class: "gap-label"
             },
             `${Math.round(gap.hours)}h gap`
           )
@@ -917,7 +905,7 @@
       // dotted tail to snapshot
       plot.append(el("line", {
         x1: last.x, y1: last.y, x2: snapshotPoint.x, y2: snapshotPoint.y,
-        stroke: "rgba(230,198,90,.35)", "stroke-width": "1.5", "stroke-dasharray": "3 5"
+        class: "snapshot-tail"
       }));
 
       points.forEach((p) => {
@@ -928,11 +916,11 @@
       });
 
       // labels for first and last
-      plot.append(el("text", { x: points[0].x + 6, y: points[0].y + 18, class: "level-label", "text-anchor": "start" }, "L1 · created"));
-      plot.append(el("text", { x: last.x - 6, y: last.y - 12, class: "level-label", "text-anchor": "end" }, `L${last.level} · ${levelClock}`));
+      plot.append(el("text", { x: points[0].x - 8, y: points[0].y - 8, class: "level-label is-created", "text-anchor": "end" }, "L1 · created"));
+      plot.append(el("text", { x: last.x - 6, y: last.y - 12, class: "taste-label", "text-anchor": "end" }, `L${last.level} · ${levelClock}`));
 
       // small "no further levels" label near snapshot
-      plot.append(el("text", { x: snapshotPoint.x, y: snapshotPoint.y + 18, class: "level-label", "text-anchor": "end", opacity: ".65" }, "snapshot"));
+      plot.append(el("text", { x: snapshotPoint.x, y: snapshotPoint.y + 18, class: "level-label is-snapshot", "text-anchor": "end", opacity: ".8" }, "snapshot"));
     }
 
     // rival's current level: known, but without a level-up timeline
@@ -941,24 +929,12 @@
       const ry = y(rival.level);
       const diamond = el("path", {
         d: `M${rx} ${ry - 6} L${rx + 6} ${ry} L${rx} ${ry + 6} L${rx - 6} ${ry} Z`,
-        fill: "var(--gold-bright)",
-        stroke: "rgba(8,7,6,.9)",
-        "stroke-width": "1.5"
+        class: "rival-diamond"
       });
       diamond.append(el("title", {}, `Drevakthar · level ${rival.level} · current level from poe.ninja · no level-up history`));
       plot.append(diamond);
-      plot.append(el("text", { x: rx - 10, y: ry + 3, class: "level-label", "text-anchor": "end" }, `L${rival.level} · profile`));
+      plot.append(el("text", { x: rx - 10, y: ry - 7, class: "rival-label", "text-anchor": "end" }, `L${rival.level} · current`));
     }
-
-    // rival annotation
-    const boxW = 202;
-    const boxH = 72;
-    const boxX = W - m.right - boxW;
-    const boxY = m.top + 12;
-    plot.append(el("rect", { x: boxX, y: boxY, width: boxW, height: boxH, fill: "rgba(0,0,0,.22)", stroke: "rgba(196,154,74,.3)", "stroke-dasharray": "4 4" }));
-    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 24, "text-anchor": "middle", class: "unknown-text", "font-size": "15" }, "DREVAKTHAR"));
-    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 42, "text-anchor": "middle", class: "unknown-sub" }, `LEVEL ${rival.level ?? "?"} · ${(rival.class || "CLASS UNKNOWN").toUpperCase()}`));
-    plot.append(el("text", { x: boxX + boxW / 2, y: boxY + 56, "text-anchor": "middle", class: "unknown-sub" }, "CURRENT LEVEL ONLY"));
 
     // gap between the last corpse and the current run
     if (taste.createdAt && graves.length) {
@@ -967,8 +943,8 @@
       const gapHours = Math.round((parse(taste.createdAt) - parse(graves[0].diedAt)) / 3600000);
       const gapX = (lastDeathX + createdX) / 2;
       if (createdX - lastDeathX > 80) {
-        plot.append(el("text", { x: gapX, y: y(6), "text-anchor": "middle", fill: "rgba(235,225,204,.18)", "font-family": "Cinzel, serif", "font-size": "13", "letter-spacing": ".12em" }, `${gapHours}h gap`));
-        plot.append(el("text", { x: gapX, y: y(6) + 15, "text-anchor": "middle", fill: "rgba(235,225,204,.14)", "font-size": "8", "letter-spacing": ".14em" }, "no recorded events"));
+        plot.append(el("text", { x: gapX, y: y(6), "text-anchor": "middle", class: "gap-title" }, `${gapHours}h gap`));
+        plot.append(el("text", { x: gapX, y: y(6) + 15, "text-anchor": "middle", class: "gap-subtitle" }, "no recorded events"));
       }
     }
 
@@ -976,9 +952,9 @@
     const legend = $("#chart-legend");
     if (legend) {
       legend.innerHTML = `
-        <span class="legend-item"><i class="legend-swatch"></i> a_question_of_taste</span>
-        <span class="legend-item"><i class="legend-swatch" style="background:var(--blood-bright)"></i> deaths</span>
-        <span class="legend-item"><i class="legend-swatch is-unknown"></i> Drevakthar · current level</span>`;
+        <span class="legend-item"><i class="legend-swatch is-taste"></i> a_question_of_taste</span>
+        <span class="legend-item"><i class="legend-swatch is-deaths"></i> deaths</span>
+        <span class="legend-item"><i class="legend-swatch is-rival"></i> Drevakthar · current level</span>`;
     }
 
     // callout
@@ -987,7 +963,7 @@
       callout.innerHTML = `<strong>Active time: ${levelClock} to level ${taste.level}.</strong> ${wallClock ? `Wall clock: ${wallClock} (gaps over 30 minutes are capped in the active estimate). ` : ""}Character created +${lateHours}h into the league. ${esc(rival.name)} is level ${rival.level ?? "?"}; only his current level is public, not his level-up timeline.`;
     }
 
-    // start mobile readers at the live end of the timeline, where the gold line is
+    // start mobile readers at the live end of the timeline, where the current run line is
     const scroller = $("#chart-scroll");
     if (scrollMobile && scroller && window.innerWidth < 780) {
       requestAnimationFrame(() => {
