@@ -36,12 +36,14 @@ Opening `index.html` directly with `file://` will block the `fetch()` of
 | The three dead league-start characters | local `Client.txt` | confirmed |
 | Drevakthar's level 8 and three league characters | his public poe.ninja profile | confirmed |
 | Drevakthar's two suspected deaths | two level 3 characters in SSF Conquerors, the parent league for dead HC characters | **inferred** |
-| Drevakthar's class, gear, tree, level-up history | not fetched by poe.ninja yet | unknown |
+| Drevakthar's class, stats, and skills | his public poe.ninja character sheet | confirmed |
+| Drevakthar's level-up history | not exposed by poe.ninja | unknown |
 | All-time character count since PoE2 release | not available from a public profile without a full account index | unknown |
 | Ladder weather | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
 
-The footnote under the Tale of the Tape says this too. The site deliberately
-does not invent Drevakthar's class or level-up timeline.
+The footnote under the Tale of the Tape says this too. Drevakthar's class and
+stats are from his public poe.ninja sheet. The site deliberately does not invent
+his level-up timeline.
 
 ## Deploy
 
@@ -71,8 +73,8 @@ What it does on each run:
    clock, and the graveyard.
 2. Refreshes the public HC SSF ladder if the existing snapshot is more than two
    hours old.
-3. Scrapes Drevakthar's poe.ninja character list **only when PoE2 is not
-   running**.
+3. Scrapes Drevakthar's poe.ninja character list and active character sheet
+   **only when PoE2 is not running**.
 4. Commits and pushes `data/snapshot.json` if anything meaningful changed.
    That push triggers the GitHub Pages workflow.
 
@@ -153,27 +155,19 @@ local time; on this machine they match UTC, which is what the site uses.
 
 ### Drevakthar
 
-His profile already exposes the character list and level. To fill in class,
-gear, tree, and survivability:
+His public sheet is fetched: level 8 Warrior, mace skills, 270 life, 101 armour,
+25% block. The scraper reads the profile list first, then opens the active HC
+character in a **fresh headless browser** — a same-page jump from the profile
+table triggers Cloudflare's challenge. If the sheet goes stale, Drevakthar can
+log into poe.ninja and hit **Refresh character**; the auto-sync picks it up when
+PoE2 is closed.
 
-1. Drevakthar logs into poe.ninja.
-2. Opens <https://poe.ninja/poe2/profile/4lfalfa-4706>.
-3. Clicks **Refresh character** on Drevakthar (poe.ninja currently says the
-   character is "too low level" and has not fetched the sheet).
+The updater writes `class`, `sheet`, `sheetFetchedAt`, `build`, `characters`,
+and `notes`. To import a saved scrape without launching a browser:
 
-Then update `data/snapshot.json`:
-
-```json
-{
-  "class": "Mercenary",
-  "ascendancy": "Tactician",
-  "timeToLevelHours": 1.2,
-  "levelsPerHour": 6.7,
-  "history": [
-    { "t": "2026-12-13T02:00:00Z", "level": 2 }
-  ],
-  "campaign": { "...": "..." }
-}
+```bash
+node scripts/scrape_ninja.mjs > /tmp/ninja.json
+python3 scripts/refresh_snapshot.py --skip-local --skip-ladder --ninja-json /tmp/ninja.json
 ```
 
 The rendering code picks up any of those fields automatically. If a field is
@@ -187,8 +181,8 @@ the account's PoE2 characters indexable at any level, which is the only
 practical way to get the all-time character count and the class/gear layer.
 
 For now, the local client log covers a_question_of_taste's side, and Drevakthar's
-profile covers his level and visible character list. The site is designed to
-look intentional while one side is still foggy.
+profile covers his class, stats, skills, and visible character list. The only
+remaining fog is the Sorceress sheet, pending the account support fix.
 
 ## Files
 

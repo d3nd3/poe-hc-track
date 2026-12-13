@@ -4,12 +4,12 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T12:31:20Z",
+    "generatedAt": "2026-12-13T12:56:43Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
     "subtitle": "A highly unofficial survival ledger for two hardcore exiles who have absolutely nothing to prove. Probably.",
-    "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's league character list comes from his public poe.ninja profile (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
+    "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's class, stats, skills, and league character list come from his public poe.ninja profile (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
     "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, no cookies, no tracking. Death predictions are ceremonial guesswork, not financial advice or a real betting pool.",
     "autoSync": {
       "enabled": true,
@@ -23,7 +23,7 @@
       "account": "4lfalfa#4706",
       "owner": "Rival",
       "status": "alive",
-      "class": "Unknown",
+      "class": "Warrior",
       "ascendancy": null,
       "level": 8,
       "createdAt": null,
@@ -38,15 +38,17 @@
       "rank": null,
       "xp": null,
       "build": [
+        "Warrior",
         "HC SSF",
         "Level 8",
-        "Class not fetched"
+        "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
           "level": 8,
-          "hc": true
+          "hc": true,
+          "class": "Warrior"
         },
         {
           "name": "Drevakhor",
@@ -59,13 +61,77 @@
           "hc": false
         }
       ],
-      "portrait": "assets/img/unknown.webp",
+      "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 8. Dead level with you. Unacceptable.",
-      "notes": "poe.ninja shows three league characters: Drevakthar at level 8 in HC SSF, plus Drevakhor and Drevokhan at level 3 in SSF Conquerors. In Hardcore, dead characters move to the parent SSF league, so the two level 3s are suspected deaths. Class and gear are not fetched yet; poe.ninja calls the character 'too low level'.",
+      "quip": "Level 8 Warrior. Dead level with you. Unacceptable.",
+      "notes": "poe.ninja sheet: Level 8 Warrior. 270 life · 29 ES · 101 armour · 25% block · -41% / -36% / -33% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (8). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
-      "campaign": null
+      "campaign": null,
+      "sheet": {
+        "attributes": "45 / 13 / 19",
+        "movementSpeed": "93%",
+        "charges": "3 / 3 / 3",
+        "life": 270,
+        "energyShield": 29,
+        "mana": 144,
+        "spirit": 1,
+        "armour": 101,
+        "damageReduction": "1%",
+        "evasion": 51,
+        "evadeChance": "1%",
+        "block": "25%",
+        "resistances": "-41% / -36% / -33% / 0%",
+        "ehp": "0.3k",
+        "maxHit": "0.3k / 0.2k / 0.2k / 0.2k / 0.3k",
+        "lifeRegen": "1/s",
+        "manaRegen": "7/s",
+        "energyShieldRecharge": "3/s",
+        "passiveTree": "7 / 0 / 0",
+        "skills": [
+          {
+            "name": "Mace Strike",
+            "level": 3
+          },
+          {
+            "name": "Concentrated Area",
+            "level": null
+          },
+          {
+            "name": "Fire Attunement",
+            "level": null
+          },
+          {
+            "name": "Boneshatter",
+            "level": 3
+          },
+          {
+            "name": "Impact Shockwave",
+            "level": null
+          },
+          {
+            "name": "Raise Shield",
+            "level": 1
+          },
+          {
+            "name": "Earthquake",
+            "level": 2
+          },
+          {
+            "name": "Frost Bomb",
+            "level": 2
+          },
+          {
+            "name": "Infernal Cry (trigger)",
+            "level": 3
+          },
+          {
+            "name": "Rolling Slam",
+            "level": 1
+          }
+        ]
+      },
+      "sheetFetchedAt": "2026-12-13T12:10:28.536Z"
     },
     {
       "id": "taste",

@@ -106,6 +106,7 @@
     renderHero();
     renderFighters();
     renderTape();
+    renderBuilds();
     renderChart();
     renderGraveyard();
     renderLadder();
@@ -326,9 +327,20 @@
     const tasteAhead = rival.level != null && taste.level != null && taste.level > rival.level;
     const rivalDiesLess = rival.deaths != null && taste.deaths != null && rival.deaths < taste.deaths;
     const tasteFaster = rival.levelsPerHour == null && taste.levelsPerHour != null;
+    const rivalRead = rivalAhead
+      ? "Ahead by one. Suspicious."
+      : (rival.level != null && taste.level != null && rival.level === taste.level
+          ? "Dead level. Suspicious."
+          : "Behind. Delicious.");
+
+    const rivalBuildLabel = rival.class === "Unknown"
+      ? "—"
+      : `${rival.class}${(rival.sheet?.skills || []).some((skill) => skill.name === "Boneshatter") ? " · Boneshatter" : ""}`;
+    const tasteBuildLabel = taste.class === "Sorceress" ? "Sorceress · undisclosed" : (taste.class || "—");
 
     const rows = [
       ["Class", rival.class || "—", taste.class || "—", false, false],
+      ["Build", rivalBuildLabel, tasteBuildLabel, false, false],
       ["Level", rival.level != null ? `${rival.level}` : "—", taste.level != null ? `${taste.level}` : "—", rivalAhead, tasteAhead],
       ["Visible characters", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", false, false],
       ["League deaths", rival.deaths != null ? `${rival.deaths}` : "—", taste.deaths != null ? `${taste.deaths}` : "—", rivalDiesLess, false],
@@ -340,7 +352,7 @@
       ["Ladder rank", "—", taste.rank != null ? `#${fmtNum(taste.rank)}` : "Not in top 1,000", false, false],
       ["Last seen", rival.lastSeen ? `${fmtUTC(rival.lastSeen)} UTC` : "—", taste.lastSeen ? `${fmtUTC(taste.lastSeen)} UTC` : "—", false, false],
       ["Public profile", rival.profileUrl ? "Linked" : "Not linked", taste.profileUrl ? "Linked" : "Pending support", false, false],
-      ["Oracle's read", "Ahead by one. Suspicious.", "Doomed, probably.", false, false]
+      ["Oracle's read", rivalRead, "Doomed, probably.", false, false]
     ];
 
     const body = $("#tape-body");
@@ -355,6 +367,110 @@
 
     const note = $("#tape-note");
     if (note) note.textContent = `Snapshot ${fmtUTC(state.data.meta.generatedAt)} UTC · ladder top ${ladder.topLevel}`;
+  }
+
+  /* ---------------------------------------------------------------
+     Build sheets
+  --------------------------------------------------------------- */
+
+  function renderBuilds() {
+    const grid = $("#build-grid");
+    if (!grid) return;
+    const { rival, taste } = players();
+    grid.innerHTML = buildCardMarkup(rival) + buildCardMarkup(taste);
+  }
+
+  function buildCardMarkup(p) {
+    const sheet = p.sheet || null;
+    const skills = sheet?.skills || [];
+    const mainSkills = skills.filter((s) => s.level != null);
+    const supports = skills.filter((s) => s.level == null);
+    const isRival = p.id === "drevakthar";
+    const accent = p.class === "Warrior"
+      ? "#c86b4a"
+      : p.class === "Sorceress"
+        ? "#7a8fd0"
+        : "var(--gold)";
+
+    const stats = sheet
+      ? [
+          ["Life", sheet.life],
+          ["Energy shield", sheet.energyShield],
+          ["Mana", sheet.mana],
+          ["Armour", sheet.armour],
+          ["Evasion", sheet.evasion],
+          ["Block", sheet.block],
+          ["EHP", sheet.ehp],
+          ["Movement", sheet.movementSpeed]
+        ]
+      : [
+          ["Life", "—"],
+          ["Energy shield", "—"],
+          ["Mana", "—"],
+          ["Armour", "—"],
+          ["Evasion", "—"],
+          ["Block", "—"],
+          ["EHP", "—"],
+          ["Movement", "—"]
+        ];
+
+    const statMarkup = stats.map(([label, value]) => `
+      <div class="build-stat">
+        <span>${esc(label)}</span>
+        <strong>${value == null ? "—" : esc(value)}</strong>
+      </div>`).join("");
+
+    const mainMarkup = mainSkills.map((skill) => `
+      <span class="skill-chip"><b>${esc(skill.name)}</b><i>${skill.level}</i></span>`).join("");
+
+    const supportMarkup = supports.map((skill) => `
+      <span class="skill-chip is-support">${esc(skill.name)}</span>`).join("");
+
+    const resistLine = sheet?.resistances
+      ? `<div class="build-resists"><span>Resistances</span><strong>${esc(sheet.resistances)}</strong></div>`
+      : "";
+
+    const foot = sheet
+      ? `<div class="build-foot">
+           <span>Sheet fetched <span data-age-since="${esc(p.sheetFetchedAt)}">—</span> ago</span>
+           ${p.profileUrl ? `<a href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>` : ""}
+         </div>`
+      : `<div class="build-foot">
+           <span>No public sheet. The log knows levels, areas, and screams.</span>
+           <a href="#join">How to fix</a>
+         </div>`;
+
+    return `
+      <article class="build-card" style="--class-accent:${accent}">
+        <div class="build-head">
+          <div class="build-portrait">
+            <img src="${esc(p.portrait)}" alt="" width="64" height="64" loading="lazy">
+          </div>
+          <div class="build-id">
+            <p class="build-eyebrow">${isRival ? "The rival" : "You"}</p>
+            <h3>${esc(p.name)}</h3>
+            <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
+          </div>
+          <span class="build-badge ${sheet ? "is-public" : "is-local"}">${sheet ? "Public sheet" : "Local log only"}</span>
+        </div>
+        <div class="build-stat-grid">${statMarkup}</div>
+        ${resistLine}
+        <div class="build-skills">
+          <div class="build-skill-block">
+            <h4>Main skills</h4>
+            <div class="skill-chips">${mainMarkup || '<span class="skill-none">Undisclosed</span>'}</div>
+          </div>
+          <div class="build-skill-block">
+            <h4>Supports</h4>
+            <div class="skill-chips">${supportMarkup || '<span class="skill-none">Undisclosed</span>'}</div>
+          </div>
+        </div>
+        <div class="build-extra">
+          <span>Passive tree: <b>${sheet?.passiveTree ?? "—"}</b></span>
+          <span>Attributes: <b>${sheet?.attributes ?? "—"}</b></span>
+        </div>
+        ${foot}
+      </article>`;
   }
 
   /* ---------------------------------------------------------------
@@ -699,6 +815,9 @@
       const hcLine = hc.length
         ? `${hc.map(label).join(" and ")} ${hc.length === 1 ? "is" : "are"} still in HC SSF.`
         : "No hardcore character is currently visible.";
+      const sheetLine = rival.class && rival.class !== "Unknown"
+        ? `His ${rival.class} sheet is now public; the cause of the suspected deaths remains a mystery.`
+        : "poe.ninja has not fetched his class or gear yet, so the cause of the suspected deaths remains a mystery.";
       const profileLink = rival.profileUrl
         ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">
              <svg><use href="#i-link"></use></svg> poe.ninja
@@ -719,7 +838,7 @@
           <div><strong>${rival.deaths}</strong><span>suspected deaths</span></div>
           <div><strong>${rival.level}</strong><span>active level</span></div>
         </div>
-        <p class="rival-grave-note">${ssfLine} ${hcLine} poe.ninja has not fetched his class or gear yet, so the cause of the suspected deaths remains a mystery. The mud has not commented.</p>
+        <p class="rival-grave-note">${ssfLine} ${hcLine} ${sheetLine} The mud has not commented.</p>
         <p class="rival-grave-fine">League-cycle view only. The all-time character count is hidden until the account is fully indexed.</p>`;
     }
   }

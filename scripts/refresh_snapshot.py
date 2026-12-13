@@ -296,21 +296,27 @@ def guess_portrait(class_name: str) -> str:
     mapping = {
         "Sorceress": "assets/img/sorceress.webp",
         "Monk": "assets/img/monk.webp",
+        "Warrior": "assets/img/warrior.webp",
     }
     return mapping.get(class_name, "assets/img/unknown.webp")
 
 
 def relative_quip(rival: dict, taste_level: int | None) -> str:
     rival_level = rival.get("level")
+    class_bit = (
+        f" {rival['class']}"
+        if rival.get("class") and rival["class"] != "Unknown"
+        else ""
+    )
     if taste_level is None or rival_level is None:
-        return f"Level {rival_level or '?'}. The scoreboard is under construction."
+        return f"Level {rival_level or '?'}{class_bit}. The scoreboard is under construction."
     if rival_level > taste_level:
         diff = rival_level - taste_level
-        return f"Level {rival_level}. {diff} level{'s' if diff != 1 else ''} ahead and radiating confidence."
+        return f"Level {rival_level}{class_bit}. {diff} level{'s' if diff != 1 else ''} ahead and radiating confidence."
     if rival_level == taste_level:
-        return f"Level {rival_level}. Dead level with you. Unacceptable."
+        return f"Level {rival_level}{class_bit}. Dead level with you. Unacceptable."
     diff = taste_level - rival_level
-    return f"Level {rival_level}. {diff} level{'s' if diff != 1 else ''} behind. The oracle is surprised."
+    return f"Level {rival_level}{class_bit}. {diff} level{'s' if diff != 1 else ''} behind. The oracle is surprised."
 
 
 def active_hours(character: dict, through: datetime) -> float:
@@ -511,12 +517,13 @@ def update_rival(
     skip_if_playing: bool,
     verbose: bool,
     log_path: Path,
+    ninja_json: Path | None = None,
 ) -> bool:
     rival = next((p for p in snapshot["players"] if p["id"] == "drevakthar"), None)
     if rival is None:
         raise SystemExit("snapshot is missing the drevakthar player")
 
-    if skip_if_playing:
+    if skip_if_playing and ninja_json is None:
         if is_game_running():
             if verbose:
                 print("PoE2 is running; skipping the poe.ninja browser scrape.")
@@ -526,55 +533,113 @@ def update_rival(
                 print("Client.txt was written recently; assuming PoE2 is active and skipping the browser scrape.")
             return False
 
-    try:
-        result = subprocess.run(
-            ["node", str(ROOT / "scripts/scrape_ninja.mjs"), url],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            timeout=120,
-            env={**os.environ, "HOME": str(Path.home())},
-        )
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        print(f"poe.ninja scrape failed: {exc}", file=sys.stderr)
-        return False
+    if ninja_json is not None:
+        try:
+            payload = json.loads(Path(ninja_json).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"Could not read --ninja-json: {exc}", file=sys.stderr)
+            return False
+    else:
+        try:
+            result = subprocess.run(
+                ["node", str(ROOT / "scripts/scrape_ninja.mjs"), url],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=150,
+                env={**os.environ, "HOME": str(Path.home())},
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            print(f"poe.ninja scrape failed: {exc}", file=sys.stderr)
+            return False
 
-    if result.returncode != 0:
-        print(
-            f"poe.ninja scrape returned {result.returncode}: "
-            f"{result.stderr.strip()[:300]}",
-            file=sys.stderr,
-        )
-        return False
+        if result.returncode != 0:
+            print(
+                f"poe.ninja scrape returned {result.returncode}: "
+                f"{result.stderr.strip()[:300]}",
+                file=sys.stderr,
+            )
+            return False
 
-    try:
-        payload = json.loads(result.stdout)
-        characters = payload.get("characters") or []
-    except (ValueError, TypeError):
-        print("poe.ninja scrape returned invalid JSON.", file=sys.stderr)
-        return False
+        try:
+            payload = json.loads(result.stdout)
+        except (ValueError, TypeError):
+            print("poe.ninja scrape returned invalid JSON.", file=sys.stderr)
+            return False
 
+    characters = payload.get("characters") or []
     if not characters:
         return False
 
     hc = [item for item in characters if item.get("hc")]
     ssf = [item for item in characters if not item.get("hc")]
-    active = max(hc or ssf, key=lambda item: item.get("level") or 0)
+    active_list = max(hc or ssf, key=lambda item: item.get("level") or 0)
+    active_payload = payload.get("active") or {}
 
-    old = {key: rival.get(key) for key in ("name", "level", "deaths", "attempts", "status", "characters")}
-    rival["name"] = active.get("name") or rival["name"]
-    rival["level"] = active.get("level")
+    old = {
+        key: rival.get(key)
+        for key in (
+            "name",
+            "level",
+            "class",
+            "sheet",
+            "sheetFetchedAt",
+            "deaths",
+            "attempts",
+            "status",
+            "characters",
+            "notes",
+        )
+    }
+
+    rival["name"] = active_payload.get("name") or active_list.get("name") or rival["name"]
+    rival["level"] = active_payload.get("level") or active_list.get("level")
+    if active_payload.get("class"):
+        rival["class"] = active_payload["class"]
+    elif not rival.get("class"):
+        rival["class"] = "Unknown"
+    if active_payload.get("ascendancy") is not None:
+        rival["ascendancy"] = active_payload["ascendancy"]
+
+    new_sheet = active_payload.get("sheet")
+    if new_sheet:
+        if new_sheet != rival.get("sheet"):
+            rival["sheet"] = new_sheet
+            rival["sheetFetchedAt"] = active_payload.get("sheetFetchedAt")
+        elif not rival.get("sheetFetchedAt"):
+            rival["sheetFetchedAt"] = active_payload.get("sheetFetchedAt")
+
     rival["attempts"] = len(characters)
     rival["deaths"] = len(ssf)
     rival["status"] = "alive" if hc else "unknown"
     rival["profileUrl"] = payload.get("url") or url
-    rival["portrait"] = "assets/img/unknown.webp"
-    rival["build"] = ["HC SSF", f"Level {rival['level']}" if rival["level"] else "Level ?", "Class not fetched"]
-    rival["characters"] = [
-        {"name": item["name"], "level": item["level"], "hc": bool(item.get("hc"))}
-        for item in characters
-    ]
+    rival["portrait"] = guess_portrait(rival.get("class") or "Unknown")
     rival["danger"] = min(70, 25 + rival["deaths"] * 8)
+
+    sheet = rival.get("sheet") or {}
+    skills = sheet.get("skills") or []
+    level_skills = [item["name"] for item in skills if item.get("level")]
+
+    build = []
+    if rival.get("class") and rival["class"] != "Unknown":
+        build.append(rival["class"])
+    build.extend(["HC SSF", f"Level {rival['level']}" if rival.get("level") else "Level ?"])
+    for preferred in ("Boneshatter", "Earthquake", "Rolling Slam", "Mace Strike"):
+        if preferred in level_skills:
+            build.append(preferred)
+            break
+    rival["build"] = build
+
+    rival["characters"] = []
+    for item in characters:
+        character = {
+            "name": item["name"],
+            "level": item["level"],
+            "hc": bool(item.get("hc")),
+        }
+        if item["name"] == rival["name"] and rival.get("class"):
+            character["class"] = rival["class"]
+        rival["characters"].append(character)
 
     taste_level = next((p.get("level") for p in snapshot["players"] if p["id"] == "taste"), None)
     rival["quip"] = relative_quip(rival, taste_level)
@@ -585,16 +650,56 @@ def update_rival(
     hc_names = ", ".join(
         f"{item['name']} ({item['level']})" for item in hc if item.get("name")
     ) or "none"
-    rival["notes"] = (
-        f"poe.ninja shows {len(characters)} league characters. HC SSF: {hc_names}. "
-        f"SSF Conquerors: {ssf_names}. In Hardcore, dead characters move to the parent "
-        f"SSF league, so the SSF characters are suspected deaths. Class and gear are not "
-        f"fetched yet; poe.ninja calls the character 'too low level'."
+
+    sheet_bits = []
+    if sheet.get("life") is not None:
+        sheet_bits.append(f"{sheet['life']} life")
+    if sheet.get("energyShield") is not None:
+        sheet_bits.append(f"{sheet['energyShield']} ES")
+    if sheet.get("armour") is not None:
+        sheet_bits.append(f"{sheet['armour']} armour")
+    if sheet.get("block"):
+        sheet_bits.append(f"{sheet['block']} block")
+    if sheet.get("resistances"):
+        sheet_bits.append(f"{sheet['resistances']} resists")
+    sheet_line = " · ".join(sheet_bits)
+
+    class_line = (
+        f"Level {rival['level']} {rival['class']}"
+        if rival.get("class") and rival["class"] != "Unknown"
+        else f"Level {rival['level']} (class not fetched)"
     )
 
-    new = {key: rival.get(key) for key in ("name", "level", "deaths", "attempts", "status", "characters")}
+    notes = f"poe.ninja sheet: {class_line}."
+    if sheet_line:
+        notes += f" {sheet_line}."
+    notes += (
+        f" The profile shows {len(characters)} league characters. HC SSF: {hc_names}. "
+        f"SSF Conquerors: {ssf_names}. In Hardcore, dead characters move to the parent "
+        f"SSF league, so the SSF characters are suspected deaths."
+    )
+    rival["notes"] = notes
+
+    new = {
+        key: rival.get(key)
+        for key in (
+            "name",
+            "level",
+            "class",
+            "sheet",
+            "sheetFetchedAt",
+            "deaths",
+            "attempts",
+            "status",
+            "characters",
+            "notes",
+        )
+    }
     if verbose:
-        print(f"Rival: {rival['name']} level {rival['level']} · {rival['deaths']} suspected deaths")
+        print(
+            f"Rival: {rival['name']} level {rival['level']} {rival.get('class', '')} · "
+            f"{rival['deaths']} suspected deaths"
+        )
     return new != old
 
 
@@ -648,6 +753,11 @@ def main() -> int:
     parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
     parser.add_argument("--log", type=Path, default=DEFAULT_LOG)
     parser.add_argument("--ninja-url", default=DEFAULT_NINJA_URL)
+    parser.add_argument(
+        "--ninja-json",
+        type=Path,
+        help="use a saved scrape_ninja.mjs JSON instead of launching the browser",
+    )
     parser.add_argument("--skip-local", action="store_true")
     parser.add_argument("--skip-ninja", action="store_true")
     parser.add_argument("--skip-ladder", action="store_true")
@@ -687,6 +797,7 @@ def main() -> int:
                 skip_if_playing=not args.scrape_while_playing,
                 verbose=args.verbose,
                 log_path=args.log,
+                ninja_json=args.ninja_json,
             )
             or changed
         )

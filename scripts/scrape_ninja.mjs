@@ -20,6 +20,83 @@ import { chromium } from "playwright";
 const DEFAULT_URL = "https://poe.ninja/poe2/profile/4lfalfa-4706";
 const url = process.argv[2] || DEFAULT_URL;
 
+const parseCharacterPage = (text) => {
+  const grab = (label) => {
+    const match = text.match(new RegExp(`${label}\\n([^\\n]+)`));
+    return match ? match[1].trim() : null;
+  };
+  const number = (label) => {
+    const value = grab(label);
+    if (!value) return null;
+    const match = value.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+    return match ? Number(match[0]) : null;
+  };
+
+  const header = text.match(/Level\s+(\d+)\s+([A-Za-z]+)/);
+  const lastFetchedText = text.match(/LAST FETCHED\n([^\n]+)/)?.[1]?.trim() || null;
+
+  const skillsBlock =
+    text.split(/\nSkills\n/)[1]?.split(/\n(?:Account|Contribute)\n/)[0] || "";
+  const lines = skillsBlock
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const skills = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (/^\d+$/.test(line) || /^(Passive tree|OPEN|ENLARGE)$/i.test(line)) {
+      if (/^(Passive tree|OPEN|ENLARGE)$/i.test(line)) break;
+      continue;
+    }
+    const next = lines[index + 1];
+    const level = next && /^\d+$/.test(next) ? Number(next) : null;
+    if (level !== null) index += 1;
+    skills.push({ name: line, level });
+  }
+
+  return {
+    level: header ? Number(header[1]) : null,
+    class: header ? header[2] : null,
+    ascendancy: null,
+    lastFetchedText,
+    sheet: {
+      attributes: grab("Attributes"),
+      movementSpeed: grab("Movement Speed"),
+      charges: grab("Charges"),
+      life: number("Life"),
+      energyShield: number("Energy shield"),
+      mana: number("Mana"),
+      spirit: number("Spirit"),
+      armour: number("Armour"),
+      damageReduction: grab("Damage Reduction"),
+      evasion: number("Evasion rating"),
+      evadeChance: grab("Evade chance"),
+      block: grab("Block"),
+      resistances: grab("Resistances"),
+      ehp: grab("Effective Health Pool"),
+      maxHit: grab("Max Hit"),
+      lifeRegen: grab("Life regen"),
+      manaRegen: grab("Mana regen"),
+      energyShieldRecharge: grab("Energy shield recharge"),
+      passiveTree: grab("Passive tree"),
+      skills
+    }
+  };
+};
+
+const relativeMinutes = (text) => {
+  if (!text) return null;
+  if (/just now/i.test(text)) return 0;
+  const match = text.match(/(\d+)\s*(minute|hour|day)/i);
+  if (!match) return null;
+  const value = Number(match[1]);
+  const unit = match[2].toLowerCase();
+  if (unit === "hour") return value * 60;
+  if (unit === "day") return value * 1440;
+  return value;
+};
+
 const launch = async () => {
   const browser = await chromium.launch({
     // Safety rail: do not make this visible. See the header comment.
@@ -42,7 +119,7 @@ const launch = async () => {
 };
 
 const main = async () => {
-  const { browser, page } = await launch();
+  let { browser, page } = await launch();
   try {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
 
@@ -111,13 +188,65 @@ const main = async () => {
       return;
     }
 
+    const hc = characters.filter((item) => item.hc);
+    const ssf = characters.filter((item) => !item.hc);
+    const activeCharacter = (hc.length ? hc : ssf).sort(
+      (left, right) => (right.level || 0) - (left.level || 0)
+    )[0];
+
+    let active = {
+      ...activeCharacter,
+      class: null,
+      ascendancy: null,
+      lastFetchedText: null,
+      sheetFetchedAt: null,
+      sheet: null
+    };
+
+    // The profile table only knows name/level. The character sheet has the
+    // class, skills, and defensive stats. Fetch it only after the list.
+    if (activeCharacter?.href) {
+      try {
+        // Cloudflare challenges a same-page jump from the profile table, but
+        // a direct navigation in a fresh browser passes. Use a fresh browser.
+        await browser.close();
+        const characterSession = await launch();
+        browser = characterSession.browser;
+        page = characterSession.page;
+
+        await page.goto(activeCharacter.href, {
+          waitUntil: "domcontentloaded",
+          timeout: 60000
+        });
+        await page.waitForTimeout(10000);
+        const characterText = await page.innerText("body");
+        if (!/not been fetched/i.test(characterText)) {
+          const parsed = parseCharacterPage(characterText);
+          const minutes = relativeMinutes(parsed.lastFetchedText);
+          active = {
+            ...active,
+            ...parsed,
+            sheetFetchedAt:
+              minutes === null
+                ? null
+                : new Date(Date.now() - minutes * 60000).toISOString()
+          };
+        }
+      } catch (error) {
+        console.error(
+          `Character page fetch failed: ${error?.message || String(error)}`
+        );
+      }
+    }
+
     console.log(
       JSON.stringify(
         {
           url,
           account: accountSlug,
           fetchedAt: new Date().toISOString(),
-          characters
+          characters,
+          active
         },
         null,
         2
