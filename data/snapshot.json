@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T17:00:01Z",
+    "generatedAt": "2026-12-13T17:24:26Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 8,
+      "level": 12,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 8",
+        "Level 12",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 8,
+          "level": 12,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,34 +64,34 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 8 Warrior. 3 levels behind. The oracle is surprised.",
-      "notes": "poe.ninja sheet: Level 8 Warrior. 270 life · 29 ES · 101 armour · 25% block · -41% / -36% / -33% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (8). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 12 Warrior. 1 level ahead and radiating confidence.",
+      "notes": "poe.ninja sheet: Level 12 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (12). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
-        "attributes": "45 / 13 / 19",
-        "movementSpeed": "93%",
+        "attributes": "66 / 7 / 7",
+        "movementSpeed": "92%",
         "charges": "3 / 3 / 3",
-        "life": 270,
-        "energyShield": 29,
-        "mana": 144,
+        "life": 391,
+        "energyShield": 14,
+        "mana": 133,
         "spirit": 1,
-        "armour": 101,
-        "damageReduction": "1%",
-        "evasion": 51,
-        "evadeChance": "1%",
-        "block": "25%",
-        "resistances": "-41% / -36% / -33% / 0%",
-        "ehp": "0.3k",
-        "maxHit": "0.3k / 0.2k / 0.2k / 0.2k / 0.3k",
-        "lifeRegen": "1/s",
-        "manaRegen": "7/s",
-        "energyShieldRecharge": "3/s",
-        "passiveTree": "7 / 0 / 0",
+        "armour": 481,
+        "damageReduction": "5%",
+        "evasion": 32,
+        "evadeChance": null,
+        "block": "26%",
+        "resistances": "-50% / -35% / -25% / 0%",
+        "ehp": "0.4k",
+        "maxHit": "0.4k / 0.3k / 0.3k / 0.3k / 0.4k",
+        "lifeRegen": "7/s",
+        "manaRegen": "5/s",
+        "energyShieldRecharge": "1/s",
+        "passiveTree": "10 / 0 / 0",
         "skills": [
           {
             "name": "Mace Strike",
-            "level": 3
+            "level": 4
           },
           {
             "name": "Concentrated Area",
@@ -103,10 +103,30 @@
           },
           {
             "name": "Boneshatter",
-            "level": 3
+            "level": 4
           },
           {
             "name": "Impact Shockwave",
+            "level": null
+          },
+          {
+            "name": "Magnified Area I",
+            "level": null
+          },
+          {
+            "name": "Infernal Cry (trigger)",
+            "level": 3
+          },
+          {
+            "name": "Tireless",
+            "level": null
+          },
+          {
+            "name": "Rolling Slam",
+            "level": 1
+          },
+          {
+            "name": "Rapid Attacks I",
             "level": null
           },
           {
@@ -114,24 +134,20 @@
             "level": 1
           },
           {
-            "name": "Earthquake",
-            "level": 2
-          },
-          {
-            "name": "Frost Bomb",
-            "level": 2
-          },
-          {
-            "name": "Infernal Cry (trigger)",
+            "name": "Shield Charge",
             "level": 3
           },
           {
-            "name": "Rolling Slam",
-            "level": 1
+            "name": "Earthquake",
+            "level": 4
+          },
+          {
+            "name": "Frost Bomb",
+            "level": 3
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-13T12:10:28.536Z"
+      "sheetFetchedAt": "2026-12-13T16:32:22.544Z"
     },
     {
       "id": "taste",
@@ -142,9 +158,9 @@
       "ascendancy": null,
       "level": 11,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T16:48:58Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-13T17:17:34Z",
+      "lastSeenNote": "Act 1, area 7",
+      "currentArea": "Act 1, area 7",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
@@ -161,7 +177,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 11. 3 deaths behind. Still breathing.",
-      "notes": "Alive and level 11, last seen in Clearfell Encampment. The rival is 3 level(s) behind.",
+      "notes": "Alive and level 11, last seen in Act 1, area 7. The rival is 1 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -211,7 +227,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "Act 1, area 7",
         "checkpoints": [
           {
             "label": "Riverbank",
