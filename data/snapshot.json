@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T15:00:01Z",
+    "generatedAt": "2026-12-13T15:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 8 Warrior. 1 level behind. The oracle is surprised.",
+      "quip": "Level 8 Warrior. 2 levels behind. The oracle is surprised.",
       "notes": "poe.ninja sheet: Level 8 Warrior. 270 life · 29 ES · 101 armour · 25% block · -41% / -36% / -33% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (8). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -140,16 +140,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 9,
+      "level": 10,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T14:55:18Z",
-      "lastSeenNote": "Act 1, area 7",
-      "currentArea": "Act 1, area 7",
+      "lastSeen": "2026-12-13T15:10:03Z",
+      "lastSeenNote": "Act 1, area 9",
+      "currentArea": "Act 1, area 9",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
-      "timeToLevelHours": 7.177,
-      "levelsPerHour": 1.11,
+      "timeToLevelHours": 8.57,
+      "levelsPerHour": 1.05,
       "rank": null,
       "xp": null,
       "build": [
@@ -160,8 +160,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 9. 3 deaths behind. Still breathing.",
-      "notes": "Alive and level 9, last seen in Act 1, area 7. The rival is 1 level(s) behind.",
+      "quip": "Level 10. 3 deaths behind. Still breathing.",
+      "notes": "Alive and level 10, last seen in Act 1, area 9. The rival is 2 level(s) behind.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -198,12 +198,16 @@
         {
           "t": "2026-12-13T13:45:07Z",
           "level": 9
+        },
+        {
+          "t": "2026-12-13T15:10:03Z",
+          "level": 10
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Act 1, area 7",
+        "currentArea": "Act 1, area 9",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -242,7 +246,7 @@
           }
         ]
       },
-      "wallClockHours": 16.61
+      "wallClockHours": 18.026
     }
   ],
   "graveyard": {
@@ -252,7 +256,7 @@
     "survivalRate": 0.25,
     "averageLifeMinutes": 30,
     "longestLifeMinutes": 45,
-    "furthestLevel": 9,
+    "furthestLevel": 10,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four below are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -292,7 +296,7 @@
     "current": {
       "name": "a_question_of_taste",
       "class": "Sorceress",
-      "level": 9,
+      "level": 10,
       "createdAt": "2026-12-12T21:08:31Z",
       "status": "alive",
       "note": "The sole survivor of the local ledger. Currently breathing."
