@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T23:00:02Z",
+    "generatedAt": "2026-12-13T23:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 14,
+      "level": 15,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 14",
+        "Level 15",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 14,
+          "level": 15,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,8 +64,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 14 Warrior. 7 levels ahead.",
-      "notes": "poe.ninja sheet: Level 14 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (14). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 15 Warrior. 12 levels ahead.",
+      "notes": "poe.ninja sheet: Level 15 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (15). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -486,21 +486,21 @@
     },
     {
       "id": "taste",
-      "name": "hidden_from_sight",
+      "name": "toad_breath",
       "owner": "You",
-      "status": "dead",
-      "class": "Shadow",
+      "status": "alive",
+      "class": "Witch",
       "ascendancy": null,
-      "level": 7,
-      "createdAt": "2026-12-13T21:10:48Z",
-      "lastSeen": "2026-12-13T22:54:21Z",
-      "lastSeenNote": "Act 1, area 6",
-      "currentArea": "Act 1, area 6",
+      "level": 3,
+      "createdAt": "2026-12-13T23:05:30Z",
+      "lastSeen": "2026-12-13T23:27:39Z",
+      "lastSeenNote": "Act 1, area 3",
+      "currentArea": "Act 1, area 3",
       "act": 1,
       "deaths": 5,
-      "attempts": 5,
-      "timeToLevelHours": 1.685,
-      "levelsPerHour": 3.56,
+      "attempts": 6,
+      "timeToLevelHours": 0.309,
+      "levelsPerHour": 6.47,
       "rank": null,
       "xp": null,
       "build": [
@@ -511,42 +511,26 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 7. Deceased.",
-      "notes": "Deceased in Act 1, area 6 at level 7.",
+      "quip": "Level 3. 5 deaths this league.",
+      "notes": "Alive and level 3, last seen in Act 1, area 3. The rival is 11 level(s) ahead.",
       "history": [
         {
-          "t": "2026-12-13T21:10:48Z",
+          "t": "2026-12-13T23:05:30Z",
           "level": 1
         },
         {
-          "t": "2026-12-13T21:17:33Z",
+          "t": "2026-12-13T23:11:05Z",
           "level": 2
         },
         {
-          "t": "2026-12-13T21:29:21Z",
+          "t": "2026-12-13T23:24:03Z",
           "level": 3
-        },
-        {
-          "t": "2026-12-13T21:43:55Z",
-          "level": 4
-        },
-        {
-          "t": "2026-12-13T21:56:25Z",
-          "level": 5
-        },
-        {
-          "t": "2026-12-13T22:10:46Z",
-          "level": 6
-        },
-        {
-          "t": "2026-12-13T22:51:54Z",
-          "level": 7
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 6",
-        "currentArea": "Act 1, area 6",
+        "furthestArea": "Act 1, area 3",
+        "currentArea": "Act 1, area 3",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -566,33 +550,33 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 6+",
-            "done": true,
-            "current": true
+            "done": false,
+            "current": false
           }
         ]
       },
-      "wallClockHours": 1.685
+      "wallClockHours": 0.309
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 5,
+    "leagueAttempts": 6,
     "leagueDeaths": 5,
-    "survivalRate": 0.0,
+    "survivalRate": 0.17,
     "averageLifeMinutes": 326,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
@@ -655,85 +639,85 @@
       }
     ],
     "current": {
-      "name": "hidden_from_sight",
-      "class": "Shadow",
-      "level": 7,
-      "createdAt": "2026-12-13T21:10:48Z",
-      "status": "dead",
-      "note": "Deceased at level 7."
+      "name": "toad_breath",
+      "class": "Witch",
+      "level": 3,
+      "createdAt": "2026-12-13T23:05:30Z",
+      "status": "alive",
+      "note": "Alive. Level 3."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-13T21:00:19Z",
+    "generatedAt": "2026-12-13T23:30:20Z",
     "sampled": 1000,
     "topLevel": 96,
     "topName": "AngormusTTV",
     "topClass": "Warrior",
-    "cutoffLevel": 62,
+    "cutoffLevel": 63,
     "medianLevel": 66,
-    "meanLevel": 69.5,
+    "meanLevel": 70.2,
     "bins": [
       {
         "level": 60,
-        "count": 323
+        "count": 258
       },
       {
         "level": 65,
-        "count": 328
+        "count": 350
       },
       {
         "level": 70,
-        "count": 122
+        "count": 138
       },
       {
         "level": 75,
-        "count": 96
+        "count": 110
       },
       {
         "level": 80,
-        "count": 61
+        "count": 66
       },
       {
         "level": 85,
-        "count": 45
+        "count": 51
       },
       {
         "level": 90,
-        "count": 20
+        "count": 21
       },
       {
         "level": 95,
-        "count": 5
+        "count": 6
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 257
+        "count": 266
       },
       {
         "class": "Duelist",
-        "count": 194
+        "count": 195
       },
       {
         "class": "Witch",
-        "count": 145
-      },
-      {
-        "class": "Sorceress",
-        "count": 99
+        "count": 139
       },
       {
         "class": "Monk",
-        "count": 95
+        "count": 102
+      },
+      {
+        "class": "Sorceress",
+        "count": 96
       },
       {
         "class": "Shadow",
-        "count": 68
+        "count": 66
       },
       {
         "class": "Mercenary",
-        "count": 60
+        "count": 57
       },
       {
         "class": "Ranger",
@@ -741,11 +725,11 @@
       },
       {
         "class": "Huntress",
-        "count": 28
+        "count": 26
       },
       {
         "class": "Druid",
-        "count": 25
+        "count": 24
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
