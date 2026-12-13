@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T13:00:01Z",
+    "generatedAt": "2026-12-13T13:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -142,9 +142,9 @@
       "ascendancy": null,
       "level": 8,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T12:54:03Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-13T13:19:40Z",
+      "lastSeenNote": "Act 1, area 7",
+      "currentArea": "Act 1, area 7",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
@@ -161,7 +161,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 8. 3 deaths behind. Still breathing.",
-      "notes": "Alive and level 8, last seen in Clearfell Encampment. The rival is dead level with you.",
+      "notes": "Alive and level 8, last seen in Act 1, area 7. The rival is dead level with you.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -199,7 +199,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 7",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "Act 1, area 7",
         "checkpoints": [
           {
             "label": "Riverbank",
