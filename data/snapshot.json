@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T21:00:01Z",
+    "generatedAt": "2026-12-13T21:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 14 Warrior. 1 level ahead.",
+      "quip": "Level 14 Warrior. 11 levels ahead.",
       "notes": "poe.ninja sheet: Level 14 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (14). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -486,21 +486,21 @@
     },
     {
       "id": "taste",
-      "name": "a_question_of_taste",
+      "name": "hidden_from_sight",
       "owner": "You",
       "status": "alive",
-      "class": "Sorceress",
+      "class": "Shadow",
       "ascendancy": null,
-      "level": 13,
-      "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T20:43:25Z",
-      "lastSeenNote": "Act 1, area 12",
-      "currentArea": "Act 1, area 12",
+      "level": 3,
+      "createdAt": "2026-12-13T21:10:48Z",
+      "lastSeen": "2026-12-13T21:29:21Z",
+      "lastSeenNote": "Clearfell",
+      "currentArea": "Clearfell",
       "act": 1,
-      "deaths": 3,
-      "attempts": 4,
-      "timeToLevelHours": 13.211,
-      "levelsPerHour": 0.91,
+      "deaths": 4,
+      "attempts": 5,
+      "timeToLevelHours": 0.309,
+      "levelsPerHour": 6.47,
       "rank": null,
       "xp": null,
       "build": [
@@ -508,69 +508,29 @@
         "SSF",
         "Act 1"
       ],
-      "portrait": "assets/img/sorceress.webp",
+      "portrait": "assets/img/unknown.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 13. 3 deaths this league.",
-      "notes": "Alive and level 13, last seen in Act 1, area 12. The rival is 1 level(s) ahead.",
+      "quip": "Level 3. 4 deaths this league.",
+      "notes": "Alive and level 3, last seen in Clearfell. The rival is 11 level(s) ahead.",
       "history": [
         {
-          "t": "2026-12-12T21:08:31Z",
+          "t": "2026-12-13T21:10:48Z",
           "level": 1
         },
         {
-          "t": "2026-12-12T21:19:21Z",
+          "t": "2026-12-13T21:17:33Z",
           "level": 2
         },
         {
-          "t": "2026-12-12T21:48:50Z",
+          "t": "2026-12-13T21:29:21Z",
           "level": 3
-        },
-        {
-          "t": "2026-12-12T22:20:50Z",
-          "level": 4
-        },
-        {
-          "t": "2026-12-12T23:27:16Z",
-          "level": 5
-        },
-        {
-          "t": "2026-12-13T00:31:11Z",
-          "level": 6
-        },
-        {
-          "t": "2026-12-13T00:50:59Z",
-          "level": 7
-        },
-        {
-          "t": "2026-12-13T12:13:20Z",
-          "level": 8
-        },
-        {
-          "t": "2026-12-13T13:45:07Z",
-          "level": 9
-        },
-        {
-          "t": "2026-12-13T15:10:03Z",
-          "level": 10
-        },
-        {
-          "t": "2026-12-13T16:30:44Z",
-          "level": 11
-        },
-        {
-          "t": "2026-12-13T18:28:32Z",
-          "level": 12
-        },
-        {
-          "t": "2026-12-13T20:22:10Z",
-          "level": 13
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 12",
-        "currentArea": "Act 1, area 12",
+        "furthestArea": "Clearfell Encampment",
+        "currentArea": "Clearfell",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -585,40 +545,40 @@
           {
             "label": "Encampment",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 3",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 6+",
-            "done": true,
+            "done": false,
             "current": false
           }
         ]
       },
-      "wallClockHours": 23.227
+      "wallClockHours": 0.309
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 4,
-    "leagueDeaths": 3,
-    "survivalRate": 0.25,
-    "averageLifeMinutes": 30,
-    "longestLifeMinutes": 45,
+    "leagueAttempts": 5,
+    "leagueDeaths": 4,
+    "survivalRate": 0.2,
+    "averageLifeMinutes": 382,
+    "longestLifeMinutes": 1435,
     "furthestLevel": 13,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
@@ -654,15 +614,26 @@
         "cause": "Cause not recorded",
         "lifespanMinutes": 15,
         "note": "Level 2 · Clearfell · 15 minutes."
+      },
+      {
+        "name": "a_question_of_taste",
+        "class": "Sorceress",
+        "level": 13,
+        "createdAt": "2026-12-12T21:08:31Z",
+        "diedAt": "2026-12-13T21:03:15Z",
+        "area": "Act 1, area 12",
+        "lifespanMinutes": 1435,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
-      "name": "a_question_of_taste",
-      "class": "Sorceress",
-      "level": 13,
-      "createdAt": "2026-12-12T21:08:31Z",
+      "name": "hidden_from_sight",
+      "class": "Shadow",
+      "level": 3,
+      "createdAt": "2026-12-13T21:10:48Z",
       "status": "alive",
-      "note": "Alive. Level 13."
+      "note": "Alive. Level 3."
     }
   },
   "ladder": {
