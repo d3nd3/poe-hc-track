@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T18:00:01Z",
+    "generatedAt": "2026-12-13T18:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 12 Warrior. 1 level ahead.",
+      "quip": "Level 12 Warrior. Tied.",
       "notes": "poe.ninja sheet: Level 12 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (12). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -491,16 +491,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 11,
+      "level": 12,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T17:54:37Z",
-      "lastSeenNote": "Act 1, area 7",
-      "currentArea": "Act 1, area 7",
+      "lastSeen": "2026-12-13T18:28:32Z",
+      "lastSeenNote": "Act 1, area 8",
+      "currentArea": "Act 1, area 8",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
-      "timeToLevelHours": 9.914,
-      "levelsPerHour": 1.01,
+      "timeToLevelHours": 11.878,
+      "levelsPerHour": 0.93,
       "rank": null,
       "xp": null,
       "build": [
@@ -511,8 +511,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 11. 3 deaths this league.",
-      "notes": "Alive and level 11, last seen in Act 1, area 7. The rival is 1 level(s) ahead.",
+      "quip": "Level 12. 3 deaths this league.",
+      "notes": "Alive and level 12, last seen in Act 1, area 8. The rival is tied.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -557,12 +557,16 @@
         {
           "t": "2026-12-13T16:30:44Z",
           "level": 11
+        },
+        {
+          "t": "2026-12-13T18:28:32Z",
+          "level": 12
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Act 1, area 7",
+        "currentArea": "Act 1, area 8",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -601,7 +605,7 @@
           }
         ]
       },
-      "wallClockHours": 19.37
+      "wallClockHours": 21.334
     }
   ],
   "graveyard": {
@@ -611,7 +615,7 @@
     "survivalRate": 0.25,
     "averageLifeMinutes": 30,
     "longestLifeMinutes": 45,
-    "furthestLevel": 11,
+    "furthestLevel": 12,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -651,95 +655,95 @@
     "current": {
       "name": "a_question_of_taste",
       "class": "Sorceress",
-      "level": 11,
+      "level": 12,
       "createdAt": "2026-12-12T21:08:31Z",
       "status": "alive",
-      "note": "Alive. Level 11."
+      "note": "Alive. Level 12."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-13T16:30:02Z",
+    "generatedAt": "2026-12-13T18:30:17Z",
     "sampled": 1000,
     "topLevel": 96,
     "topName": "AngormusTTV",
     "topClass": "Warrior",
-    "cutoffLevel": 60,
+    "cutoffLevel": 61,
     "medianLevel": 65,
-    "meanLevel": 67.9,
+    "meanLevel": 68.6,
     "bins": [
       {
         "level": 60,
-        "count": 439
+        "count": 392
       },
       {
         "level": 65,
-        "count": 276
+        "count": 286
       },
       {
         "level": 70,
-        "count": 112
+        "count": 132
       },
       {
         "level": 75,
-        "count": 62
+        "count": 68
       },
       {
         "level": 80,
-        "count": 59
+        "count": 63
       },
       {
         "level": 85,
-        "count": 33
+        "count": 37
       },
       {
         "level": 90,
-        "count": 16
+        "count": 18
       },
       {
         "level": 95,
-        "count": 3
+        "count": 4
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 246
+        "count": 248
       },
       {
         "class": "Duelist",
-        "count": 196
+        "count": 195
       },
       {
         "class": "Witch",
-        "count": 155
+        "count": 157
       },
       {
         "class": "Sorceress",
-        "count": 99
+        "count": 101
       },
       {
         "class": "Monk",
-        "count": 92
+        "count": 94
       },
       {
         "class": "Shadow",
-        "count": 73
+        "count": 69
       },
       {
         "class": "Mercenary",
-        "count": 56
+        "count": 57
       },
       {
         "class": "Ranger",
-        "count": 30
-      },
-      {
-        "class": "Huntress",
-        "count": 27
+        "count": 29
       },
       {
         "class": "Druid",
         "count": 26
+      },
+      {
+        "class": "Huntress",
+        "count": 24
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
