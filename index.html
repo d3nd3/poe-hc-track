@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wraeclast Deathwatch — HC SSF Conquerors of Wraeclast</title>
+  <meta name="description" content="A survival ledger and highly unofficial death pool for two Hardcore SSF exiles in Path of Exile 2's Conquerors of Wraeclast league.">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0907'/%3E%3Cpath d='M18 14h28v5H18zm4 5h20l-4 10 6 8v13H20V37l6-8z' fill='%23c9a227'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%230b0907'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the body count</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-skull" viewBox="0 0 24 24">
+      <path d="M12 2C7.6 2 4 5.4 4 9.6c0 2.4 1.1 4.5 2.9 5.9V19a2 2 0 0 0 2 2h.6v-2.4h1.6V21h1.8v-2.4h1.6V21h.6a2 2 0 0 0 2-2v-3.5C18.9 14.1 20 12 20 9.6 20 5.4 16.4 2 12 2Zm-3.2 9.4a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Zm6.4 0a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM12 14.2l-1.2 2h2.4Z"/>
+    </symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24">
+      <path d="M6 2h12v2h-1v3.2c0 1.6-.7 3.1-1.9 4.1L13.8 12l1.3 .7A5.2 5.2 0 0 1 18 16.8V20h1v2H5v-2h1v-3.2c0-1.6.7-3.1 1.9-4.1l1.3-.7-1.3-.7A5.2 5.2 0 0 1 6 7.2V4H5V2Zm3 2v3.2c0 .8.4 1.6 1 2.1l2 1.1 2-1.1c.6-.5 1-1.3 1-2.1V4H9Zm2 9.2-2 1.1c-.6.5-1 1.3-1 2.1V20h8v-3.6c0-.8-.4-1.6-1-2.1l-2-1.1-1 .6-1-.6Z"/>
+    </symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24">
+      <path d="m3.3 2 5.2 1.1 8.2 8.2-1.4 1.4-8.2-8.2L3.3 2Zm17.4 0 1.1 5.2-8.2 8.2-1.4-1.4 8.2-8.2L20.7 2ZM4.2 16.3l3.5 3.5 2.1-2.1-3.5-3.5-2.1 2.1Zm11.6 1.4 2.1 2.1 3.5-3.5-2.1-2.1-3.5 3.5Z"/>
+      <path d="m2 22 3-1 1-3-4 4Z"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M12 5c5.5 0 9.6 4.6 10.8 6.2a1.3 1.3 0 0 1 0 1.6C21.6 14.4 17.5 19 12 19S2.4 14.4 1.2 12.8a1.3 1.3 0 0 1 0-1.6C2.4 9.6 6.5 5 12 5Zm0 2C8 7 4.8 10.2 3.3 12 4.8 13.8 8 17 12 17s7.2-3.2 8.7-5C19.2 10.2 16 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M3 3h2v16h16v2H3V3Zm5 10h3v6H8v-6Zm5-5h3v11h-3V8Zm5-3h3v14h-3V5Z"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10.6 13.4a4 4 0 0 0 5.6 0l2.8-2.8a4 4 0 0 0-5.6-5.6L11.8 6.6l1.4 1.4L14.8 6.4A2 2 0 0 1 17.6 9.2l-2.8 2.8a2 2 0 0 1-2.8-2.8l-1.4-1.4-1.4 1.4a4 4 0 0 0 1.4 4.2Zm2.8-2.8a4 4 0 0 0-5.6 0l-2.8 2.8a4 4 0 0 0 5.6 5.6l1.6-1.6-1.4-1.4-1.6 1.6a2 2 0 0 1-2.8-2.8l2.8-2.8a2 2 0 0 1 2.8 2.8l1.4 1.4 1.4-1.4a4 4 0 0 0-1.4-4.2Z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="The Wraeclast Deathwatch, home">
+        <span class="brand-mark"><svg><use href="#i-hourglass"></use></svg></span>
+        <span class="brand-text">
+          <strong>The Wraeclast Deathwatch</strong>
+          <small>HC SSF · Conquerors of Wraeclast</small>
+        </span>
+      </a>
+      <div class="header-right">
+        <span class="league-day" id="league-day">League day —</span>
+        <span class="snapshot-chip" title="When this page's data was last captured">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="scried-word">Scried </span><time id="last-updated">—</time>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="rule"></span> A survival ledger for two very mortal exiles <span class="rule"></span></p>
+      <h1 id="hero-title">Two exiles. One ladder.<br><em>No second chances.</em></h1>
+      <p class="lede" id="hero-subtitle">A highly unofficial account of who is ahead, who is alive, and who is one muddy patch away from rerolling.</p>
+      <div class="hero-stats" id="hero-stats" aria-label="League snapshot">
+        <div class="hero-stat"><span class="hero-stat-value" id="stat-deaths">—</span><span class="hero-stat-label">deaths this league</span></div>
+        <div class="hero-stat"><span class="hero-stat-value" id="stat-survivors">—</span><span class="hero-stat-label">still breathing</span></div>
+        <div class="hero-stat"><span class="hero-stat-value" id="stat-gap">—</span><span class="hero-stat-label">levels behind the leader</span></div>
+        <div class="hero-stat"><span class="hero-stat-value" id="stat-scouted">—</span><span class="hero-stat-label">rivals scouted</span></div>
+      </div>
+      <p class="hero-footnote" id="hero-footnote">3 confirmed on a_question_of_taste · 2 suspected on Drevakthar</p>
+      <div class="scroll-cue" aria-hidden="true"><span></span>descend</div>
+    </section>
+
+    <section class="duel wrap" id="duel" aria-label="Head to head character comparison">
+      <article class="fighter" data-player="drevakthar" aria-label="Drevakthar">
+        <div class="fighter-skeleton">Summoning the rival…</div>
+      </article>
+
+      <div class="versus" aria-hidden="true">
+        <div class="versus-ring">
+          <svg><use href="#i-swords"></use></svg>
+          <span>VS</span>
+        </div>
+        <p>one reroll<br>or two</p>
+      </div>
+
+      <article class="fighter" data-player="taste" aria-label="a_question_of_taste">
+        <div class="fighter-skeleton">Reading the entrails…</div>
+      </article>
+    </section>
+
+    <section class="section wrap" id="tape" aria-labelledby="tape-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The cold facts</p>
+          <h2 id="tape-title">Tale of the Tape</h2>
+        </div>
+        <p class="section-note">One side is measured. The other is a rumour with a name. Updates when the rival submits to the scrying glass.</p>
+      </div>
+      <div class="panel table-panel">
+        <table class="tape-table">
+          <caption class="sr-only">Character comparison between Drevakthar and a_question_of_taste</caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col" class="col-rival">Drevakthar</th>
+              <th scope="col" class="col-you">a_question_of_taste</th>
+            </tr>
+          </thead>
+          <tbody id="tape-body">
+            <tr><td colspan="3" class="loading-cell">Reading the bones…</td></tr>
+          </tbody>
+        </table>
+        <p class="tape-footnote"><b>*</b> Drevakthar's two deaths are inferred: his level 3 characters now sit in SSF Conquerors, where hardcore characters go when they die. a_question_of_taste's three are confirmed in the client log. The mud has not been reached for comment.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="race" aria-labelledby="race-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The paper chase</p>
+          <h2 id="race-title">The Race, Such As It Is</h2>
+        </div>
+        <p class="section-note">Every recorded level-up since character creation. The x-axis is league time; the y-axis is hope.</p>
+      </div>
+      <div class="panel chart-panel">
+        <div class="chart-legend" id="chart-legend"></div>
+        <div class="chart-scroll" id="chart-scroll">
+          <svg id="race-chart" viewBox="0 0 940 420" role="img" aria-labelledby="race-chart-title race-chart-desc">
+            <title id="race-chart-title">Level progression over league time</title>
+            <desc id="race-chart-desc">a_question_of_taste reaches level 7 about 29 hours and 51 minutes into the league. Drevakthar has no public data.</desc>
+          </svg>
+        </div>
+        <p class="chart-scroll-hint" aria-hidden="true">Swipe to pan the timeline →</p>
+        <div class="chart-foot">
+          <div class="chart-callout" id="chart-callout"></div>
+          <div class="campaign-track" id="campaign-track" aria-label="Campaign checkpoints"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="graveyard" aria-labelledby="graveyard-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The ledger of regret</p>
+          <h2 id="graveyard-title">The Graveyard</h2>
+        </div>
+        <p class="section-note">Your league-start casualties, recovered from the client log. Drevakthar's suspected ledger is below. Cause of death is listed as suspected, because the mud refused to testify.</p>
+      </div>
+      <div class="grave-summary" id="grave-summary"></div>
+      <div class="grave-list" id="grave-list"></div>
+      <div class="panel grave-note-panel">
+        <svg class="grave-note-icon"><use href="#i-skull"></use></svg>
+        <div>
+          <h3>The mud is undefeated</h3>
+          <p id="graveyard-alltime">All-time character count since PoE2 release is unknown until the account is connected to poe.ninja.</p>
+        </div>
+      </div>
+      <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
+    </section>
+
+    <section class="section wrap" id="oracle" aria-labelledby="oracle-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Certified nonsense</p>
+          <h2 id="oracle-title">The Death Oracle</h2>
+        </div>
+        <p class="section-note">A rigorous statistical model consisting of vibes, one level 7 character, and a deep respect for the mud.</p>
+      </div>
+      <div class="oracle-layout">
+        <div class="oracle-card">
+          <div class="oracle-top">
+            <span class="oracle-sigil"><svg><use href="#i-eye"></use></svg></span>
+            <div>
+              <p class="oracle-label">The bones say</p>
+              <h3 id="oracle-subject">a_question_of_taste</h3>
+            </div>
+            <div class="oracle-toggle" role="group" aria-label="Choose a character to prophecy">
+              <button type="button" data-oracle-target="taste" class="is-active">Taste</button>
+              <button type="button" data-oracle-target="drevakthar">Drevakthar</button>
+            </div>
+          </div>
+          <blockquote class="oracle-quote" id="oracle-quote">Consulting the bones…</blockquote>
+          <dl class="oracle-facts">
+            <div><dt>Next death</dt><dd id="oracle-location">—</dd></div>
+            <div><dt>Cause</dt><dd id="oracle-cause">—</dd></div>
+            <div><dt>When</dt><dd id="oracle-eta">—</dd></div>
+            <div><dt>Confidence</dt><dd id="oracle-confidence">—</dd></div>
+          </dl>
+          <div class="confidence-track" aria-hidden="true"><span id="oracle-confidence-bar"></span></div>
+          <div class="oracle-actions">
+            <button type="button" class="btn btn-primary" id="oracle-reroll">
+              <svg><use href="#i-skull"></use></svg>
+              Consult the bones again
+            </button>
+            <span class="oracle-fineprint">Not a real death pool. Please do not wager your mirrors.</span>
+          </div>
+        </div>
+        <aside class="doom-panel">
+          <p class="kicker">The doom clock</p>
+          <div class="doom-number" id="doom-number">—</div>
+          <p class="doom-label" id="doom-label">since the last confirmed death</p>
+          <div class="doom-divider"></div>
+          <p class="doom-small" id="doom-small">The current survivor has not yet donated a corpse to the league.</p>
+          <div class="doom-meter" aria-hidden="true"><span style="width: 18%"></span></div>
+          <p class="doom-fine">A high doom meter means the character has been alive a suspiciously long time. Or is simply offline. The bones cannot tell the difference.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="ladder" aria-labelledby="ladder-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Perspective, cold and wet</p>
+          <h2 id="ladder-title">Ladder Weather</h2>
+        </div>
+        <p class="section-note">The top 1,000 characters on the HC SSF ladder. This is the weather above the mud.</p>
+      </div>
+      <div class="ladder-grid">
+        <div class="ladder-stat panel">
+          <span class="ladder-stat-label">Top of the ladder</span>
+          <strong class="ladder-stat-value" id="ladder-top">—</strong>
+          <span class="ladder-stat-sub" id="ladder-top-sub">—</span>
+        </div>
+        <div class="ladder-stat panel">
+          <span class="ladder-stat-label">Rank 1,000 cutoff</span>
+          <strong class="ladder-stat-value" id="ladder-cutoff">—</strong>
+          <span class="ladder-stat-sub" id="ladder-cutoff-sub">—</span>
+        </div>
+        <div class="ladder-stat panel">
+          <span class="ladder-stat-label">Median of the visible 1,000</span>
+          <strong class="ladder-stat-value" id="ladder-median">—</strong>
+          <span class="ladder-stat-sub" id="ladder-median-sub">—</span>
+        </div>
+        <div class="ladder-stat panel is-you">
+          <span class="ladder-stat-label">Your altitude</span>
+          <strong class="ladder-stat-value" id="ladder-you">—</strong>
+          <span class="ladder-stat-sub" id="ladder-you-sub">—</span>
+        </div>
+      </div>
+      <div class="panel ladder-panel">
+        <div class="ladder-panel-head">
+          <h3>Level distribution of the visible ladder</h3>
+          <span class="mono-note" id="ladder-generated">—</span>
+        </div>
+        <div class="histogram" id="histogram" role="img" aria-label="Histogram of levels in the top 1000"></div>
+        <p class="ladder-copy" id="ladder-copy">—</p>
+      </div>
+      <div class="panel class-panel">
+        <h3>Class weather</h3>
+        <div class="class-bars" id="class-bars"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="join" aria-labelledby="join-title">
+      <div class="join-card">
+        <div class="join-copy">
+          <p class="kicker">Make the scrying glass less foggy</p>
+          <h2 id="join-title">One side is still foggy.</h2>
+          <p>Drevakthar's poe.ninja profile is public and already gives us his level and three league characters. The character sheet itself has not been fetched — poe.ninja calls him “too low level” — so class, gear, tree, and level-up timeline are still missing. A logged-in refresh fixes that.</p>
+          <ol class="join-steps">
+            <li><strong>Drevakthar:</strong> log in at <a href="https://poe.ninja/poe2/profile/4lfalfa-4706" target="_blank" rel="noopener noreferrer">poe.ninja</a>, open the profile, and hit <strong>Refresh character</strong>. That lets poe.ninja fetch the sheet.</li>
+            <li><strong>You:</strong> when support restores the account, connect poe.ninja so your side gets a public profile too. The client log keeps the lights on until then.</li>
+            <li><strong>Both:</strong> send the public <code>/poe2/profile/…</code> links. The site fills in class, gear, tree, and the level-up timeline.</li>
+          </ol>
+          <p class="join-fine">The OAuth approval is read-only, lasts 90 days, and can be revoked anytime. No password is shared. The only thing at risk is dignity.</p>
+        </div>
+        <div class="join-aside">
+          <div class="scry-lines" aria-hidden="true"></div>
+          <p class="join-aside-label">Currently scried</p>
+          <ul class="connected-list">
+            <li><span class="dot dot-alive"></span> a_question_of_taste <small>local log</small></li>
+            <li><span class="dot dot-unknown"></span> Drevakthar <small>poe.ninja · not fetched</small></li>
+          </ul>
+          <div class="join-actions">
+            <a class="btn btn-primary" href="https://poe.ninja/poe2/profile/4lfalfa-4706" target="_blank" rel="noopener noreferrer">
+              <svg><use href="#i-link"></use></svg>
+              Open Drevakthar's profile
+            </a>
+            <a class="btn btn-ghost" href="#tape">Back to the tape</a>
+          </div>
+          <p class="join-tiny">His level 8 is already in the tape. The blank class field is not a mystery; it's a missing fetch. Tell him to press the button.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap methodology" aria-labelledby="method-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Footnotes for the pedantic</p>
+          <h2 id="method-title">How the sausage was made</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="panel method-card">
+          <h3>a_question_of_taste</h3>
+          <p>Level-ups, area changes, and deaths parsed from the local <code>Client.txt</code>. Session clock runs from character creation to the level 7 ding; wall-clock age includes downtime and is labelled as such.</p>
+        </div>
+        <div class="panel method-card">
+          <h3>Drevakthar</h3>
+          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. Shows level 8 in HC SSF plus two level 3 characters in SSF Conquerors. In Hardcore, dead characters move to the parent SSF league, so those two are counted as suspected deaths. Class, gear, and level-up history are not fetched.</p>
+        </div>
+        <div class="panel method-card">
+          <h3>The ladder</h3>
+          <p>Snapshot of the public PoE2 HC SSF ladder (top 1,000). The real ladder is longer; the cutoff is the last visible rank, not the edge of the world. Levels move while you read this.</p>
+        </div>
+        <div class="panel method-card">
+          <h3>Privacy</h3>
+          <p>No analytics, no cookies, no accounts, no server. Everything is a static JSON file and a little JavaScript. The only thing tracking you is the mud.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark"><svg><use href="#i-skull"></use></svg></span>
+        <div>
+          <strong>The Wraeclast Deathwatch</strong>
+          <p>Two exiles, one ladder, and an unreasonable amount of confidence.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>Data: local PoE2 client log + public PoE2 ladder snapshot. Last scried <time id="footer-updated">—</time>.</p>
+        <p>Fan project. Not affiliated with Grinding Gear Games. <a href="https://github.com/d3nd3/poe-hc-track" target="_blank" rel="noopener noreferrer">Source on GitHub</a>. Death predictions are comedy, not prophecy. Mostly.</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This ledger needs JavaScript to read the entrails. The raw data is in <code>data/snapshot.json</code>.</div>
+  </noscript>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

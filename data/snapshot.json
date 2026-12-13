@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "siteName": "The Wraeclast Deathwatch",
+    "league": "HC SSF Conquerors of Wraeclast",
+    "leagueShort": "HC SSF",
+    "leagueStart": "2026-12-11T19:00:00Z",
+    "generatedAt": "2026-12-13T11:25:00Z",
+    "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot",
+    "patch": "Conquerors of Wraeclast",
+    "tagline": "Two exiles. One ladder. No second chances.",
+    "subtitle": "A highly unofficial survival ledger for two hardcore exiles who have absolutely nothing to prove. Probably.",
+    "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's league character list comes from his public poe.ninja profile (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
+    "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, no cookies, no tracking. Death predictions are ceremonial guesswork, not financial advice or a real betting pool."
+  },
+  "players": [
+    {
+      "id": "drevakthar",
+      "name": "Drevakthar",
+      "account": "4lfalfa#4706",
+      "owner": "Rival",
+      "status": "alive",
+      "class": "Unknown",
+      "ascendancy": null,
+      "level": 8,
+      "createdAt": null,
+      "lastSeen": null,
+      "lastSeenNote": "poe.ninja profile; character sheet not fetched",
+      "currentArea": null,
+      "act": null,
+      "deaths": 2,
+      "attempts": 3,
+      "timeToLevelHours": null,
+      "levelsPerHour": null,
+      "rank": null,
+      "xp": null,
+      "build": [
+        "HC SSF",
+        "Level 8",
+        "Class not fetched"
+      ],
+      "portrait": "assets/img/unknown.webp",
+      "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
+      "danger": 41,
+      "quip": "Level 8. Two level 3 characters in the SSF annex. One level ahead and radiating confidence.",
+      "notes": "poe.ninja shows three league characters: Drevakthar at level 8 in HC SSF, plus Drevakhor and Drevokhan at level 3 in SSF Conquerors. In Hardcore, dead characters move to the parent SSF league, so the two level 3s are suspected deaths. Class and gear are not fetched yet; poe.ninja calls the character 'too low level'.",
+      "history": [],
+      "campaign": null
+    },
+    {
+      "id": "taste",
+      "name": "a_question_of_taste",
+      "owner": "You",
+      "status": "alive",
+      "class": "Sorceress",
+      "ascendancy": null,
+      "level": 7,
+      "createdAt": "2026-12-12T21:08:31Z",
+      "lastSeen": "2026-12-13T01:34:04Z",
+      "lastSeenNote": "Clearfell Encampment",
+      "currentArea": "Clearfell Encampment",
+      "act": 1,
+      "deaths": 3,
+      "attempts": 4,
+      "timeToLevelHours": 3.707,
+      "levelsPerHour": 1.62,
+      "rank": null,
+      "xp": null,
+      "build": [
+        "Sorceress",
+        "SSF",
+        "Act 1"
+      ],
+      "portrait": "assets/img/sorceress.webp",
+      "profileUrl": null,
+      "danger": 46,
+      "quip": "Three corpses behind her. One level behind the rival. Still breathing.",
+      "notes": "Alive and level 7, last seen idling in Clearfell Encampment. The rival is one level ahead. The league's top 1,000 starts at level 57, so the ladder cannot see either of them yet.",
+      "history": [
+        {
+          "t": "2026-12-12T21:08:31Z",
+          "level": 1
+        },
+        {
+          "t": "2026-12-12T21:19:21Z",
+          "level": 2
+        },
+        {
+          "t": "2026-12-12T21:48:50Z",
+          "level": 3
+        },
+        {
+          "t": "2026-12-12T22:20:50Z",
+          "level": 4
+        },
+        {
+          "t": "2026-12-12T23:27:16Z",
+          "level": 5
+        },
+        {
+          "t": "2026-12-13T00:31:11Z",
+          "level": 6
+        },
+        {
+          "t": "2026-12-13T00:50:59Z",
+          "level": 7
+        }
+      ],
+      "campaign": {
+        "act": 1,
+        "furthestArea": "Act 1, area 5",
+        "currentArea": "Clearfell Encampment",
+        "checkpoints": [
+          {
+            "label": "Riverbank",
+            "done": true
+          },
+          {
+            "label": "Clearfell",
+            "done": true
+          },
+          {
+            "label": "Encampment",
+            "done": true
+          },
+          {
+            "label": "Area 3",
+            "done": true
+          },
+          {
+            "label": "Area 4",
+            "done": true
+          },
+          {
+            "label": "Area 5",
+            "done": true,
+            "current": true
+          },
+          {
+            "label": "Beyond",
+            "done": false
+          }
+        ]
+      }
+    }
+  ],
+  "graveyard": {
+    "account": "a_question_of_taste",
+    "leagueAttempts": 4,
+    "leagueDeaths": 3,
+    "survivalRate": 0.25,
+    "averageLifeMinutes": 30,
+    "longestLifeMinutes": 222,
+    "furthestLevel": 7,
+    "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four below are the league-start attempts recovered from Client.txt.",
+    "characters": [
+      {
+        "name": "Dovrak_gardingo",
+        "class": "Monk",
+        "level": 2,
+        "createdAt": "2026-12-11T23:11:18Z",
+        "diedAt": "2026-12-11T23:56:20Z",
+        "area": "Clearfell",
+        "cause": "Suspected mud-related incident",
+        "lifespanMinutes": 45,
+        "note": "The first sacrifice. Lasted 45 minutes, which the mud clearly found generous."
+      },
+      {
+        "name": "Wingardium_levioso",
+        "class": "Sorceress",
+        "level": 2,
+        "createdAt": "2026-12-12T00:21:34Z",
+        "diedAt": "2026-12-12T00:52:41Z",
+        "area": "Clearfell",
+        "cause": "The same mud, apparently",
+        "lifespanMinutes": 31,
+        "note": "A promising name. The mud was not leviosa'd."
+      },
+      {
+        "name": "unkillable_THE_INFINITE",
+        "class": "Sorceress",
+        "level": 2,
+        "createdAt": "2026-12-12T00:56:47Z",
+        "diedAt": "2026-12-12T01:11:45Z",
+        "area": "Clearfell",
+        "cause": "The mud again. A pattern emerges.",
+        "lifespanMinutes": 15,
+        "note": "The name lasted longer than the character. Fifteen minutes, to be precise."
+      }
+    ],
+    "current": {
+      "name": "a_question_of_taste",
+      "class": "Sorceress",
+      "level": 7,
+      "createdAt": "2026-12-12T21:08:31Z",
+      "status": "alive",
+      "note": "The sole survivor. Currently the longest-lived and highest-level character of your league run, which is both true and a little sad."
+    }
+  },
+  "ladder": {
+    "generatedAt": "2026-12-13T11:37:55Z",
+    "sampled": 1000,
+    "topLevel": 95,
+    "topName": "AngormusTTV",
+    "topClass": "Warrior",
+    "cutoffLevel": 57,
+    "medianLevel": 64,
+    "meanLevel": 66.0,
+    "bins": [
+      {
+        "level": 55,
+        "count": 127
+      },
+      {
+        "level": 60,
+        "count": 434
+      },
+      {
+        "level": 65,
+        "count": 227
+      },
+      {
+        "level": 70,
+        "count": 79
+      },
+      {
+        "level": 75,
+        "count": 57
+      },
+      {
+        "level": 80,
+        "count": 37
+      },
+      {
+        "level": 85,
+        "count": 24
+      },
+      {
+        "level": 90,
+        "count": 14
+      },
+      {
+        "level": 95,
+        "count": 1
+      }
+    ],
+    "classCounts": [
+      {
+        "class": "Warrior",
+        "count": 224
+      },
+      {
+        "class": "Duelist",
+        "count": 206
+      },
+      {
+        "class": "Witch",
+        "count": 152
+      },
+      {
+        "class": "Sorceress",
+        "count": 100
+      },
+      {
+        "class": "Monk",
+        "count": 98
+      },
+      {
+        "class": "Shadow",
+        "count": 82
+      },
+      {
+        "class": "Mercenary",
+        "count": 57
+      },
+      {
+        "class": "Ranger",
+        "count": 32
+      },
+      {
+        "class": "Huntress",
+        "count": 26
+      },
+      {
+        "class": "Druid",
+        "count": 23
+      }
+    ],
+    "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible weather."
+  },
+  "oracle": {
+    "locations": [
+      "The Mud Burrow, while inspecting a suspicious puddle",
+      "The Grim Tangle, two screens from the waypoint",
+      "Cemetery of the Eternals, during a completely unnecessary detour",
+      "The Grelwood, to a rare mob with a name longer than your health bar",
+      "The Red Vale, mid-dodge-roll into a wall",
+      "Clearfell, because the mud remembers",
+      "The Rust King's chamber, with the boss at 2% health",
+      "A totally safe rare chest, obviously"
+    ],
+    "causes": [
+      "a rare mob with an unpronounceable modifier",
+      "standing in the poison to finish one last cast",
+      "a dodge roll with a strong sense of irony",
+      "the mud",
+      "a pack of ranged mobs just off-screen",
+      "alt-tabbing during a loading screen",
+      "reading a tooltip instead of moving",
+      "a perfectly timed body block by a corpse",
+      "the second pack, after the first pack",
+      "the floor, which was lava the whole time",
+      "greed, specifically the loot kind",
+      "a 'quick' detour for a strongbox"
+    ],
+    "etas": [
+      "within two levels",
+      "before the next waypoint",
+      "next session, roughly 40 minutes in",
+      "the moment you say 'I'm safe here'",
+      "after one more map, definitely",
+      "sometime after the next patch note",
+      "when your flasks are empty and your confidence is not",
+      "within the next 12 minutes of actual gameplay"
+    ],
+    "confidence": [
+      23,
+      27,
+      31,
+      34,
+      37,
+      41,
+      44,
+      49,
+      53,
+      58
+    ]
+  }
+}
