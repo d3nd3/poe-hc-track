@@ -12,6 +12,8 @@
     oracleRoll: 0
   };
 
+  const POLL_MS = 60 * 1000;
+
   const esc = (value) =>
     String(value).replace(/[&<>"']/g, (ch) => ({
       "&": "&amp;",
@@ -91,11 +93,19 @@
      Boot
   --------------------------------------------------------------- */
 
+  async function fetchData() {
+    // The timestamp query bypasses the GitHub Pages CDN cache, which can
+    // otherwise serve yesterday's snapshot to an open tab.
+    const res = await fetch(`data/snapshot.json?t=${Date.now()}`, {
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
   async function boot() {
     try {
-      const res = await fetch("data/snapshot.json", { cache: "no-cache" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.data = await res.json();
+      state.data = await fetchData();
     } catch (err) {
       showDataError(err);
       return;
@@ -107,7 +117,7 @@
     renderFighters();
     renderTape();
     renderBuilds();
-    renderChart();
+    renderChart(true);
     renderGraveyard();
     renderLadder();
     renderOracle();
@@ -117,6 +127,45 @@
 
     tick();
     window.setInterval(tick, 1000);
+    window.setInterval(pollData, POLL_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pollData();
+    });
+  }
+
+  async function pollData() {
+    if (!state.data || document.hidden) return;
+    try {
+      const next = await fetchData();
+      if (!next?.meta?.generatedAt) return;
+      if (next.meta.generatedAt === state.data.meta.generatedAt) return;
+
+      state.data = next;
+      state.now = Date.now();
+      renderHeader();
+      renderHero();
+      renderFighters();
+      renderTape();
+      renderBuilds();
+      renderChart(false);
+      renderGraveyard();
+      renderLadder();
+      renderOracle();
+      renderDoom();
+      tick();
+      flashUpdate();
+    } catch (err) {
+      console.warn("Update poll failed", err);
+    }
+  }
+
+  function flashUpdate() {
+    const chip = $(".snapshot-chip");
+    if (!chip) return;
+    chip.classList.remove("is-fresh");
+    void chip.offsetWidth;
+    chip.classList.add("is-fresh");
+    window.setTimeout(() => chip.classList.remove("is-fresh"), 2600);
   }
 
   function showDataError(err) {
@@ -477,7 +526,7 @@
      Chart
   --------------------------------------------------------------- */
 
-  function renderChart() {
+  function renderChart(scrollMobile = false) {
     const svg = $("#race-chart");
     if (!svg) return;
     const { meta, graveyard } = state.data;
@@ -729,7 +778,7 @@
 
     // start mobile readers at the live end of the timeline, where the gold line is
     const scroller = $("#chart-scroll");
-    if (scroller && window.innerWidth < 780) {
+    if (scrollMobile && scroller && window.innerWidth < 780) {
       requestAnimationFrame(() => {
         scroller.scrollLeft = scroller.scrollWidth - scroller.clientWidth;
       });
