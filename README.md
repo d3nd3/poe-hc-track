@@ -57,7 +57,61 @@ site. No build step; the artifact is the repository root.
 If you fork this, enable Pages for your fork and point the badge/live links at
 your own repository.
 
-## Refreshing the data
+## Auto-sync (every 30 minutes)
+
+The tracker is refreshed by a local cron job:
+
+```cron
+*/30 * * * * /home/dinda/poe_alf_fun/scripts/autoupdate.sh
+```
+
+What it does on each run:
+
+1. Reads `Client.txt` and updates a_question_of_taste's level, area, active
+   clock, and the graveyard.
+2. Fetches the public HC SSF ladder.
+3. Scrapes Drevakthar's poe.ninja character list **only when PoE2 is not
+   running**.
+4. Commits and pushes `data/snapshot.json` if anything meaningful changed.
+   That push triggers the GitHub Pages workflow.
+
+Safety rails:
+
+- The poe.ninja browser is **headless-only**. It does not open a window. This
+  matters when the player is in a hardcore fight.
+- While a `PathOfExile*.exe` process is running, the browser scrape is skipped
+  entirely. The local log read and ladder request still run; both are tiny.
+- The refresh runs at `nice 10`, below the game's scheduling priority.
+- A `flock` lock prevents overlapping runs.
+
+The log lives outside the repo:
+
+```
+~/.local/state/poe-hc-track/autoupdate.log
+```
+
+To stop the automation:
+
+```bash
+crontab -e   # remove the autoupdate.sh line
+```
+
+To run it by hand:
+
+```bash
+/home/dinda/poe_alf_fun/scripts/autoupdate.sh
+# or, without committing/pushing:
+python3 scripts/refresh_snapshot.py --verbose
+```
+
+### Active clock
+
+`Client.txt` has no `/played` counter, so the site reports an **active clock**
+estimated from level-up and area-change events. Gaps longer than 30 minutes are
+treated as breaks and capped. The wall-clock time is still shown separately in
+the chart callout; it includes the long nap.
+
+## Refreshing the data manually
 
 ### Ladder snapshot
 
@@ -135,15 +189,28 @@ look intentional while one side is still foggy.
 ## Files
 
 ```
-index.html                  the page
-assets/css/style.css        the whole look
-assets/js/app.js            data loading, charts, oracle, clocks
-assets/img/*.webp           class portraits from the official PoE2 site
-data/snapshot.json          the single source of truth
-scripts/parse_client_log.py local log extractor
-scripts/refresh_ladder.py   ladder snapshot refresher
-.github/workflows/pages.yml GitHub Pages deployment
+index.html                    the page
+assets/css/style.css          the whole look
+assets/js/app.js              data loading, charts, oracle, clocks
+assets/img/*.webp             class portraits from the official PoE2 site
+data/snapshot.json            the single source of truth
+scripts/parse_client_log.py   local log extractor
+scripts/refresh_ladder.py     ladder snapshot refresher
+scripts/refresh_snapshot.py   combined local + ninja + ladder updater
+scripts/scrape_ninja.mjs      headless poe.ninja character-list scraper
+scripts/autoupdate.sh         cron wrapper (lock, log, push)
+package.json                  Playwright dependency for the scraper
+.github/workflows/pages.yml   GitHub Pages deployment
 ```
+
+The scraper needs Node and Playwright:
+
+```bash
+npm install
+```
+
+The browser binary is already in `~/.cache/ms-playwright` on the tracker PC. On
+a fresh machine, `npx playwright install chromium` will fetch it.
 
 ## Privacy
 

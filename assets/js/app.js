@@ -143,6 +143,12 @@
     $("#last-updated").textContent = fmtUTC(meta.generatedAt);
     const footer = $("#footer-updated");
     if (footer) footer.textContent = fmtUTC(meta.generatedAt);
+    const chip = $(".snapshot-chip");
+    if (chip) {
+      chip.title = meta.autoSync?.enabled
+        ? `Rolling snapshot, auto-synced every ${meta.autoSync.intervalMinutes} minutes while the tracker PC is on.`
+        : "Static snapshot. The site updates when new data is pushed.";
+    }
     const sub = $("#hero-subtitle");
     if (sub) sub.textContent = meta.subtitle;
     document.title = `${meta.siteName} — ${meta.league}`;
@@ -204,7 +210,7 @@
 
     const stats = [
       {
-        label: p.level != null ? `Time to L${p.level}` : "Campaign clock",
+        label: p.level != null ? `Active time to L${p.level}` : "Active clock",
         value: p.timeToLevelHours != null ? fmtDuration(p.timeToLevelHours) : "—",
         muted: p.timeToLevelHours == null
       },
@@ -231,11 +237,16 @@
         <span class="fs-value ${s.muted ? "is-muted" : ""}">${esc(s.value)}</span>
       </div>`).join("");
 
+    const campaignMeta = p.campaign
+      ? (p.campaign.furthestArea === p.campaign.currentArea
+          ? `Now in ${p.campaign.currentArea}`
+          : `${p.campaign.furthestArea} · now in ${p.campaign.currentArea}`)
+      : "";
     const campaign = p.campaign
       ? campaignMarkup(
           p.campaign.checkpoints,
           "Campaign progress",
-          `${p.campaign.furthestArea} · now in ${p.campaign.currentArea}`
+          campaignMeta
         )
       : campaignMarkup(
           ["?", "?", "?", "?", "?", "?", "?"].map((label) => ({ label, unknown: true })),
@@ -312,17 +323,18 @@
 
     const survival = (p) => (p.deaths != null && p.attempts) ? `${Math.round((1 - p.deaths / p.attempts) * 100)}%` : "—";
     const rivalAhead = rival.level != null && taste.level != null && rival.level > taste.level;
+    const tasteAhead = rival.level != null && taste.level != null && taste.level > rival.level;
     const rivalDiesLess = rival.deaths != null && taste.deaths != null && rival.deaths < taste.deaths;
     const tasteFaster = rival.levelsPerHour == null && taste.levelsPerHour != null;
 
     const rows = [
       ["Class", rival.class || "—", taste.class || "—", false, false],
-      ["Level", rival.level != null ? `${rival.level}` : "—", taste.level != null ? `${taste.level}` : "—", rivalAhead, !rivalAhead && taste.level != null],
+      ["Level", rival.level != null ? `${rival.level}` : "—", taste.level != null ? `${taste.level}` : "—", rivalAhead, tasteAhead],
       ["Visible characters", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", false, false],
       ["League deaths", rival.deaths != null ? `${rival.deaths}` : "—", taste.deaths != null ? `${taste.deaths}` : "—", rivalDiesLess, false],
       ["Survival rate", survival(rival), survival(taste), rivalDiesLess, false],
       ["League attempts", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", rivalDiesLess, false],
-      ["Campaign clock", rival.timeToLevelHours != null ? fmtDuration(rival.timeToLevelHours) : "—", taste.timeToLevelHours != null ? fmtDuration(taste.timeToLevelHours) : "—", false, false],
+      ["Active clock", rival.timeToLevelHours != null ? fmtDuration(rival.timeToLevelHours) : "—", taste.timeToLevelHours != null ? fmtDuration(taste.timeToLevelHours) : "—", false, false],
       ["Levels / hour", rival.levelsPerHour != null ? rival.levelsPerHour.toFixed(2) : "—", taste.levelsPerHour != null ? taste.levelsPerHour.toFixed(2) : "—", false, tasteFaster],
       ["Furthest area", "—", taste.campaign ? taste.campaign.furthestArea : "—", false, false],
       ["Ladder rank", "—", taste.rank != null ? `#${fmtNum(taste.rank)}` : "Not in top 1,000", false, false],
@@ -359,6 +371,7 @@
     const maxH = (t1 - t0) / 3600000;
     const lateHours = taste.createdAt ? Math.round((parse(taste.createdAt) - t0) / 3600000) : null;
     const levelClock = taste.timeToLevelHours != null ? fmtDuration(taste.timeToLevelHours) : "—";
+    const wallClock = taste.wallClockHours != null ? fmtDuration(taste.wallClockHours) : null;
 
     const W = 940;
     const H = 420;
@@ -381,7 +394,7 @@
 
     const title = el("title", { id: "race-chart-title" }, "League timeline of levels and deaths");
     const desc = el("desc", { id: "race-chart-desc" },
-      `All four local league attempts plotted over league time. Three characters died at level 2 in the first six hours; a_question_of_taste was created about ${lateHours} hours into the league and reached level ${taste.level} after ${levelClock}. Drevakthar's current level 8 is known from his public profile, but his level-up history is not.`);
+      `All four local league attempts plotted over league time. Three characters died at level 2 in the first six hours; a_question_of_taste was created about ${lateHours} hours into the league and reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. Drevakthar's current level 8 is known from his public profile, but his level-up history is not.`);
     svg.append(title, desc);
 
     const defs = el("defs");
@@ -477,9 +490,53 @@
       const last = points[points.length - 1];
       const snapshotPoint = { x: lastX - 2, y: last.y };
 
-      const d = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      let d = "";
+      const longGaps = [];
+      points.forEach((p, i) => {
+        if (i === 0) {
+          d += `M${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+          return;
+        }
+        const prev = points[i - 1];
+        const gapHours = (parse(p.t) - parse(prev.t)) / 3600000;
+        if (gapHours > 2) {
+          d += ` M${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+          longGaps.push({ from: prev, to: p, hours: gapHours });
+        } else {
+          d += ` L${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+        }
+      });
       plot.append(el("path", { d, class: "line-glow" }));
       plot.append(el("path", { d, class: "line-main" }));
+
+      longGaps.forEach((gap) => {
+        const gx = (gap.from.x + gap.to.x) / 2;
+        plot.append(
+          el("line", {
+            x1: gx,
+            y1: m.top,
+            x2: gx,
+            y2: H - m.bottom,
+            stroke: "rgba(235,225,204,.08)",
+            "stroke-width": "1",
+            "stroke-dasharray": "2 5"
+          })
+        );
+        plot.append(
+          el(
+            "text",
+            {
+              x: gx,
+              y: y(10),
+              "text-anchor": "middle",
+              fill: "rgba(235,225,204,.25)",
+              "font-size": "9",
+              "letter-spacing": ".12em"
+            },
+            `${Math.round(gap.hours)}h BREAK`
+          )
+        );
+      });
 
       // dotted tail to snapshot
       plot.append(el("line", {
@@ -551,7 +608,7 @@
     // callout
     const callout = $("#chart-callout");
     if (callout) {
-      callout.innerHTML = `<strong>${levelClock} to level ${taste.level}.</strong> Created +${lateHours}h into the league, which means the other three attempts had already donated their corpses to Clearfell before this run began. The rival's diamond is level ${rival.level ?? "?"}; his level-up history is not public.`;
+      callout.innerHTML = `<strong>${levelClock} of active play to level ${taste.level}.</strong> ${wallClock ? `${wallClock} of wall clock — long gaps are capped at 30 minutes in the estimate. ` : ""}Created +${lateHours}h into the league, which means the other three attempts had already donated their corpses to Clearfell before this run began. The rival's diamond is level ${rival.level ?? "?"}; his level-up history is not public.`;
     }
 
     // start mobile readers at the live end of the timeline, where the gold line is

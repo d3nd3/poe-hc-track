@@ -1,0 +1,14 @@
+{
+  "name": "poe-hc-track",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HC SSF Conquerors of Wraeclast tracker and deathwatch",
+  "scripts": {
+    "scrape": "node scripts/scrape_ninja.mjs",
+    "refresh": "python3 scripts/refresh_snapshot.py",
+    "refresh:push": "python3 scripts/refresh_snapshot.py --push"
+  },
+  "dependencies": {
+    "playwright": "^1.62.1"
+  }
+}

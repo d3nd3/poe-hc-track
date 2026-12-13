@@ -4,13 +4,17 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T11:25:00Z",
-    "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot",
+    "generatedAt": "2026-12-13T12:27:00Z",
+    "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
     "subtitle": "A highly unofficial survival ledger for two hardcore exiles who have absolutely nothing to prove. Probably.",
     "sourceNote": "Character events for a_question_of_taste and the local graveyard are parsed from the local Path of Exile 2 Client.txt. Drevakthar's league character list comes from his public poe.ninja profile (4lfalfa-4706). Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
-    "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, no cookies, no tracking. Death predictions are ceremonial guesswork, not financial advice or a real betting pool."
+    "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, no cookies, no tracking. Death predictions are ceremonial guesswork, not financial advice or a real betting pool.",
+    "autoSync": {
+      "enabled": true,
+      "intervalMinutes": 30
+    }
   },
   "players": [
     {
@@ -41,7 +45,7 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 8. Two level 3 characters in the SSF annex. One level ahead and radiating confidence.",
+      "quip": "Level 8. Dead level with you. Unacceptable.",
       "notes": "poe.ninja shows three league characters: Drevakthar at level 8 in HC SSF, plus Drevakhor and Drevokhan at level 3 in SSF Conquerors. In Hardcore, dead characters move to the parent SSF league, so the two level 3s are suspected deaths. Class and gear are not fetched yet; poe.ninja calls the character 'too low level'.",
       "history": [],
       "campaign": null
@@ -53,16 +57,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 7,
+      "level": 8,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T01:34:04Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-13T12:13:20Z",
+      "lastSeenNote": "Act 1, area 6",
+      "currentArea": "Act 1, area 6",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
-      "timeToLevelHours": 3.707,
-      "levelsPerHour": 1.62,
+      "timeToLevelHours": 5.647,
+      "levelsPerHour": 1.24,
       "rank": null,
       "xp": null,
       "build": [
@@ -73,8 +77,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Three corpses behind her. One level behind the rival. Still breathing.",
-      "notes": "Alive and level 7, last seen idling in Clearfell Encampment. The rival is one level ahead. The league's top 1,000 starts at level 57, so the ladder cannot see either of them yet.",
+      "quip": "Level 8. 3 deaths behind. Still breathing.",
+      "notes": "Alive and level 8, last seen in Act 1, area 6. The rival is dead level with you.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -103,44 +107,55 @@
         {
           "t": "2026-12-13T00:50:59Z",
           "level": 7
+        },
+        {
+          "t": "2026-12-13T12:13:20Z",
+          "level": 8
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 5",
-        "currentArea": "Clearfell Encampment",
+        "furthestArea": "Act 1, area 6",
+        "currentArea": "Act 1, area 6",
         "checkpoints": [
           {
             "label": "Riverbank",
-            "done": true
+            "done": true,
+            "current": false
           },
           {
             "label": "Clearfell",
-            "done": true
+            "done": true,
+            "current": false
           },
           {
             "label": "Encampment",
-            "done": true
+            "done": true,
+            "current": false
           },
           {
             "label": "Area 3",
-            "done": true
+            "done": true,
+            "current": false
           },
           {
             "label": "Area 4",
-            "done": true
+            "done": true,
+            "current": false
           },
           {
             "label": "Area 5",
             "done": true,
-            "current": true
+            "current": false
           },
           {
-            "label": "Beyond",
-            "done": false
+            "label": "Area 6+",
+            "done": true,
+            "current": true
           }
         ]
-      }
+      },
+      "wallClockHours": 15.08
     }
   ],
   "graveyard": {
@@ -149,8 +164,8 @@
     "leagueDeaths": 3,
     "survivalRate": 0.25,
     "averageLifeMinutes": 30,
-    "longestLifeMinutes": 222,
-    "furthestLevel": 7,
+    "longestLifeMinutes": 45,
+    "furthestLevel": 8,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four below are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -190,53 +205,53 @@
     "current": {
       "name": "a_question_of_taste",
       "class": "Sorceress",
-      "level": 7,
+      "level": 8,
       "createdAt": "2026-12-12T21:08:31Z",
       "status": "alive",
-      "note": "The sole survivor. Currently the longest-lived and highest-level character of your league run, which is both true and a little sad."
+      "note": "The sole survivor of the local ledger. Currently breathing."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-13T11:37:55Z",
+    "generatedAt": "2026-12-13T12:27:03Z",
     "sampled": 1000,
     "topLevel": 95,
     "topName": "AngormusTTV",
     "topClass": "Warrior",
-    "cutoffLevel": 57,
+    "cutoffLevel": 58,
     "medianLevel": 64,
-    "meanLevel": 66.0,
+    "meanLevel": 66.3,
     "bins": [
       {
         "level": 55,
-        "count": 127
+        "count": 104
       },
       {
         "level": 60,
-        "count": 434
+        "count": 435
       },
       {
         "level": 65,
-        "count": 227
+        "count": 238
       },
       {
         "level": 70,
-        "count": 79
+        "count": 84
       },
       {
         "level": 75,
-        "count": 57
+        "count": 53
       },
       {
         "level": 80,
-        "count": 37
+        "count": 45
       },
       {
         "level": 85,
-        "count": 24
+        "count": 25
       },
       {
         "level": 90,
-        "count": 14
+        "count": 15
       },
       {
         "level": 95,
@@ -246,15 +261,15 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 224
+        "count": 225
       },
       {
         "class": "Duelist",
-        "count": 206
+        "count": 207
       },
       {
         "class": "Witch",
-        "count": 152
+        "count": 154
       },
       {
         "class": "Sorceress",
@@ -262,15 +277,15 @@
       },
       {
         "class": "Monk",
-        "count": 98
+        "count": 97
       },
       {
         "class": "Shadow",
-        "count": 82
+        "count": 78
       },
       {
         "class": "Mercenary",
-        "count": 57
+        "count": 58
       },
       {
         "class": "Ranger",
