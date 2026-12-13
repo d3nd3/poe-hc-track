@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T22:30:01Z",
+    "generatedAt": "2026-12-13T23:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 14 Warrior. 8 levels ahead.",
+      "quip": "Level 14 Warrior. 7 levels ahead.",
       "notes": "poe.ninja sheet: Level 14 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (14). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -488,19 +488,19 @@
       "id": "taste",
       "name": "hidden_from_sight",
       "owner": "You",
-      "status": "alive",
+      "status": "dead",
       "class": "Shadow",
       "ascendancy": null,
-      "level": 6,
+      "level": 7,
       "createdAt": "2026-12-13T21:10:48Z",
-      "lastSeen": "2026-12-13T22:20:09Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-13T22:54:21Z",
+      "lastSeenNote": "Act 1, area 6",
+      "currentArea": "Act 1, area 6",
       "act": 1,
-      "deaths": 4,
+      "deaths": 5,
       "attempts": 5,
-      "timeToLevelHours": 0.999,
-      "levelsPerHour": 5.0,
+      "timeToLevelHours": 1.685,
+      "levelsPerHour": 3.56,
       "rank": null,
       "xp": null,
       "build": [
@@ -511,8 +511,8 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 6. 4 deaths this league.",
-      "notes": "Alive and level 6, last seen in Clearfell Encampment. The rival is 8 level(s) ahead.",
+      "quip": "Level 7. Deceased.",
+      "notes": "Deceased in Act 1, area 6 at level 7.",
       "history": [
         {
           "t": "2026-12-13T21:10:48Z",
@@ -537,12 +537,16 @@
         {
           "t": "2026-12-13T22:10:46Z",
           "level": 6
+        },
+        {
+          "t": "2026-12-13T22:51:54Z",
+          "level": 7
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 5",
-        "currentArea": "Clearfell Encampment",
+        "furthestArea": "Act 1, area 6",
+        "currentArea": "Act 1, area 6",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -572,24 +576,24 @@
           {
             "label": "Area 5",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 6+",
-            "done": false,
-            "current": false
+            "done": true,
+            "current": true
           }
         ]
       },
-      "wallClockHours": 0.999
+      "wallClockHours": 1.685
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
     "leagueAttempts": 5,
-    "leagueDeaths": 4,
-    "survivalRate": 0.2,
-    "averageLifeMinutes": 382,
+    "leagueDeaths": 5,
+    "survivalRate": 0.0,
+    "averageLifeMinutes": 326,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
@@ -637,15 +641,26 @@
         "lifespanMinutes": 1435,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "hidden_from_sight",
+        "class": "Shadow",
+        "level": 7,
+        "createdAt": "2026-12-13T21:10:48Z",
+        "diedAt": "2026-12-13T22:54:21Z",
+        "area": "Act 1, area 6",
+        "lifespanMinutes": 104,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
       "name": "hidden_from_sight",
       "class": "Shadow",
-      "level": 6,
+      "level": 7,
       "createdAt": "2026-12-13T21:10:48Z",
-      "status": "alive",
-      "note": "Alive. Level 6."
+      "status": "dead",
+      "note": "Deceased at level 7."
     }
   },
   "ladder": {
