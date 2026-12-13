@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T19:00:01Z",
+    "generatedAt": "2026-12-13T20:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 12,
+      "level": 13,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 12",
+        "Level 13",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 12,
+          "level": 13,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,8 +64,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 12 Warrior. Tied.",
-      "notes": "poe.ninja sheet: Level 12 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (12). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 13 Warrior. 1 level ahead.",
+      "notes": "poe.ninja sheet: Level 13 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (13). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -493,9 +493,9 @@
       "ascendancy": null,
       "level": 12,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T18:30:34Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-13T19:53:23Z",
+      "lastSeenNote": "Act 1, area 11",
+      "currentArea": "Act 1, area 11",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
@@ -512,7 +512,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 12. 3 deaths this league.",
-      "notes": "Alive and level 12, last seen in Clearfell Encampment. The rival is tied.",
+      "notes": "Alive and level 12, last seen in Act 1, area 11. The rival is tied.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -565,8 +565,8 @@
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 9",
-        "currentArea": "Clearfell Encampment",
+        "furthestArea": "Act 1, area 11",
+        "currentArea": "Act 1, area 11",
         "checkpoints": [
           {
             "label": "Riverbank",
