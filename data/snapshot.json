@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T12:27:00Z",
+    "generatedAt": "2026-12-13T12:28:47Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -212,7 +212,7 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-13T12:27:03Z",
+    "generatedAt": "2026-12-13T12:28:50Z",
     "sampled": 1000,
     "topLevel": 95,
     "topName": "AngormusTTV",
@@ -227,11 +227,11 @@
       },
       {
         "level": 60,
-        "count": 435
+        "count": 434
       },
       {
         "level": 65,
-        "count": 238
+        "count": 239
       },
       {
         "level": 70,
