@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T17:24:26Z",
+    "generatedAt": "2026-12-13T17:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -147,7 +147,290 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-13T16:32:22.544Z"
+      "sheetFetchedAt": "2026-12-13T16:32:22.544Z",
+      "gear": {
+        "updatedAt": "2026-12-13T16:31:44.559379Z",
+        "items": [
+          {
+            "slot": "Helmet",
+            "slotKey": "Helm",
+            "name": "Kraken Visor",
+            "base": "Brimmed Helm",
+            "rarity": "Rare",
+            "ilvl": 10,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRTdHJEZXgwMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6ab065ed7f/HelmetStrDex01.png",
+            "properties": [
+              "Armour: 33",
+              "Evasion Rating: 25"
+            ],
+            "mods": [
+              "25% increased Armour and Evasion",
+              "8% increased Rarity of Items found",
+              "+9% to Lightning Resistance",
+              "1.1 Life Regeneration per second"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Amulet",
+            "slotKey": "Amulet",
+            "name": "Reinforced Crimson Amulet of Menace",
+            "base": "Crimson Amulet",
+            "rarity": "Magic",
+            "ilvl": 9,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvQ3JpbXNvbkFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6306715ae7/CrimsonAmulet.png",
+            "properties": [],
+            "mods": [
+              "14% increased Armour",
+              "11% increased Critical Hit Chance"
+            ],
+            "implicit": [
+              "3.2 Life Regeneration per second"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Body Armour",
+            "slotKey": "BodyArmour",
+            "name": "Victory Veil",
+            "base": "Rusted Cuirass",
+            "rarity": "Rare",
+            "ilvl": 6,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keVN0cjAxIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/48704d91dc/BodyStr01.png",
+            "properties": [
+              "Quality: +4%",
+              "Armour: 66"
+            ],
+            "mods": [
+              "+18 to Armour",
+              "+28 to maximum Life",
+              "+6 to Strength",
+              "+10% to Fire Resistance",
+              "1.2 Life Regeneration per second",
+              "1 to 3 Physical Thorns damage"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Weapon",
+            "slotKey": "Weapon",
+            "name": "Wrath Thresher",
+            "base": "Smithing Hammer",
+            "rarity": "Rare",
+            "ilvl": 8,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvQmFzZXR5cGVzLzFITWFjZTAyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7a5fb1add8/1HMace02.png",
+            "properties": [
+              "Physical Damage: 9-16",
+              "Fire Damage: 14-25",
+              "Critical Hit Chance: 5.00%",
+              "Attacks per Second: 1.40"
+            ],
+            "mods": [
+              "Adds 4 to 7 Physical Damage",
+              "+14 to Accuracy Rating",
+              "Grants 2 Life per Enemy Hit",
+              "5% increased Light Radius"
+            ],
+            "implicit": [],
+            "runes": [
+              "Adds 4 to 6 Fire Damage",
+              "Bonded: 30% increased Ignite Magnitude"
+            ],
+            "sockets": 1
+          },
+          {
+            "slot": "Offhand",
+            "slotKey": "Offhand",
+            "name": "Studded Painted Tower Shield of Thick Skin",
+            "base": "Painted Tower Shield",
+            "rarity": "Magic",
+            "ilvl": 11,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1Rvd2VyMDIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/656c8bbd9a/Tower02.png",
+            "properties": [
+              "Block chance: 26%",
+              "Armour: 74"
+            ],
+            "mods": [
+              "+41 to Armour",
+              "+7 to Stun Threshold"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Gloves",
+            "slotKey": "Gloves",
+            "name": "Hate Touch",
+            "base": "Rope Cuffs",
+            "rarity": "Rare",
+            "ilvl": 7,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc0ludFN0cjAxIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c4b6d03f66/GlovesIntStr01.png",
+            "properties": [
+              "Armour: 28",
+              "Energy Shield: 14"
+            ],
+            "mods": [
+              "+15 to Armour",
+              "+8 to maximum Energy Shield",
+              "+16 to maximum Life",
+              "+13 to maximum Mana",
+              "+6% to Lightning Resistance",
+              "Gain 6 Life per enemy killed"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Belt",
+            "slotKey": "Belt",
+            "name": "Miracle Girdle",
+            "base": "Linen Belt",
+            "rarity": "Rare",
+            "ilvl": 11,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvQmFzZXR5cGVzL0JlbHQwMiIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/45c1e6bfa2/Belt02.png",
+            "properties": [],
+            "mods": [
+              "+26 to maximum Life",
+              "+14 to maximum Mana",
+              "11% increased Flask Mana Recovery rate",
+              "+10 to Strength"
+            ],
+            "implicit": [
+              "Has 1 Charm Slot",
+              "36% increased Mana Recovery from Flasks"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Ring 1",
+            "slotKey": "Ring",
+            "name": "Glinting Iron Ring of the Cloud",
+            "base": "Iron Ring",
+            "rarity": "Magic",
+            "ilvl": 7,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0lyb25SaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/155a44583e/IronRing.png",
+            "properties": [],
+            "mods": [
+              "Adds 1 to 3 Physical Damage to Attacks",
+              "+10% to Lightning Resistance"
+            ],
+            "implicit": [
+              "Adds 1 to 4 Physical Damage to Attacks"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Ring 2",
+            "slotKey": "Ring2",
+            "name": "Beryl Iron Ring of the Brute",
+            "base": "Iron Ring",
+            "rarity": "Magic",
+            "ilvl": 7,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0lyb25SaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/155a44583e/IronRing.png",
+            "properties": [],
+            "mods": [
+              "+14 to maximum Mana",
+              "+8 to Strength"
+            ],
+            "implicit": [
+              "Adds 1 to 4 Physical Damage to Attacks"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Boots",
+            "slotKey": "Boots",
+            "name": "Hate Pace",
+            "base": "Rough Greaves",
+            "rarity": "Rare",
+            "ilvl": 9,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHIwMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/81d947fe49/BootsStr01.png",
+            "properties": [
+              "Armour: 68"
+            ],
+            "mods": [
+              "+46 to Armour",
+              "+29 to maximum Life",
+              "+7 to Strength",
+              "+10% to Lightning Resistance",
+              "+13 to Stun Threshold"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          }
+        ],
+        "flasks": [
+          {
+            "slot": "Life Flask",
+            "name": "Compact Greater Life Flask of the Constant",
+            "base": "Greater Life Flask",
+            "rarity": "Magic",
+            "ilvl": 12,
+            "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTAzIiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/a99f5c26b4/FlaskLife03.png",
+            "properties": [
+              "Recovers 225 Life over 4 Seconds",
+              "Consumes 10 of 70 Charges on use",
+              "Currently has 70 Charges"
+            ],
+            "mods": [
+              "50% increased Amount Recovered",
+              "23% increased Charges gained"
+            ],
+            "implicit": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Mana Flask",
+            "name": "Simmering Greater Mana Flask of the Wide",
+            "base": "Greater Mana Flask",
+            "rarity": "Magic",
+            "ilvl": 11,
+            "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTWFuYTAzIiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/7f641a3617/FlaskMana03.png",
+            "properties": [
+              "Recovers 90 Mana over 2.50 Seconds",
+              "Consumes 10 of 87 Charges on use",
+              "Currently has 87 Charges"
+            ],
+            "mods": [
+              "20% of Recovery applied Instantly",
+              "25% increased maximum Charges"
+            ],
+            "implicit": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Charm",
+            "name": "Sapphire Charm",
+            "base": "Sapphire Charm",
+            "rarity": "Normal",
+            "ilvl": 10,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL0Jhc2V0eXBlcy9TYXBwaGlyZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b2d6e7a108/SapphireCharm.png",
+            "properties": [
+              "Lasts 4 Seconds",
+              "Consumes 20 of 40 Charges on use",
+              "Currently has 40 Charges"
+            ],
+            "mods": [],
+            "implicit": [
+              "Used when you take Cold damage from a Hit"
+            ],
+            "sockets": 0
+          }
+        ],
+        "pob": "eNrtPWl32ziSn1u_gs_7Zr8kbfM-ss7Mk-Vz2k68kpPs7Jd-IAFKHPNQ87Cj7jf_fQsAT4mUQCfd492d_uCmgKpCoapQBwAyp3_5GoXSE0mzIInfHynH8pFEYi_BQbx8f_Tp4fJH--gvf56c3qN89dE_K4KQ9qh_nvxwyn5IKPNIjGchyrIPKCLvjz4kMTmSvBVKkZeT9JY8kXBa5MldgqHXR2FGuxv4LyhNgyQ9kkIKCSyoR1KEgniReI8kv0qTYv3-SDuScpQuSf654lT-WTmSngLyzOk-zC8ujoCrH07vQ7Qh6SJHuZTBn_dHU5gdWpJzFMFfwEFhQegwx5ZiOartmEcnexHPijTLx2Mv1oTgGkE-tq0hyPuUXPg-8fLgiczSIJ-tUOw1YxnHhjGE2gOuHFuWuQ_-rgjzYB0GJK1x1CH46x3y2iDsQ5Kj8Px-0XAC1mTqhmMrjnEAK8kbSQ1Bfgny1VkIQh09xs0yDnLSRpOPZVmVZUtXVFs1dM3S9426i8-GNU3ZMGVbVo19yPdJkCXxi-XyMq5nRRjCOu0gD8HOSUbSJ5QHXS4H4WdJ5AZxjxoOy-MOxWiWZI2yFXMf6D1JwbnkHQz5AMKCeAn4o84g2rGjCozTjz044G3gE3HIUXMpEcZy87J5XCxE4UYTfhlDEBFGQI4SbIkwhps5-H0xyEVShIKQeeN7TXN4Yf7SBlSVIcBz8rWGsvZQE4K7iXMhYm04RR9m7SmhnuWwTB7SwC1yIgBIPePF9X0NqavWsS3LpqMZmqPZg2F2tckCD4V36GsQFRGEtgf0SBrOdN0eXlzLVR6DQx3C1dRBCVwGKRlCU609XjbEg6PJw2grlGSDeI497AaD-BrFeOp5BSRum1amM-g6z1H6GJMsEw0xEDKEMRbrAFKVhov9cJ_itBxhPEbpPxpEea-PbQlzzxDEe0eBb2JPzHP3TGAPfYoxBxdG81M3JKIoL57znCxJXA7YWIZ1bOxDuiXEW12BWc1Re1VDMmvaB_GmUVLEOVvpYgJkWOdguh1no-yL-q38QNurSQospEkK2GeKw_S7GCPUQhH71WIc7x1tQC0HUUZppMYS18hFTNLlZrEKSIgF4kobvBLBDK0FMJlK2-hCqu2O1yd3IdSR0t9BHaWFHWxxbdA8SSybGikMmk2Nld8TytpMD1egXLUcXEyrTwiTrQJ32KgJFJ-jMO7T5O-0rA_HocE0wnA8xgtHOyd-SNESapOQ4ghjiA4wTcFomzRWt_fHTQ7eVp9uHErp-O7MnODC69j3IGK933IWJt7j1kxU8yAaE_g43GmeI-_xPMHLcWodhdFlcFGs1xBb6HIQJUCzVcjWglYV86MhAP0R1nLb_-7Na7cH0IzD0MID1Ln69iiqIYgiPheabG8NIwIsPECtzjvwlRGkBmxT8S5p7ysOb23c07wCtD5HOCiyO5LD72ZRDeq0CEOhfSAGuLVBNchK8gxTXtEt3GwcNNQyjecfZCUl8a8bYfodcKEBLmIMsRNkKTzGNkbfMGeF72f88SGIILxk2TnKkYTLovkzSgMU5woN1NuNKmvMCEq91S3Y1Puj9q9LFIYuuBtopfRPT9hmPX2aodDL2JA38brIpZhtwkdB5v3sAjt0Nx0I5Snb_7-4vLyYPdx8vigZbqNkj0EY_hwXkUs3kvn_m6kteEiRvCQM0TojuN76D-BxQXEXhEYRGKxwMw79_uhzQJ5Z5znJURBmQtSgzq2259u0GJ2mT4QSJDReGlD1tgldRGtqkART9YqxxDa0d5jhnNC0h6pbTFL8FKFNigeSGcpylkSKUJmxWrpNhLaITeUmWqNwS7Rlm7CqHzZrwoW3K5Qc-jII_IEfeOICbh1MdGRTbV-I0GCHCV183iSCzLf1u9hlm5BU2ZHCllR5m5B9EQ9tuti8SQS5LkK6BOrmJAbpClG6CMk0CGlg2tLshyRmxg5epAYQIXgHfogHvS2CH_MVSaseEUqwSviGYrazeqp2IVmxLZ-OmGiL0FzYHkMblbWIrfpgZ8WWbUJq6dTSHVfW7hH0iFsk5kUceKxZBL_KjjoUWJugGsvioaNC3iYkiap27AihbBRaaMxlT5-SAO96m-3ObybIKorvwBctGb4DmboyFKJ1GaLscWu1lW2D6Hla7MH-BMVskG--jQhdr99GgS7bb6NAc8BICHu-k8bM9yYvDWadmW4PvCTZi_HrLPbFFHiu_WJ0VgoIhw6wWFrw9MWOuuvbaC3yIq630QQmdYArAd8hTosH2lET5eu_PCXadW2849sJQRpwLZpvDlKqi-FrgkJ6ryIJv43g9jGZgAoGadHtzGKNYlxR-zgmyx-WXpJnQJRVb-d02zT7Ji4h_EebFp3Tk6ocPJ0lsR8sJcRvIbEfC5LTIpONV7ewAXhjVQ-6oAmC4ooDXh6eBxk9m7q4vqcp5ce4Fdr24tGD-YBye0YIzUNBsGDU4WYMKi1uXoLHxMNKALoPOhZxtoJqpqoeRuDxtH8U3idQOKtVN_3TLIv6-qLXB4JSd0NHY8VtVawrIlhzlJKP6ac4-KUghyjUXJe2zSkCYpZPvVxSZtCb-nTrlAQpGocLgWSTr5I0_gmUI93E0sOKSHdNIilK5-NyhSIJYnqSzmBphSRC2TgSKk3FSSYlvnROMohaC-CCpKzhCqXFIxSm0mKVBjEZRVeb_ooepbNkCRaBlrh4HIf9V9AQioN_R-sk-48MZuitghilQRGdhch7_Dt6HkVPv9gQOqNrmMZjkqJFEIKlSdcoDIXp3MQgl7DARFJ_AjkF0ixNsozeo0jCnIwWUkNO-ykNUCp9hhUHnu4WDAM19nQP0yWrJMQkLbHZ0lzQbZM-292FX3hJ6q3GIKzAu42Ab1xVkqbFmp67zNINEFh2Vpe8lwI45DMQ5yV0naUJc_YVpjOMiEmUxJdJGu2wu2c0Qh1VVYtVCLZsagdQ2KZ3tTlX7xHapghaVTpWaIfYo2cF20M5piGAdd8WnSaAsM2acZC31j3dGkkAZ0d0IgPRE7EvBLGbNqOVXB6lQVoxR3F7aOsgJoikO0P1EEpdntfsKdYhsdAzp_Fqplij1Nw-CBNWM7vs3log6iH46uBp_IRq1FGz2jkcE55a96h1DKflFnZjR3uGAtdEQymv-oTsqElXZkUKtWbe3fxq7F6IxnkARQalMo2ihJoAFnLnPQSu4A_C5CU0aI0ZE1ynduOweV5IM8SXEghoNclOO7zHGb1vsiChL-ZCsmAZhB99pr-daFahzYosT6K7BAc-DMcKAwmEBdVCXcXkQR4StgOFgC9ebfzAkE96sFmFclKXKLywYb_o4020TtJcIl_p_-5Rmm_q3KLIyBXYKJTzBN_kJHogX_OSBVYe0basrInoc1kRSdkqeaZnFZW2odyuOH8mkH_F7dKJIrarJkiog3zzTrqbXt3MJnMSxD5kGwRDchREGdR0U9AFFFqQe92BWDwy4cm3dHP-TnI8ImPf8pCPdWS6nuFiz1d9YtuW7XlY1bDrm5ZjIUMzFWJhjWAdIxupSHEti7gTxg3zU0Bswh7m5Jd3kj4BOYWBB2X6O0mZaMeqRHfOJHZZh_AND2kNis7Y3emJov9JCmIvJQgsTeKpwURR2o1VLIIUMpd49GMqBN2x2FIKRUrpD3Y1sLKQDoR6EELbhTg9oRPtyl_tyn8-nV9MrkH10j0V8jwplisJli16ItmET-idZNpt6SNb9pFp-p6BiK_YxDE11TN0w_NtxVEUQkVvq4ZtEc3GGqjAx4aBZOQQWXM11dqS_n8WKGSsyC1FmG1FyJM3uinlSSXgN6pDf0V854JpaPLGok2LHOxwma8mbxT5T7ShdvUS9_VM_G8UjQMXtH6CIoau3j9MKVsQ-kEIQ0yxWo9iPwdenqQb6TMJwskcfAY1yAKqzqylXLOjXNU2NayqsIZMpHuuJ6u2ZhqOizzZtUzfVDzN0lVLVXVTVUxHtohtKorrIsv1fcXrKNdslKsPrTJQrmJ3lGvvKtfsVS4NK229KgeXK8XSpCqKg_Khks4kzKL5_yoD2IIwxUxE7_O9V2EQ52w3IQVpzekTOF2IftIsTArcNg7bRIqqKSZysGyonudi25U900C-YvqyQlRTlZFKfN3AvmOA6bgWtgxb94hJVLCbjnFYLYuQu353inEmMWXpjbJ4zsUshZ39Zy0wbR_YXl_wz3TFRp86FkEUEXrxhHlhSAPpLg2S2IFKpZgvAe7EQ5Cxobq6gbCmua6sabajuwRj1SGgDsWVkeFDsPR0-KtrGMmurjmO7yNi2Aos8o5eFKXfJStyd9mqIFXgp7rCKqE1TZywdBNT0ULGNVGNdiCsVnR5wvGdJN8nV7NPrrMkWkMOU0uVOYqOVGcJ57wtWR-5huWp4P1cC9mmqtsOwhD3HKSDpXu24RqyRzRYAcQzsWE5DvZ0G6s-MlQV23JXsqqYZA25k1Ww286VnAmeqFonv-DilJaIvo74O0rV6okvdxBKvJBIV0GKQzK5BRZi6YyE-YQd9kmLMOEruiVSDTuKbmFDNcEOFcVWLEQIMmzTxaZjGwRhLCNfRjakdDqSIXPTPcjgPMPQFNexrG1jbeRot8WoQlZDvUPDyEQz24Jjy6q2Xj9NIm4O4DBUczcEKXq7jSJvJXrclrpUaU5N_U8nfP3fjzP2UI75kBTeCpLMNaw2eu2vTkJUe8JLVonXrKBZvW00RHZt3bHAQnQfuzoBLwf5Paw00_FczUYmeDfTMDVI8nV49BRHVQxd0Q3FBtNRva3I07sMje20xGinJZ2spMMrQPbZi7ZjL2_M4ThEz4ckk3slmrGwTQPpkR2m_D-wGKfHYr7A6lmVCTpJJ4sISnIqtWtEI2THpXjI0Q0ZQ5Jh-q5s2hZUpJop25oBxuEhVfeJTDBxLd8A-0AWBD0oVwj1L8S3jY512G3r4N9fAHtYQPock3cAlGWgnnP6shI4ZWgbSmPUyW9QE0PBl__jtxTg_sHSFeZFTJ668lRlG-wMMlUCC0DrRAF-PgZ2RP9fQPj_zaefliggIHDCzFjB07QpNyNa2wlS5dCqu4ISf-9hcgXayjNJbSyRHc_R6nXSCefMiiV-q_oVGdcWhCVmforclzKcgQsPd9Pis7TIO-mXCc4IGZAWeMQhukJcHXIrDcmGRzzfl31VAYPDtoN95EAlrDmu7Lu6pWmGgyB7cL9zWtwXqrj7-sNDUK-se3eAoBjHYPbSPfhBWqU-0M2z0sFSwT-sAu9RWjwGcR0zrE6EMC3MVrSKEax3z_dcGWPfcGwZUzFDnquosiU7kFkoru4bru84kE1oiCAoa11PKAc2uwopFwu7wQtOCwUZqWOCrrSjh_VP3HDoVcLWNtCHj_O76e1kAUn8ijoQljW1xQsVhuWBkYNxW4oNwnaJgSDttRRkKthWoABUIONVTaJD7acTB8KvqjuaiogLntjsilcWiMCQNFI_87yClHKTFFKOHmmODubA63WesiHmmQYm2bcl8lNKb4RIn4MsSSdnKa22sHRNwqi2K02blEcy4MSNthCwqsAC9k3ZQI5FbF-3kawhU1c83VEIGJEiq47rQgjCYH6OBWJBHjY13dB104CsYLQQ5K0iivMooRhLJY8Tu93Pp0oXDN-19aF2AGN0hhMP5VjZv2nyepKPLR0393C2d8p3959_OKUVgAQhNLph6QZ7vHc_zW_pOyN83_4Lw5LqLfoOirwXRVo8o_WL8GASWi8i-Mk9mOr4wdQXMqnuY1LrxaTrieS9GP0IZwneSO0rzVtYdi_WVQhlVtaLoA4Mk-T98P3C5ocQvQh6LwLLE_oNSJGHMcZokyH0a8PqnzTU4x1wfpRT35Wr-OsXGa-fFQEC8h589RvxNQF8sxefl-Ui_Bt78McoaLojr8PwY-jfkuUo-hS-pk8rFoZDa432t-oyaPzQWrystpH-TRmB2FrE3wV7DNPcFbxoWHAJXTweZ6ozVBZI6dOHJCfspUHaWv04ZWepkPUlz1P8RCPqQ5KEWX24CgkViZt7rphkUGah8hWO8hLZKUsgqyPW8rXAvHzfkUW0KxLd8g8Dxkka1V_vafeXuQRABCE_mwW9Q2EHXQ037Mi2WNMzYGinL6RB3_T2Fnp4U3a2Ob9fVCuj03hJ89ruh8_4JdyS386dWNa4fZ4NaQq9t3YTl2_XlryGyKUz4x88nDYyYALYamM3dcuXPukroSWfhL4JWs2R5FrzA_TcCuwwoyL1mkyhrJnKo_VTmKvk8btopbhhRZUNrcvKHt2QZUzwCYLtuSisuWk3qt3GWhRLvmDvSI4wyhE3shMY_4RNEx74u7Qln8r1HaJ3isqvQ-p8adMvBdAL3B6hlV3wCAC_VFYAjLN3U_koISGcBKdK38Fl78_S3r6BTgYFwjTWEkn5-_cTSHbSGOwsiellDnZTgV-Ebz6Y2RZJGw5cCkEDgikpt8EpdI-QtkFKzNcqKLoJdBP7Bb9X1icitk0E1g9-L2Jf29knoCktzZsrZz3y2YLoiueUG_X39Aysu983cP833juojXegMn2nKO_ENyVeowfhfPJXDnptoL1hMWQADY0erbdH-N1U_Q1BgHUIauaPWJ-lYs4gBclWKM9J2u_SOwC9emlB9Oiljf9KPdQNO41lN8af0RPpN1AOJLWgeoWxRascpEcu_YCvVURsr98P9oe6GojFOelmvyOvoQfCXKf_tTvxV7q6uVPkx_K1zrS2zsoAUoHscbwcZNDzlhT-paBRCrqAim0FQn8cSKjb_b26aQB6NNPCfkV6qZ9fr1ou0yTLz6C67F80rFvi_b1aqfF7lNLQ_pdOxugEagiSxiic0U8U9mmlApAYRH90bmj0heSylw3xigJxKw4_QFkTsu_19gXgpndf4K2geiRQdf0r3L7IROlLWkG8XIQoGqhyOIDEIXqV1KLRo6D2CK82VUzzAIUPJFonQ7XeOsDVFYFDaSIDLmH7BNLq_r5Wyy9k_z7eta7uy0FepEn2vKXLnTa101ZPvU8tA3rgLJai3xFt-VhtUPPdY_r4kBJS7SIz8uXLN_RH-9-oKc8KeAuKvQ17pxi8MO0o_12a8kSFP7e6TaoH-nrapvwQFTtoSDDdSdYczXxrWIr81jRU561lqcpbFf6abzVVV-CvZhjmW11TTP2tbmqq8Va3FMt4axi6pR2VB84o3Uy7rDJh5jC3-t-9UX4uL-ycfprfckWu8nydvTs5eX5-Pl6jfJX45GsQkmMviU7WQAhk8iOT74-U0skU_jtb_m06WzrLy0f9v5dzfe1eGD8mN3effvnrRnZw8BVA3nPRV6OclvfBSpXQz1ukAeanAvC7_qxW1SFh8vUDlw01_bx-zvK0eq7U2yEGWgWdMfVSpVbKpV8GLD9wuMhTRmj4Jaxfk6Q6NdD4r_9iaqdPfyvfJD492fk3jf4HFKSnPQ=="
+      },
+      "gearFetchedAt": "2026-12-13T16:31:44.559379Z"
     },
     {
       "id": "taste",
@@ -158,9 +441,9 @@
       "ascendancy": null,
       "level": 11,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T17:17:34Z",
-      "lastSeenNote": "Act 1, area 7",
-      "currentArea": "Act 1, area 7",
+      "lastSeen": "2026-12-13T17:27:29Z",
+      "lastSeenNote": "Clearfell Encampment",
+      "currentArea": "Clearfell Encampment",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
@@ -177,7 +460,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 11. 3 deaths behind. Still breathing.",
-      "notes": "Alive and level 11, last seen in Act 1, area 7. The rival is 1 level(s) ahead.",
+      "notes": "Alive and level 11, last seen in Clearfell Encampment. The rival is 1 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -227,7 +510,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Act 1, area 7",
+        "currentArea": "Clearfell Encampment",
         "checkpoints": [
           {
             "label": "Riverbank",
