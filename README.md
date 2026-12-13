@@ -69,7 +69,8 @@ What it does on each run:
 
 1. Reads `Client.txt` and updates a_question_of_taste's level, area, active
    clock, and the graveyard.
-2. Fetches the public HC SSF ladder.
+2. Refreshes the public HC SSF ladder if the existing snapshot is more than two
+   hours old.
 3. Scrapes Drevakthar's poe.ninja character list **only when PoE2 is not
    running**.
 4. Commits and pushes `data/snapshot.json` if anything meaningful changed.

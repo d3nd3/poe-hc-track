@@ -689,6 +689,22 @@
     const rivalEl = $("#rival-grave");
     if (rivalEl) {
       const rival = getPlayer("drevakthar");
+      const characters = rival.characters || [];
+      const hc = characters.filter((c) => c.hc);
+      const ssf = characters.filter((c) => !c.hc);
+      const label = (c) => `<b>${esc(c.name)}</b> (${c.level})`;
+      const ssfLine = ssf.length
+        ? `${ssf.map(label).join(" and ")} ${ssf.length === 1 ? "sits" : "sit"} in SSF Conquerors — the league where dead hardcore characters go.`
+        : "No SSF characters are visible, so there are no suspected deaths yet.";
+      const hcLine = hc.length
+        ? `${hc.map(label).join(" and ")} ${hc.length === 1 ? "is" : "are"} still in HC SSF.`
+        : "No hardcore character is currently visible.";
+      const profileLink = rival.profileUrl
+        ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">
+             <svg><use href="#i-link"></use></svg> poe.ninja
+           </a>`
+        : "";
+
       rivalEl.innerHTML = `
         <div class="rival-grave-head">
           <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
@@ -696,16 +712,14 @@
             <p class="kicker">The other account</p>
             <h3 id="rival-grave-title">Drevakthar's suspected ledger</h3>
           </div>
-          <a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">
-            <svg><use href="#i-link"></use></svg> poe.ninja
-          </a>
+          ${profileLink}
         </div>
         <div class="rival-grave-grid">
           <div><strong>${rival.attempts}</strong><span>characters visible</span></div>
           <div><strong>${rival.deaths}</strong><span>suspected deaths</span></div>
           <div><strong>${rival.level}</strong><span>active level</span></div>
         </div>
-        <p class="rival-grave-note"><b>Drevakhor</b> (3) and <b>Drevokhan</b> (3) sit in SSF Conquerors — the league where dead hardcore characters go. <b>Drevakthar</b> (8) is still in HC SSF. poe.ninja has not fetched his class or gear yet, so the cause of the two suspected deaths remains a mystery. The mud has not commented.</p>
+        <p class="rival-grave-note">${ssfLine} ${hcLine} poe.ninja has not fetched his class or gear yet, so the cause of the suspected deaths remains a mystery. The mud has not commented.</p>
         <p class="rival-grave-fine">League-cycle view only. The all-time character count is hidden until the account is fully indexed.</p>`;
     }
   }

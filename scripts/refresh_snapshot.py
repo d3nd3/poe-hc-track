@@ -535,7 +535,7 @@ def update_rival(snapshot: dict, url: str, now: datetime, skip_if_playing: bool,
     ssf = [item for item in characters if not item.get("hc")]
     active = max(hc or ssf, key=lambda item: item.get("level") or 0)
 
-    old = {key: rival.get(key) for key in ("name", "level", "deaths", "attempts", "status")}
+    old = {key: rival.get(key) for key in ("name", "level", "deaths", "attempts", "status", "characters")}
     rival["name"] = active.get("name") or rival["name"]
     rival["level"] = active.get("level")
     rival["attempts"] = len(characters)
@@ -544,6 +544,10 @@ def update_rival(snapshot: dict, url: str, now: datetime, skip_if_playing: bool,
     rival["profileUrl"] = payload.get("url") or url
     rival["portrait"] = "assets/img/unknown.webp"
     rival["build"] = ["HC SSF", f"Level {rival['level']}" if rival["level"] else "Level ?", "Class not fetched"]
+    rival["characters"] = [
+        {"name": item["name"], "level": item["level"], "hc": bool(item.get("hc"))}
+        for item in characters
+    ]
     rival["danger"] = min(70, 25 + rival["deaths"] * 8)
 
     taste_level = next((p.get("level") for p in snapshot["players"] if p["id"] == "taste"), None)
@@ -562,13 +566,29 @@ def update_rival(snapshot: dict, url: str, now: datetime, skip_if_playing: bool,
         f"fetched yet; poe.ninja calls the character 'too low level'."
     )
 
-    new = {key: rival.get(key) for key in ("name", "level", "deaths", "attempts", "status")}
+    new = {key: rival.get(key) for key in ("name", "level", "deaths", "attempts", "status", "characters")}
     if verbose:
         print(f"Rival: {rival['name']} level {rival['level']} · {rival['deaths']} suspected deaths")
     return new != old
 
 
-def update_ladder(snapshot: dict, league: str, verbose: bool) -> bool:
+def update_ladder(
+    snapshot: dict,
+    league: str,
+    verbose: bool,
+    min_interval_minutes: int = 120,
+) -> bool:
+    old = snapshot.get("ladder", {})
+    if old.get("generatedAt") and min_interval_minutes > 0:
+        age_minutes = (
+            datetime.now(timezone.utc).replace(tzinfo=None)
+            - parse_dt(old["generatedAt"])
+        ).total_seconds() / 60
+        if age_minutes < min_interval_minutes:
+            if verbose:
+                print(f"Ladder: fresh ({age_minutes:.0f}m old), skipping")
+            return False
+
     try:
         entries = ladderlib.fetch_ladder(league)
         ladder = ladderlib.build_ladder(entries)
@@ -605,6 +625,12 @@ def main() -> int:
     parser.add_argument("--skip-local", action="store_true")
     parser.add_argument("--skip-ninja", action="store_true")
     parser.add_argument("--skip-ladder", action="store_true")
+    parser.add_argument(
+        "--ladder-interval-minutes",
+        type=int,
+        default=120,
+        help="only refresh the ladder if its snapshot is older than this (default: 120)",
+    )
     parser.add_argument("--scrape-while-playing", action="store_true", help="allow the browser scrape while PoE2 runs (not recommended)")
     parser.add_argument("--push", action="store_true", help="commit and push snapshot changes")
     parser.add_argument("--dry-run", action="store_true")
@@ -641,7 +667,15 @@ def main() -> int:
     if not args.skip_ladder:
         league = snapshot.get("meta", {}).get("league")
         if league:
-            changed = update_ladder(snapshot, league, args.verbose) or changed
+            changed = (
+                update_ladder(
+                    snapshot,
+                    league,
+                    args.verbose,
+                    min_interval_minutes=args.ladder_interval_minutes,
+                )
+                or changed
+            )
 
     meta = snapshot.setdefault("meta", {})
     if meta.get("autoSync") != {"enabled": True, "intervalMinutes": INTERVAL_MINUTES}:

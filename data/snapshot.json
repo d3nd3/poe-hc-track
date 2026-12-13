@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T12:28:47Z",
+    "generatedAt": "2026-12-13T12:31:20Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -42,6 +42,23 @@
         "Level 8",
         "Class not fetched"
       ],
+      "characters": [
+        {
+          "name": "Drevakthar",
+          "level": 8,
+          "hc": true
+        },
+        {
+          "name": "Drevakhor",
+          "level": 3,
+          "hc": false
+        },
+        {
+          "name": "Drevokhan",
+          "level": 3,
+          "hc": false
+        }
+      ],
       "portrait": "assets/img/unknown.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
@@ -59,7 +76,7 @@
       "ascendancy": null,
       "level": 8,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T12:13:20Z",
+      "lastSeen": "2026-12-13T12:30:47Z",
       "lastSeenNote": "Act 1, area 6",
       "currentArea": "Act 1, area 6",
       "act": 1,
