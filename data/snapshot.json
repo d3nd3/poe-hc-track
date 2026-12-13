@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T16:00:01Z",
+    "generatedAt": "2026-12-13T16:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "Two exiles. One ladder. No second chances.",
@@ -142,9 +142,9 @@
       "ascendancy": null,
       "level": 10,
       "createdAt": "2026-12-12T21:08:31Z",
-      "lastSeen": "2026-12-13T15:49:32Z",
-      "lastSeenNote": "Conquerors Village Offense",
-      "currentArea": "Conquerors Village Offense",
+      "lastSeen": "2026-12-13T16:23:28Z",
+      "lastSeenNote": "Act 1, area 9",
+      "currentArea": "Act 1, area 9",
       "act": 1,
       "deaths": 3,
       "attempts": 4,
@@ -161,7 +161,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 10. 3 deaths behind. Still breathing.",
-      "notes": "Alive and level 10, last seen in Conquerors Village Offense. The rival is 2 level(s) behind.",
+      "notes": "Alive and level 10, last seen in Act 1, area 9. The rival is 2 level(s) behind.",
       "history": [
         {
           "t": "2026-12-12T21:08:31Z",
@@ -207,7 +207,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Conquerors Village Offense",
+        "currentArea": "Act 1, area 9",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -303,46 +303,42 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-13T14:30:01Z",
+    "generatedAt": "2026-12-13T16:30:02Z",
     "sampled": 1000,
     "topLevel": 96,
     "topName": "AngormusTTV",
     "topClass": "Warrior",
-    "cutoffLevel": 59,
+    "cutoffLevel": 60,
     "medianLevel": 65,
-    "meanLevel": 67.1,
+    "meanLevel": 67.9,
     "bins": [
       {
-        "level": 55,
-        "count": 20
-      },
-      {
         "level": 60,
-        "count": 467
+        "count": 439
       },
       {
         "level": 65,
-        "count": 264
+        "count": 276
       },
       {
         "level": 70,
-        "count": 91
+        "count": 112
       },
       {
         "level": 75,
-        "count": 60
+        "count": 62
       },
       {
         "level": 80,
-        "count": 51
+        "count": 59
       },
       {
         "level": 85,
-        "count": 29
+        "count": 33
       },
       {
         "level": 90,
-        "count": 15
+        "count": 16
       },
       {
         "level": 95,
@@ -352,15 +348,15 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 238
+        "count": 246
       },
       {
         "class": "Duelist",
-        "count": 208
+        "count": 196
       },
       {
         "class": "Witch",
-        "count": 151
+        "count": 155
       },
       {
         "class": "Sorceress",
@@ -368,27 +364,27 @@
       },
       {
         "class": "Monk",
-        "count": 94
+        "count": 92
       },
       {
         "class": "Shadow",
-        "count": 74
+        "count": 73
       },
       {
         "class": "Mercenary",
-        "count": 55
+        "count": 56
       },
       {
         "class": "Ranger",
-        "count": 31
+        "count": 30
       },
       {
         "class": "Huntress",
-        "count": 26
+        "count": 27
       },
       {
         "class": "Druid",
-        "count": 24
+        "count": 26
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible weather."
