@@ -81,8 +81,11 @@ Safety rails:
 - The poe.ninja browser is **headless-only**. It does not open a window. This
   matters when the player is in a hardcore fight.
 - While a `PathOfExile*.exe` process is running, the browser scrape is skipped
-  entirely. The local log read and ladder request still run; both are tiny.
-- The refresh runs at `nice 10`, below the game's scheduling priority.
+  entirely. As a second safety net, it is also skipped if `Client.txt` was
+  written in the last 10 minutes — the log is the game's heartbeat. The local
+  log read and ladder request still run; both are tiny.
+- The refresh runs at `nice 10`, below the game's scheduling priority. The
+  headless browser also runs with `--disable-gpu`.
 - A `flock` lock prevents overlapping runs.
 
 The log lives outside the repo:

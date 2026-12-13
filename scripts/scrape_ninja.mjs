@@ -27,6 +27,7 @@ const launch = async () => {
     args: [
       "--no-sandbox",
       "--disable-dev-shm-usage",
+      "--disable-gpu",
       "--disable-blink-features=AutomationControlled"
     ]
   });

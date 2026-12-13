@@ -96,6 +96,20 @@ def is_game_running() -> bool:
     return False
 
 
+def log_recently_active(log_path: Path, minutes: int = 10) -> bool:
+    """True if Client.txt was written recently enough to imply an active game.
+
+    This is a second safety net for the browser scrape: process detection can
+    miss a transient Proton/Steam wrapper, but the client log is a reliable
+    heartbeat while the game is running.
+    """
+    try:
+        age_seconds = datetime.now().timestamp() - log_path.stat().st_mtime
+    except OSError:
+        return False
+    return age_seconds < minutes * 60
+
+
 def cluster_dialogs(times: list[datetime], gap: timedelta = timedelta(minutes=5)) -> list[list[datetime]]:
     groups: list[list[datetime]] = []
     for moment in sorted(times):
@@ -490,15 +504,27 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
     return changed
 
 
-def update_rival(snapshot: dict, url: str, now: datetime, skip_if_playing: bool, verbose: bool) -> bool:
+def update_rival(
+    snapshot: dict,
+    url: str,
+    now: datetime,
+    skip_if_playing: bool,
+    verbose: bool,
+    log_path: Path,
+) -> bool:
     rival = next((p for p in snapshot["players"] if p["id"] == "drevakthar"), None)
     if rival is None:
         raise SystemExit("snapshot is missing the drevakthar player")
 
-    if skip_if_playing and is_game_running():
-        if verbose:
-            print("PoE2 is running; skipping the poe.ninja browser scrape.")
-        return False
+    if skip_if_playing:
+        if is_game_running():
+            if verbose:
+                print("PoE2 is running; skipping the poe.ninja browser scrape.")
+            return False
+        if log_recently_active(log_path):
+            if verbose:
+                print("Client.txt was written recently; assuming PoE2 is active and skipping the browser scrape.")
+            return False
 
     try:
         result = subprocess.run(
@@ -660,6 +686,7 @@ def main() -> int:
                 now,
                 skip_if_playing=not args.scrape_while_playing,
                 verbose=args.verbose,
+                log_path=args.log,
             )
             or changed
         )
