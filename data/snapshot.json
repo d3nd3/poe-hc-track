@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T16:30:01Z",
+    "generatedAt": "2026-12-14T17:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 17 Warrior. 8 levels ahead.",
+      "quip": "Level 17 Warrior. 7 levels ahead.",
       "notes": "poe.ninja sheet: Level 17 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (17). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -530,16 +530,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 9,
+      "level": 10,
       "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T16:29:23Z",
-      "lastSeenNote": "Act 1, area 9",
-      "currentArea": "Act 1, area 9",
+      "lastSeen": "2026-12-14T16:59:01Z",
+      "lastSeenNote": "Act 1, area 7",
+      "currentArea": "Act 1, area 7",
       "act": 1,
       "deaths": 7,
       "attempts": 8,
-      "timeToLevelHours": 2.373,
-      "levelsPerHour": 3.37,
+      "timeToLevelHours": 3.053,
+      "levelsPerHour": 2.95,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 9. 7 deaths this league.",
-      "notes": "Alive and level 9, last seen in Act 1, area 9. The rival is 7 level(s) ahead.",
+      "quip": "Level 10. 7 deaths this league.",
+      "notes": "Alive and level 10, last seen in Act 1, area 7. The rival is 7 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T13:35:16Z",
@@ -588,12 +588,16 @@
         {
           "t": "2026-12-14T16:09:56Z",
           "level": 9
+        },
+        {
+          "t": "2026-12-14T16:50:45Z",
+          "level": 10
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Act 1, area 9",
+        "currentArea": "Act 1, area 7",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -632,7 +636,7 @@
           }
         ]
       },
-      "wallClockHours": 2.578
+      "wallClockHours": 3.258
     }
   ],
   "graveyard": {
@@ -726,10 +730,10 @@
     "current": {
       "name": "onemillionlessons",
       "class": "Warrior",
-      "level": 9,
+      "level": 10,
       "createdAt": "2026-12-14T13:35:16Z",
       "status": "alive",
-      "note": "Alive. Level 9."
+      "note": "Alive. Level 10."
     }
   },
   "ladder": {
