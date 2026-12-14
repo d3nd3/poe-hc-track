@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T20:00:01Z",
+    "generatedAt": "2026-12-14T20:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 18,
+      "level": 20,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 18",
+        "Level 20",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 18,
+          "level": 20,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,8 +64,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 18 Warrior. 6 levels ahead.",
-      "notes": "poe.ninja sheet: Level 18 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (18). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 20 Warrior. 7 levels ahead.",
+      "notes": "poe.ninja sheet: Level 20 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (20). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -527,19 +527,19 @@
       "id": "taste",
       "name": "onemillionlessons",
       "owner": "You",
-      "status": "alive",
+      "status": "dead",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 12,
+      "level": 13,
       "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T19:47:46Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-14T20:28:57Z",
+      "lastSeenNote": "Act 1, area 12",
+      "currentArea": "Act 1, area 12",
       "act": 1,
-      "deaths": 7,
+      "deaths": 8,
       "attempts": 8,
-      "timeToLevelHours": 4.255,
-      "levelsPerHour": 2.59,
+      "timeToLevelHours": 6.034,
+      "levelsPerHour": 1.99,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 12. 7 deaths this league.",
-      "notes": "Alive and level 12, last seen in Clearfell Encampment. The rival is 6 level(s) ahead.",
+      "quip": "Level 13. Deceased.",
+      "notes": "Deceased in Act 1, area 12 at level 13.",
       "history": [
         {
           "t": "2026-12-14T13:35:16Z",
@@ -600,12 +600,16 @@
         {
           "t": "2026-12-14T18:16:18Z",
           "level": 12
+        },
+        {
+          "t": "2026-12-14T20:03:03Z",
+          "level": 13
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 11",
-        "currentArea": "Clearfell Encampment",
+        "furthestArea": "Act 1, area 12",
+        "currentArea": "Act 1, area 12",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -644,15 +648,15 @@
           }
         ]
       },
-      "wallClockHours": 4.684
+      "wallClockHours": 6.463
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
     "leagueAttempts": 8,
-    "leagueDeaths": 7,
-    "survivalRate": 0.12,
-    "averageLifeMinutes": 271,
+    "leagueDeaths": 8,
+    "survivalRate": 0.0,
+    "averageLifeMinutes": 289,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
@@ -733,15 +737,26 @@
         "lifespanMinutes": 220,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "onemillionlessons",
+        "class": "Warrior",
+        "level": 13,
+        "createdAt": "2026-12-14T13:35:16Z",
+        "diedAt": "2026-12-14T20:28:57Z",
+        "area": "Act 1, area 12",
+        "lifespanMinutes": 414,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
       "name": "onemillionlessons",
       "class": "Warrior",
-      "level": 12,
+      "level": 13,
       "createdAt": "2026-12-14T13:35:16Z",
-      "status": "alive",
-      "note": "Alive. Level 12."
+      "status": "dead",
+      "note": "Deceased at level 13."
     }
   },
   "ladder": {
