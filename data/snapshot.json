@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T20:30:01Z",
+    "generatedAt": "2026-12-14T21:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -31,8 +31,8 @@
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
       "currentArea": null,
       "act": null,
-      "deaths": 2,
-      "attempts": 3,
+      "deaths": 3,
+      "attempts": 4,
       "timeToLevelHours": null,
       "levelsPerHour": null,
       "rank": null,
@@ -51,6 +51,11 @@
           "class": "Warrior"
         },
         {
+          "name": "In Builds section",
+          "level": 20,
+          "hc": false
+        },
+        {
           "name": "Drevakhor",
           "level": 3,
           "hc": false
@@ -63,9 +68,9 @@
       ],
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
-      "danger": 41,
-      "quip": "Level 20 Warrior. 7 levels ahead.",
-      "notes": "poe.ninja sheet: Level 20 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (20). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "danger": 49,
+      "quip": "Level 20 Warrior. 17 levels ahead.",
+      "notes": "poe.ninja sheet: Level 20 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (20). SSF Conquerors: In Builds section (20), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -525,21 +530,21 @@
     },
     {
       "id": "taste",
-      "name": "onemillionlessons",
+      "name": "im_hc_haha_no_die",
       "owner": "You",
-      "status": "dead",
+      "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 13,
-      "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T20:28:57Z",
-      "lastSeenNote": "Act 1, area 12",
-      "currentArea": "Act 1, area 12",
+      "level": 3,
+      "createdAt": "2026-12-14T20:40:36Z",
+      "lastSeen": "2026-12-14T20:57:41Z",
+      "lastSeenNote": "Act 1, area 3",
+      "currentArea": "Act 1, area 3",
       "act": 1,
       "deaths": 8,
-      "attempts": 8,
-      "timeToLevelHours": 6.034,
-      "levelsPerHour": 1.99,
+      "attempts": 9,
+      "timeToLevelHours": 0.264,
+      "levelsPerHour": 7.56,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,66 +555,26 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 13. Deceased.",
-      "notes": "Deceased in Act 1, area 12 at level 13.",
+      "quip": "Level 3. 8 deaths this league.",
+      "notes": "Alive and level 3, last seen in Act 1, area 3. The rival is 17 level(s) ahead.",
       "history": [
         {
-          "t": "2026-12-14T13:35:16Z",
+          "t": "2026-12-14T20:40:36Z",
           "level": 1
         },
         {
-          "t": "2026-12-14T13:41:06Z",
+          "t": "2026-12-14T20:44:19Z",
           "level": 2
         },
         {
-          "t": "2026-12-14T13:53:46Z",
+          "t": "2026-12-14T20:56:28Z",
           "level": 3
-        },
-        {
-          "t": "2026-12-14T13:58:58Z",
-          "level": 4
-        },
-        {
-          "t": "2026-12-14T14:21:13Z",
-          "level": 5
-        },
-        {
-          "t": "2026-12-14T14:42:03Z",
-          "level": 6
-        },
-        {
-          "t": "2026-12-14T15:36:30Z",
-          "level": 7
-        },
-        {
-          "t": "2026-12-14T15:49:57Z",
-          "level": 8
-        },
-        {
-          "t": "2026-12-14T16:09:56Z",
-          "level": 9
-        },
-        {
-          "t": "2026-12-14T16:50:45Z",
-          "level": 10
-        },
-        {
-          "t": "2026-12-14T17:56:21Z",
-          "level": 11
-        },
-        {
-          "t": "2026-12-14T18:16:18Z",
-          "level": 12
-        },
-        {
-          "t": "2026-12-14T20:03:03Z",
-          "level": 13
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 12",
-        "currentArea": "Act 1, area 12",
+        "furthestArea": "Act 1, area 3",
+        "currentArea": "Act 1, area 3",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -629,33 +594,33 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 6+",
-            "done": true,
+            "done": false,
             "current": false
           }
         ]
       },
-      "wallClockHours": 6.463
+      "wallClockHours": 0.264
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 8,
+    "leagueAttempts": 9,
     "leagueDeaths": 8,
-    "survivalRate": 0.0,
+    "survivalRate": 0.11,
     "averageLifeMinutes": 289,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
@@ -751,12 +716,12 @@
       }
     ],
     "current": {
-      "name": "onemillionlessons",
+      "name": "im_hc_haha_no_die",
       "class": "Warrior",
-      "level": 13,
-      "createdAt": "2026-12-14T13:35:16Z",
-      "status": "dead",
-      "note": "Deceased at level 13."
+      "level": 3,
+      "createdAt": "2026-12-14T20:40:36Z",
+      "status": "alive",
+      "note": "Alive. Level 3."
     }
   },
   "ladder": {
