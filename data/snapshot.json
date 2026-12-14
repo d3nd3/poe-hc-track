@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-13T23:30:02Z",
+    "generatedAt": "2026-12-14T00:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 15,
+      "level": 16,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 15",
+        "Level 16",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 15,
+          "level": 16,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,8 +64,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 15 Warrior. 12 levels ahead.",
-      "notes": "poe.ninja sheet: Level 15 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (15). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 16 Warrior. 12 levels ahead.",
+      "notes": "poe.ninja sheet: Level 16 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -488,19 +488,19 @@
       "id": "taste",
       "name": "toad_breath",
       "owner": "You",
-      "status": "alive",
+      "status": "dead",
       "class": "Witch",
       "ascendancy": null,
-      "level": 3,
+      "level": 4,
       "createdAt": "2026-12-13T23:05:30Z",
-      "lastSeen": "2026-12-13T23:27:39Z",
-      "lastSeenNote": "Act 1, area 3",
-      "currentArea": "Act 1, area 3",
+      "lastSeen": "2026-12-13T23:52:42Z",
+      "lastSeenNote": "Act 1, area 4",
+      "currentArea": "Act 1, area 4",
       "act": 1,
-      "deaths": 5,
+      "deaths": 6,
       "attempts": 6,
-      "timeToLevelHours": 0.309,
-      "levelsPerHour": 6.47,
+      "timeToLevelHours": 0.488,
+      "levelsPerHour": 6.14,
       "rank": null,
       "xp": null,
       "build": [
@@ -511,8 +511,8 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 3. 5 deaths this league.",
-      "notes": "Alive and level 3, last seen in Act 1, area 3. The rival is 11 level(s) ahead.",
+      "quip": "Level 4. Deceased.",
+      "notes": "Deceased in Act 1, area 4 at level 4.",
       "history": [
         {
           "t": "2026-12-13T23:05:30Z",
@@ -525,12 +525,16 @@
         {
           "t": "2026-12-13T23:24:03Z",
           "level": 3
+        },
+        {
+          "t": "2026-12-13T23:34:48Z",
+          "level": 4
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 3",
-        "currentArea": "Act 1, area 3",
+        "furthestArea": "Act 1, area 4",
+        "currentArea": "Act 1, area 4",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -550,12 +554,12 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 4",
-            "done": false,
-            "current": false
+            "done": true,
+            "current": true
           },
           {
             "label": "Area 5",
@@ -569,15 +573,15 @@
           }
         ]
       },
-      "wallClockHours": 0.309
+      "wallClockHours": 0.488
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
     "leagueAttempts": 6,
-    "leagueDeaths": 5,
-    "survivalRate": 0.17,
-    "averageLifeMinutes": 326,
+    "leagueDeaths": 6,
+    "survivalRate": 0.0,
+    "averageLifeMinutes": 280,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
@@ -636,15 +640,26 @@
         "lifespanMinutes": 104,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "toad_breath",
+        "class": "Witch",
+        "level": 4,
+        "createdAt": "2026-12-13T23:05:30Z",
+        "diedAt": "2026-12-13T23:52:42Z",
+        "area": "Act 1, area 4",
+        "lifespanMinutes": 47,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
       "name": "toad_breath",
       "class": "Witch",
-      "level": 3,
+      "level": 4,
       "createdAt": "2026-12-13T23:05:30Z",
-      "status": "alive",
-      "note": "Alive. Level 3."
+      "status": "dead",
+      "note": "Deceased at level 4."
     }
   },
   "ladder": {
