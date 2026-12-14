@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T23:00:01Z",
+    "generatedAt": "2026-12-14T23:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -69,7 +69,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 49,
-      "quip": "Level 21 Warrior. 11 levels ahead.",
+      "quip": "Level 21 Warrior. 8 levels ahead.",
       "notes": "poe.ninja sheet: Level 21 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (21). SSF Conquerors: In Builds section (21), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -535,16 +535,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 10,
+      "level": 13,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-14T22:48:57Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-14T23:29:41Z",
+      "lastSeenNote": "G1 13 1",
+      "currentArea": "G1 13 1",
       "act": 1,
       "deaths": 8,
       "attempts": 9,
-      "timeToLevelHours": 1.635,
-      "levelsPerHour": 5.5,
+      "timeToLevelHours": 2.804,
+      "levelsPerHour": 4.28,
       "rank": null,
       "xp": null,
       "build": [
@@ -555,8 +555,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 10. 8 deaths this league.",
-      "notes": "Alive and level 10, last seen in Clearfell Encampment. The rival is 11 level(s) ahead.",
+      "quip": "Level 13. 8 deaths this league.",
+      "notes": "Alive and level 13, last seen in G1 13 1. The rival is 8 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -597,12 +597,24 @@
         {
           "t": "2026-12-14T22:18:43Z",
           "level": 10
+        },
+        {
+          "t": "2026-12-14T23:03:03Z",
+          "level": 11
+        },
+        {
+          "t": "2026-12-14T23:15:26Z",
+          "level": 12
+        },
+        {
+          "t": "2026-12-14T23:28:52Z",
+          "level": 13
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 11",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "G1 13 1",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -641,7 +653,7 @@
           }
         ]
       },
-      "wallClockHours": 1.635
+      "wallClockHours": 2.804
     }
   ],
   "graveyard": {
@@ -746,10 +758,10 @@
     "current": {
       "name": "im_hc_haha_no_die",
       "class": "Warrior",
-      "level": 10,
+      "level": 13,
       "createdAt": "2026-12-14T20:40:36Z",
       "status": "alive",
-      "note": "Alive. Level 10."
+      "note": "Alive. Level 13."
     }
   },
   "ladder": {
