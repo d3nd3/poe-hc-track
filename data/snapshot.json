@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T18:30:01Z",
+    "generatedAt": "2026-12-14T19:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -532,9 +532,9 @@
       "ascendancy": null,
       "level": 12,
       "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T18:17:38Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-14T18:55:19Z",
+      "lastSeenNote": "Act 1, area 11",
+      "currentArea": "Act 1, area 11",
       "act": 1,
       "deaths": 7,
       "attempts": 8,
@@ -551,7 +551,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 12. 7 deaths this league.",
-      "notes": "Alive and level 12, last seen in Clearfell Encampment. The rival is 6 level(s) ahead.",
+      "notes": "Alive and level 12, last seen in Act 1, area 11. The rival is 6 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T13:35:16Z",
@@ -605,7 +605,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 11",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "Act 1, area 11",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -745,60 +745,60 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-14T16:30:19Z",
+    "generatedAt": "2026-12-14T19:00:20Z",
     "sampled": 1000,
     "topLevel": 97,
-    "topName": "Soul_NOMINIONS_",
-    "topClass": "Sorceress",
+    "topName": "archoloswaitingroom",
+    "topClass": "Witch",
     "cutoffLevel": 65,
-    "medianLevel": 73,
-    "meanLevel": 74.5,
+    "medianLevel": 74,
+    "meanLevel": 75.1,
     "bins": [
       {
         "level": 65,
-        "count": 352
+        "count": 313
       },
       {
         "level": 70,
-        "count": 215
+        "count": 219
       },
       {
         "level": 75,
-        "count": 182
+        "count": 193
       },
       {
         "level": 80,
-        "count": 110
+        "count": 123
       },
       {
         "level": 85,
-        "count": 85
+        "count": 87
       },
       {
         "level": 90,
-        "count": 46
+        "count": 54
       },
       {
         "level": 95,
-        "count": 10
+        "count": 11
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 295
+        "count": 299
       },
       {
         "class": "Duelist",
-        "count": 192
+        "count": 191
       },
       {
         "class": "Witch",
-        "count": 126
+        "count": 128
       },
       {
         "class": "Sorceress",
-        "count": 103
+        "count": 100
       },
       {
         "class": "Monk",
@@ -806,23 +806,23 @@
       },
       {
         "class": "Shadow",
-        "count": 66
+        "count": 61
       },
       {
         "class": "Mercenary",
-        "count": 55
+        "count": 57
+      },
+      {
+        "class": "Huntress",
+        "count": 28
       },
       {
         "class": "Ranger",
         "count": 26
       },
       {
-        "class": "Huntress",
-        "count": 26
-      },
-      {
         "class": "Druid",
-        "count": 22
+        "count": 21
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
