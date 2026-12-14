@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T17:30:01Z",
+    "generatedAt": "2026-12-14T18:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 17,
+      "level": 18,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 17",
+        "Level 18",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 17,
+          "level": 18,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,8 +64,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 17 Warrior. 7 levels ahead.",
-      "notes": "poe.ninja sheet: Level 17 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (17). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 18 Warrior. 7 levels ahead.",
+      "notes": "poe.ninja sheet: Level 18 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (18). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -530,16 +530,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 10,
+      "level": 11,
       "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T17:01:10Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-14T17:56:21Z",
+      "lastSeenNote": "Act 1, area 7",
+      "currentArea": "Act 1, area 7",
       "act": 1,
       "deaths": 7,
       "attempts": 8,
-      "timeToLevelHours": 3.053,
-      "levelsPerHour": 2.95,
+      "timeToLevelHours": 3.922,
+      "levelsPerHour": 2.55,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 10. 7 deaths this league.",
-      "notes": "Alive and level 10, last seen in Clearfell Encampment. The rival is 7 level(s) ahead.",
+      "quip": "Level 11. 7 deaths this league.",
+      "notes": "Alive and level 11, last seen in Act 1, area 7. The rival is 6 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T13:35:16Z",
@@ -592,12 +592,16 @@
         {
           "t": "2026-12-14T16:50:45Z",
           "level": 10
+        },
+        {
+          "t": "2026-12-14T17:56:21Z",
+          "level": 11
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "Act 1, area 7",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -636,7 +640,7 @@
           }
         ]
       },
-      "wallClockHours": 3.258
+      "wallClockHours": 4.351
     }
   ],
   "graveyard": {
@@ -730,10 +734,10 @@
     "current": {
       "name": "onemillionlessons",
       "class": "Warrior",
-      "level": 10,
+      "level": 11,
       "createdAt": "2026-12-14T13:35:16Z",
       "status": "alive",
-      "note": "Alive. Level 10."
+      "note": "Alive. Level 11."
     }
   },
   "ladder": {
