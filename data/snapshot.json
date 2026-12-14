@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T13:30:01Z",
+    "generatedAt": "2026-12-14T14:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 16 Warrior. 7 levels ahead.",
+      "quip": "Level 16 Warrior. 12 levels ahead.",
       "notes": "poe.ninja sheet: Level 16 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -525,21 +525,21 @@
     },
     {
       "id": "taste",
-      "name": "one_punch_man_smileyfac",
+      "name": "onemillionlessons",
       "owner": "You",
-      "status": "dead",
+      "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 9,
-      "createdAt": "2026-12-14T09:43:54Z",
-      "lastSeen": "2026-12-14T13:24:17Z",
-      "lastSeenNote": "Conquerors Village Offense",
-      "currentArea": "Conquerors Village Offense",
+      "level": 4,
+      "createdAt": "2026-12-14T13:35:16Z",
+      "lastSeen": "2026-12-14T13:58:58Z",
+      "lastSeenNote": "Act 1, area 3",
+      "currentArea": "Act 1, area 3",
       "act": 1,
       "deaths": 7,
-      "attempts": 7,
-      "timeToLevelHours": 3.097,
-      "levelsPerHour": 2.58,
+      "attempts": 8,
+      "timeToLevelHours": 0.395,
+      "levelsPerHour": 7.59,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,50 +550,30 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 9. Deceased.",
-      "notes": "Deceased in Conquerors Village Offense at level 9.",
+      "quip": "Level 4. 7 deaths this league.",
+      "notes": "Alive and level 4, last seen in Act 1, area 3. The rival is 12 level(s) ahead.",
       "history": [
         {
-          "t": "2026-12-14T09:43:54Z",
+          "t": "2026-12-14T13:35:16Z",
           "level": 1
         },
         {
-          "t": "2026-12-14T09:49:41Z",
+          "t": "2026-12-14T13:41:06Z",
           "level": 2
         },
         {
-          "t": "2026-12-14T10:05:35Z",
+          "t": "2026-12-14T13:53:46Z",
           "level": 3
         },
         {
-          "t": "2026-12-14T10:14:41Z",
+          "t": "2026-12-14T13:58:58Z",
           "level": 4
-        },
-        {
-          "t": "2026-12-14T10:47:27Z",
-          "level": 5
-        },
-        {
-          "t": "2026-12-14T11:02:46Z",
-          "level": 6
-        },
-        {
-          "t": "2026-12-14T12:14:31Z",
-          "level": 7
-        },
-        {
-          "t": "2026-12-14T12:23:06Z",
-          "level": 8
-        },
-        {
-          "t": "2026-12-14T12:49:42Z",
-          "level": 9
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 9",
-        "currentArea": "Conquerors Village Offense",
+        "furthestArea": "Act 1, area 3",
+        "currentArea": "Act 1, area 3",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -613,33 +593,33 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 6+",
-            "done": true,
+            "done": false,
             "current": false
           }
         ]
       },
-      "wallClockHours": 3.097
+      "wallClockHours": 0.395
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 7,
+    "leagueAttempts": 8,
     "leagueDeaths": 7,
-    "survivalRate": 0.0,
+    "survivalRate": 0.12,
     "averageLifeMinutes": 271,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
@@ -724,12 +704,12 @@
       }
     ],
     "current": {
-      "name": "one_punch_man_smileyfac",
+      "name": "onemillionlessons",
       "class": "Warrior",
-      "level": 9,
-      "createdAt": "2026-12-14T09:43:54Z",
-      "status": "dead",
-      "note": "Deceased at level 9."
+      "level": 4,
+      "createdAt": "2026-12-14T13:35:16Z",
+      "status": "alive",
+      "note": "Alive. Level 4."
     }
   },
   "ladder": {
