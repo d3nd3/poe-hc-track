@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T16:00:01Z",
+    "generatedAt": "2026-12-14T16:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 16,
+      "level": 17,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,13 +40,13 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 16",
+        "Level 17",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 16,
+          "level": 17,
           "hc": true,
           "class": "Warrior"
         },
@@ -64,8 +64,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 16 Warrior. 8 levels ahead.",
-      "notes": "poe.ninja sheet: Level 16 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 17 Warrior. 8 levels ahead.",
+      "notes": "poe.ninja sheet: Level 17 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (17). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -530,16 +530,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 8,
+      "level": 9,
       "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T15:56:05Z",
-      "lastSeenNote": "Act 1, area 8",
-      "currentArea": "Act 1, area 8",
+      "lastSeen": "2026-12-14T16:29:23Z",
+      "lastSeenNote": "Act 1, area 9",
+      "currentArea": "Act 1, area 9",
       "act": 1,
       "deaths": 7,
       "attempts": 8,
-      "timeToLevelHours": 2.04,
-      "levelsPerHour": 3.43,
+      "timeToLevelHours": 2.373,
+      "levelsPerHour": 3.37,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 8. 7 deaths this league.",
-      "notes": "Alive and level 8, last seen in Act 1, area 8. The rival is 8 level(s) ahead.",
+      "quip": "Level 9. 7 deaths this league.",
+      "notes": "Alive and level 9, last seen in Act 1, area 9. The rival is 7 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T13:35:16Z",
@@ -584,12 +584,16 @@
         {
           "t": "2026-12-14T15:49:57Z",
           "level": 8
+        },
+        {
+          "t": "2026-12-14T16:09:56Z",
+          "level": 9
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 8",
-        "currentArea": "Act 1, area 8",
+        "furthestArea": "Act 1, area 9",
+        "currentArea": "Act 1, area 9",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -628,7 +632,7 @@
           }
         ]
       },
-      "wallClockHours": 2.245
+      "wallClockHours": 2.578
     }
   ],
   "graveyard": {
@@ -722,45 +726,45 @@
     "current": {
       "name": "onemillionlessons",
       "class": "Warrior",
-      "level": 8,
+      "level": 9,
       "createdAt": "2026-12-14T13:35:16Z",
       "status": "alive",
-      "note": "Alive. Level 8."
+      "note": "Alive. Level 9."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-14T14:30:17Z",
+    "generatedAt": "2026-12-14T16:30:19Z",
     "sampled": 1000,
     "topLevel": 97,
-    "topName": "Lymes_kinginthecastle",
-    "topClass": "Monk",
+    "topName": "Soul_NOMINIONS_",
+    "topClass": "Sorceress",
     "cutoffLevel": 65,
-    "medianLevel": 72,
-    "meanLevel": 73.9,
+    "medianLevel": 73,
+    "meanLevel": 74.5,
     "bins": [
       {
         "level": 65,
-        "count": 382
+        "count": 352
       },
       {
         "level": 70,
-        "count": 216
+        "count": 215
       },
       {
         "level": 75,
-        "count": 163
+        "count": 182
       },
       {
         "level": 80,
-        "count": 107
+        "count": 110
       },
       {
         "level": 85,
-        "count": 80
+        "count": 85
       },
       {
         "level": 90,
-        "count": 42
+        "count": 46
       },
       {
         "level": 95,
@@ -770,27 +774,27 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 293
+        "count": 295
       },
       {
         "class": "Duelist",
-        "count": 190
+        "count": 192
       },
       {
         "class": "Witch",
-        "count": 123
+        "count": 126
       },
       {
         "class": "Sorceress",
-        "count": 105
+        "count": 103
       },
       {
         "class": "Monk",
-        "count": 93
+        "count": 89
       },
       {
         "class": "Shadow",
-        "count": 67
+        "count": 66
       },
       {
         "class": "Mercenary",
@@ -798,7 +802,7 @@
       },
       {
         "class": "Ranger",
-        "count": 27
+        "count": 26
       },
       {
         "class": "Huntress",
@@ -806,7 +810,7 @@
       },
       {
         "class": "Druid",
-        "count": 21
+        "count": 22
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
