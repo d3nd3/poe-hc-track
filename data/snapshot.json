@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T11:30:01Z",
+    "generatedAt": "2026-12-14T12:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -532,7 +532,7 @@
       "ascendancy": null,
       "level": 6,
       "createdAt": "2026-12-14T09:43:54Z",
-      "lastSeen": "2026-12-14T11:24:51Z",
+      "lastSeen": "2026-12-14T11:53:59Z",
       "lastSeenNote": "Clearfell Encampment",
       "currentArea": "Clearfell Encampment",
       "act": 1,
@@ -710,38 +710,34 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-14T09:30:27Z",
+    "generatedAt": "2026-12-14T12:00:19Z",
     "sampled": 1000,
-    "topLevel": 96,
-    "topName": "AngormusTTV",
-    "topClass": "Warrior",
-    "cutoffLevel": 64,
-    "medianLevel": 70,
-    "meanLevel": 72.6,
+    "topLevel": 97,
+    "topName": "Lymes_kinginthecastle",
+    "topClass": "Monk",
+    "cutoffLevel": 65,
+    "medianLevel": 71,
+    "meanLevel": 73.3,
     "bins": [
       {
-        "level": 60,
-        "count": 47
-      },
-      {
         "level": 65,
-        "count": 416
+        "count": 423
       },
       {
         "level": 70,
-        "count": 189
+        "count": 208
       },
       {
         "level": 75,
-        "count": 146
+        "count": 150
       },
       {
         "level": 80,
-        "count": 89
+        "count": 97
       },
       {
         "level": 85,
-        "count": 67
+        "count": 74
       },
       {
         "level": 90,
@@ -749,45 +745,45 @@
       },
       {
         "level": 95,
-        "count": 7
+        "count": 9
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 274
+        "count": 287
       },
       {
         "class": "Duelist",
-        "count": 199
+        "count": 197
       },
       {
         "class": "Witch",
-        "count": 128
+        "count": 126
       },
       {
         "class": "Sorceress",
-        "count": 105
+        "count": 102
       },
       {
         "class": "Monk",
-        "count": 95
+        "count": 90
       },
       {
         "class": "Shadow",
-        "count": 66
+        "count": 65
       },
       {
         "class": "Mercenary",
-        "count": 59
+        "count": 58
       },
       {
         "class": "Ranger",
-        "count": 27
+        "count": 29
       },
       {
         "class": "Huntress",
-        "count": 26
+        "count": 25
       },
       {
         "class": "Druid",
