@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T12:00:01Z",
+    "generatedAt": "2026-12-14T12:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 16 Warrior. 10 levels ahead.",
+      "quip": "Level 16 Warrior. 8 levels ahead.",
       "notes": "poe.ninja sheet: Level 16 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -530,16 +530,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 6,
+      "level": 8,
       "createdAt": "2026-12-14T09:43:54Z",
-      "lastSeen": "2026-12-14T11:53:59Z",
+      "lastSeen": "2026-12-14T12:27:57Z",
       "lastSeenNote": "Clearfell Encampment",
       "currentArea": "Clearfell Encampment",
       "act": 1,
       "deaths": 6,
       "attempts": 7,
-      "timeToLevelHours": 1.314,
-      "levelsPerHour": 3.8,
+      "timeToLevelHours": 2.653,
+      "levelsPerHour": 2.64,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 6. 6 deaths this league.",
-      "notes": "Alive and level 6, last seen in Clearfell Encampment. The rival is 10 level(s) ahead.",
+      "quip": "Level 8. 6 deaths this league.",
+      "notes": "Alive and level 8, last seen in Clearfell Encampment. The rival is 8 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T09:43:54Z",
@@ -576,11 +576,19 @@
         {
           "t": "2026-12-14T11:02:46Z",
           "level": 6
+        },
+        {
+          "t": "2026-12-14T12:14:31Z",
+          "level": 7
+        },
+        {
+          "t": "2026-12-14T12:23:06Z",
+          "level": 8
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 5",
+        "furthestArea": "Act 1, area 8",
         "currentArea": "Clearfell Encampment",
         "checkpoints": [
           {
@@ -611,16 +619,16 @@
           {
             "label": "Area 5",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 6+",
-            "done": false,
+            "done": true,
             "current": false
           }
         ]
       },
-      "wallClockHours": 1.314
+      "wallClockHours": 2.653
     }
   ],
   "graveyard": {
@@ -703,10 +711,10 @@
     "current": {
       "name": "one_punch_man_smileyfac",
       "class": "Warrior",
-      "level": 6,
+      "level": 8,
       "createdAt": "2026-12-14T09:43:54Z",
       "status": "alive",
-      "note": "Alive. Level 6."
+      "note": "Alive. Level 8."
     }
   },
   "ladder": {
