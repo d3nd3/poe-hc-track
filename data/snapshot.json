@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T13:00:02Z",
+    "generatedAt": "2026-12-14T13:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -527,16 +527,16 @@
       "id": "taste",
       "name": "one_punch_man_smileyfac",
       "owner": "You",
-      "status": "alive",
+      "status": "dead",
       "class": "Warrior",
       "ascendancy": null,
       "level": 9,
       "createdAt": "2026-12-14T09:43:54Z",
-      "lastSeen": "2026-12-14T12:55:14Z",
-      "lastSeenNote": "Act 1, area 9",
-      "currentArea": "Act 1, area 9",
+      "lastSeen": "2026-12-14T13:24:17Z",
+      "lastSeenNote": "Conquerors Village Offense",
+      "currentArea": "Conquerors Village Offense",
       "act": 1,
-      "deaths": 6,
+      "deaths": 7,
       "attempts": 7,
       "timeToLevelHours": 3.097,
       "levelsPerHour": 2.58,
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 9. 6 deaths this league.",
-      "notes": "Alive and level 9, last seen in Act 1, area 9. The rival is 7 level(s) ahead.",
+      "quip": "Level 9. Deceased.",
+      "notes": "Deceased in Conquerors Village Offense at level 9.",
       "history": [
         {
           "t": "2026-12-14T09:43:54Z",
@@ -593,7 +593,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 9",
-        "currentArea": "Act 1, area 9",
+        "currentArea": "Conquerors Village Offense",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -638,9 +638,9 @@
   "graveyard": {
     "account": "a_question_of_taste",
     "leagueAttempts": 7,
-    "leagueDeaths": 6,
-    "survivalRate": 0.14,
-    "averageLifeMinutes": 280,
+    "leagueDeaths": 7,
+    "survivalRate": 0.0,
+    "averageLifeMinutes": 271,
     "longestLifeMinutes": 1435,
     "furthestLevel": 13,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
@@ -710,6 +710,17 @@
         "lifespanMinutes": 47,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "one_punch_man_smileyfac",
+        "class": "Warrior",
+        "level": 9,
+        "createdAt": "2026-12-14T09:43:54Z",
+        "diedAt": "2026-12-14T13:24:17Z",
+        "area": "Conquerors Village Offense",
+        "lifespanMinutes": 220,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
@@ -717,8 +728,8 @@
       "class": "Warrior",
       "level": 9,
       "createdAt": "2026-12-14T09:43:54Z",
-      "status": "alive",
-      "note": "Alive. Level 9."
+      "status": "dead",
+      "note": "Deceased at level 9."
     }
   },
   "ladder": {
