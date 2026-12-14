@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T14:00:01Z",
+    "generatedAt": "2026-12-14T14:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -64,7 +64,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
-      "quip": "Level 16 Warrior. 12 levels ahead.",
+      "quip": "Level 16 Warrior. 11 levels ahead.",
       "notes": "poe.ninja sheet: Level 16 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -530,16 +530,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 4,
+      "level": 5,
       "createdAt": "2026-12-14T13:35:16Z",
-      "lastSeen": "2026-12-14T13:58:58Z",
-      "lastSeenNote": "Act 1, area 3",
-      "currentArea": "Act 1, area 3",
+      "lastSeen": "2026-12-14T14:26:20Z",
+      "lastSeenNote": "Clearfell Encampment",
+      "currentArea": "Clearfell Encampment",
       "act": 1,
       "deaths": 7,
       "attempts": 8,
-      "timeToLevelHours": 0.395,
-      "levelsPerHour": 7.59,
+      "timeToLevelHours": 0.766,
+      "levelsPerHour": 5.22,
       "rank": null,
       "xp": null,
       "build": [
@@ -550,8 +550,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 4. 7 deaths this league.",
-      "notes": "Alive and level 4, last seen in Act 1, area 3. The rival is 12 level(s) ahead.",
+      "quip": "Level 5. 7 deaths this league.",
+      "notes": "Alive and level 5, last seen in Clearfell Encampment. The rival is 11 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T13:35:16Z",
@@ -568,12 +568,16 @@
         {
           "t": "2026-12-14T13:58:58Z",
           "level": 4
+        },
+        {
+          "t": "2026-12-14T14:21:13Z",
+          "level": 5
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 3",
-        "currentArea": "Act 1, area 3",
+        "currentArea": "Clearfell Encampment",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -612,7 +616,7 @@
           }
         ]
       },
-      "wallClockHours": 0.395
+      "wallClockHours": 0.766
     }
   ],
   "graveyard": {
@@ -706,87 +710,87 @@
     "current": {
       "name": "onemillionlessons",
       "class": "Warrior",
-      "level": 4,
+      "level": 5,
       "createdAt": "2026-12-14T13:35:16Z",
       "status": "alive",
-      "note": "Alive. Level 4."
+      "note": "Alive. Level 5."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-14T12:00:19Z",
+    "generatedAt": "2026-12-14T14:30:17Z",
     "sampled": 1000,
     "topLevel": 97,
     "topName": "Lymes_kinginthecastle",
     "topClass": "Monk",
     "cutoffLevel": 65,
-    "medianLevel": 71,
-    "meanLevel": 73.3,
+    "medianLevel": 72,
+    "meanLevel": 73.9,
     "bins": [
       {
         "level": 65,
-        "count": 423
+        "count": 382
       },
       {
         "level": 70,
-        "count": 208
+        "count": 216
       },
       {
         "level": 75,
-        "count": 150
+        "count": 163
       },
       {
         "level": 80,
-        "count": 97
+        "count": 107
       },
       {
         "level": 85,
-        "count": 74
+        "count": 80
       },
       {
         "level": 90,
-        "count": 39
+        "count": 42
       },
       {
         "level": 95,
-        "count": 9
+        "count": 10
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 287
+        "count": 293
       },
       {
         "class": "Duelist",
-        "count": 197
+        "count": 190
       },
       {
         "class": "Witch",
-        "count": 126
+        "count": 123
       },
       {
         "class": "Sorceress",
-        "count": 102
+        "count": 105
       },
       {
         "class": "Monk",
-        "count": 90
+        "count": 93
       },
       {
         "class": "Shadow",
-        "count": 65
+        "count": 67
       },
       {
         "class": "Mercenary",
-        "count": 58
+        "count": 55
       },
       {
         "class": "Ranger",
-        "count": 29
+        "count": 27
       },
       {
         "class": "Huntress",
-        "count": 25
+        "count": 26
       },
       {
         "class": "Druid",
