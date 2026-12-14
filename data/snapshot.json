@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T22:30:01Z",
+    "generatedAt": "2026-12-14T23:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -537,7 +537,7 @@
       "ascendancy": null,
       "level": 10,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-14T22:22:15Z",
+      "lastSeen": "2026-12-14T22:48:57Z",
       "lastSeenNote": "Clearfell Encampment",
       "currentArea": "Clearfell Encampment",
       "act": 1,
@@ -556,7 +556,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 10. 8 deaths this league.",
-      "notes": "Alive and level 10, last seen in Clearfell Encampment. The rival is 10 level(s) ahead.",
+      "notes": "Alive and level 10, last seen in Clearfell Encampment. The rival is 11 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -601,7 +601,7 @@
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 9",
+        "furthestArea": "Act 1, area 11",
         "currentArea": "Clearfell Encampment",
         "checkpoints": [
           {
