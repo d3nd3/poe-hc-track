@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-14T00:00:01Z",
+    "generatedAt": "2026-12-14T09:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -65,40 +65,40 @@
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 41,
       "quip": "Level 16 Warrior. 12 levels ahead.",
-      "notes": "poe.ninja sheet: Level 16 Warrior. 391 life · 14 ES · 481 armour · 26% block · -50% / -35% / -25% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "notes": "poe.ninja sheet: Level 16 Warrior. 423 life · 7 ES · 772 armour · 40% block · -60% / -6% / -34% / 0% resists. The profile shows 3 league characters. HC SSF: Drevakthar (16). SSF Conquerors: Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
-        "attributes": "66 / 7 / 7",
+        "attributes": "76 / 18 / 19",
         "movementSpeed": "92%",
         "charges": "3 / 3 / 3",
-        "life": 391,
-        "energyShield": 14,
-        "mana": 133,
+        "life": 423,
+        "energyShield": 7,
+        "mana": 146,
         "spirit": 1,
-        "armour": 481,
-        "damageReduction": "5%",
-        "evasion": 32,
+        "armour": 772,
+        "damageReduction": "7%",
+        "evasion": 7,
         "evadeChance": null,
-        "block": "26%",
-        "resistances": "-50% / -35% / -25% / 0%",
-        "ehp": "0.4k",
-        "maxHit": "0.4k / 0.3k / 0.3k / 0.3k / 0.4k",
-        "lifeRegen": "7/s",
+        "block": "40%",
+        "resistances": "-60% / -6% / -34% / 0%",
+        "ehp": "0.6k",
+        "maxHit": "0.5k / 0.3k / 0.4k / 0.3k / 0.4k",
+        "lifeRegen": "9/s",
         "manaRegen": "5/s",
-        "energyShieldRecharge": "1/s",
-        "passiveTree": "10 / 0 / 0",
+        "energyShieldRecharge": null,
+        "passiveTree": "19 / 0 / 0",
         "skills": [
           {
-            "name": "Mace Strike",
-            "level": 4
-          },
-          {
-            "name": "Concentrated Area",
-            "level": null
+            "name": "Perfect Strike",
+            "level": 5
           },
           {
             "name": "Fire Attunement",
+            "level": null
+          },
+          {
+            "name": "Concentrated Area",
             "level": null
           },
           {
@@ -114,11 +114,35 @@
             "level": null
           },
           {
+            "name": "Mace Strike",
+            "level": 5
+          },
+          {
+            "name": "Rage I",
+            "level": null
+          },
+          {
             "name": "Infernal Cry (trigger)",
-            "level": 3
+            "level": 4
           },
           {
             "name": "Tireless",
+            "level": null
+          },
+          {
+            "name": "Shield Charge",
+            "level": 4
+          },
+          {
+            "name": "Stomping Ground (trigger)",
+            "level": null
+          },
+          {
+            "name": "Earthquake",
+            "level": 4
+          },
+          {
+            "name": "Fire Attunement",
             "level": null
           },
           {
@@ -130,16 +154,16 @@
             "level": null
           },
           {
+            "name": "Magma Barrier (trigger)",
+            "level": 4
+          },
+          {
+            "name": "Fire Attunement",
+            "level": null
+          },
+          {
             "name": "Raise Shield",
             "level": 1
-          },
-          {
-            "name": "Shield Charge",
-            "level": 3
-          },
-          {
-            "name": "Earthquake",
-            "level": 4
           },
           {
             "name": "Frost Bomb",
@@ -147,27 +171,25 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-13T16:32:22.544Z",
+      "sheetFetchedAt": "2026-12-13T23:30:26.653Z",
       "gear": {
-        "updatedAt": "2026-12-13T16:31:44.559379Z",
+        "updatedAt": "2026-12-13T23:51:52.327852Z",
         "items": [
           {
             "slot": "Helmet",
             "slotKey": "Helm",
-            "name": "Kraken Visor",
-            "base": "Brimmed Helm",
-            "rarity": "Rare",
-            "ilvl": 10,
-            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRTdHJEZXgwMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6ab065ed7f/HelmetStrDex01.png",
+            "name": "Oyster's Soldier Greathelm of the Flatworm",
+            "base": "Soldier Greathelm",
+            "rarity": "Magic",
+            "ilvl": 15,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRTdHIwMiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/73267fe169/HelmetStr02.png",
             "properties": [
-              "Armour: 33",
-              "Evasion Rating: 25"
+              "Armour: 90"
             ],
             "mods": [
-              "25% increased Armour and Evasion",
-              "8% increased Rarity of Items found",
-              "+9% to Lightning Resistance",
-              "1.1 Life Regeneration per second"
+              "13% increased Armour",
+              "+8 to maximum Life",
+              "3.7 Life Regeneration per second"
             ],
             "implicit": [],
             "runes": [],
@@ -195,22 +217,20 @@
           {
             "slot": "Body Armour",
             "slotKey": "BodyArmour",
-            "name": "Victory Veil",
-            "base": "Rusted Cuirass",
+            "name": "Carrion Shell",
+            "base": "Iron Cuirass",
             "rarity": "Rare",
-            "ilvl": 6,
-            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keVN0cjAxIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/48704d91dc/BodyStr01.png",
+            "ilvl": 11,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keVN0cjAzIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5346c8ff4/BodyStr03.png",
             "properties": [
-              "Quality: +4%",
-              "Armour: 66"
+              "Armour: 137"
             ],
             "mods": [
-              "+18 to Armour",
-              "+28 to maximum Life",
-              "+6 to Strength",
-              "+10% to Fire Resistance",
-              "1.2 Life Regeneration per second",
-              "1 to 3 Physical Thorns damage"
+              "+7 to Armour",
+              "12% increased Armour",
+              "+8% to Cold Resistance",
+              "+6% to Lightning Resistance",
+              "7 to 9 Physical Thorns damage"
             ],
             "implicit": [],
             "runes": [],
@@ -246,18 +266,18 @@
           {
             "slot": "Offhand",
             "slotKey": "Offhand",
-            "name": "Studded Painted Tower Shield of Thick Skin",
-            "base": "Painted Tower Shield",
+            "name": "Studded Braced Tower Shield of Thick Skin",
+            "base": "Braced Tower Shield",
             "rarity": "Magic",
-            "ilvl": 11,
-            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1Rvd2VyMDIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/656c8bbd9a/Tower02.png",
+            "ilvl": 13,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1Rvd2VyMDMiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a0b185297f/Tower03.png",
             "properties": [
               "Block chance: 26%",
-              "Armour: 74"
+              "Armour: 91"
             ],
             "mods": [
               "+41 to Armour",
-              "+7 to Stun Threshold"
+              "+10 to Stun Threshold"
             ],
             "implicit": [],
             "runes": [],
@@ -266,22 +286,20 @@
           {
             "slot": "Gloves",
             "slotKey": "Gloves",
-            "name": "Hate Touch",
+            "name": "Armageddon Talons",
             "base": "Rope Cuffs",
             "rarity": "Rare",
-            "ilvl": 7,
+            "ilvl": 14,
             "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc0ludFN0cjAxIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c4b6d03f66/GlovesIntStr01.png",
             "properties": [
-              "Armour: 28",
-              "Energy Shield: 14"
+              "Armour: 16",
+              "Energy Shield: 7"
             ],
             "mods": [
-              "+15 to Armour",
-              "+8 to maximum Energy Shield",
-              "+16 to maximum Life",
-              "+13 to maximum Mana",
-              "+6% to Lightning Resistance",
-              "Gain 6 Life per enemy killed"
+              "21% increased Armour and Energy Shield",
+              "Adds 3 to 5 Physical Damage to Attacks",
+              "+9 to Strength",
+              "+11 to Dexterity"
             ],
             "implicit": [],
             "runes": [],
@@ -331,18 +349,18 @@
           {
             "slot": "Ring 2",
             "slotKey": "Ring2",
-            "name": "Beryl Iron Ring of the Brute",
-            "base": "Iron Ring",
+            "name": "Reliable Sapphire Ring of the Student",
+            "base": "Sapphire Ring",
             "rarity": "Magic",
-            "ilvl": 7,
-            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0lyb25SaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/155a44583e/IronRing.png",
+            "ilvl": 12,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1NhcHBoaXJlUmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14608c24b1/SapphireRing.png",
             "properties": [],
             "mods": [
-              "+14 to maximum Mana",
-              "+8 to Strength"
+              "+57 to Accuracy Rating",
+              "+12 to Intelligence"
             ],
             "implicit": [
-              "Adds 1 to 4 Physical Damage to Attacks"
+              "+21% to Cold Resistance"
             ],
             "runes": [],
             "sockets": 0
@@ -388,25 +406,27 @@
               "23% increased Charges gained"
             ],
             "implicit": [],
+            "runes": [],
             "sockets": 0
           },
           {
             "slot": "Mana Flask",
-            "name": "Simmering Greater Mana Flask of the Wide",
+            "name": "Opaque Greater Mana Flask of the Wide",
             "base": "Greater Mana Flask",
             "rarity": "Magic",
-            "ilvl": 11,
+            "ilvl": 12,
             "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTWFuYTAzIiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/7f641a3617/FlaskMana03.png",
             "properties": [
-              "Recovers 90 Mana over 2.50 Seconds",
-              "Consumes 10 of 87 Charges on use",
-              "Currently has 87 Charges"
+              "Recovers 129 Mana over 2.50 Seconds",
+              "Consumes 10 of 91 Charges on use",
+              "Currently has 91 Charges"
             ],
             "mods": [
-              "20% of Recovery applied Instantly",
-              "25% increased maximum Charges"
+              "43% increased Amount Recovered",
+              "30% increased maximum Charges"
             ],
             "implicit": [],
+            "runes": [],
             "sockets": 0
           },
           {
@@ -425,19 +445,20 @@
             "implicit": [
               "Used when you take Cold damage from a Hit"
             ],
+            "runes": [],
             "sockets": 0
           }
         ],
-        "pob": "eNrtPWl32ziSn1u_gs_7Zr8kbfM-ss7Mk-Vz2k68kpPs7Jd-IAFKHPNQ87Cj7jf_fQsAT4mUQCfd492d_uCmgKpCoapQBwAyp3_5GoXSE0mzIInfHynH8pFEYi_BQbx8f_Tp4fJH--gvf56c3qN89dE_K4KQ9qh_nvxwyn5IKPNIjGchyrIPKCLvjz4kMTmSvBVKkZeT9JY8kXBa5MldgqHXR2FGuxv4LyhNgyQ9kkIKCSyoR1KEgniReI8kv0qTYv3-SDuScpQuSf654lT-WTmSngLyzOk-zC8ujoCrH07vQ7Qh6SJHuZTBn_dHU5gdWpJzFMFfwEFhQegwx5ZiOartmEcnexHPijTLx2Mv1oTgGkE-tq0hyPuUXPg-8fLgiczSIJ-tUOw1YxnHhjGE2gOuHFuWuQ_-rgjzYB0GJK1x1CH46x3y2iDsQ5Kj8Px-0XAC1mTqhmMrjnEAK8kbSQ1Bfgny1VkIQh09xs0yDnLSRpOPZVmVZUtXVFs1dM3S9426i8-GNU3ZMGVbVo19yPdJkCXxi-XyMq5nRRjCOu0gD8HOSUbSJ5QHXS4H4WdJ5AZxjxoOy-MOxWiWZI2yFXMf6D1JwbnkHQz5AMKCeAn4o84g2rGjCozTjz044G3gE3HIUXMpEcZy87J5XCxE4UYTfhlDEBFGQI4SbIkwhps5-H0xyEVShIKQeeN7TXN4Yf7SBlSVIcBz8rWGsvZQE4K7iXMhYm04RR9m7SmhnuWwTB7SwC1yIgBIPePF9X0NqavWsS3LpqMZmqPZg2F2tckCD4V36GsQFRGEtgf0SBrOdN0eXlzLVR6DQx3C1dRBCVwGKRlCU609XjbEg6PJw2grlGSDeI497AaD-BrFeOp5BSRum1amM-g6z1H6GJMsEw0xEDKEMRbrAFKVhov9cJ_itBxhPEbpPxpEea-PbQlzzxDEe0eBb2JPzHP3TGAPfYoxBxdG81M3JKIoL57znCxJXA7YWIZ1bOxDuiXEW12BWc1Re1VDMmvaB_GmUVLEOVvpYgJkWOdguh1no-yL-q38QNurSQospEkK2GeKw_S7GCPUQhH71WIc7x1tQC0HUUZppMYS18hFTNLlZrEKSIgF4kobvBLBDK0FMJlK2-hCqu2O1yd3IdSR0t9BHaWFHWxxbdA8SSybGikMmk2Nld8TytpMD1egXLUcXEyrTwiTrQJ32KgJFJ-jMO7T5O-0rA_HocE0wnA8xgtHOyd-SNESapOQ4ghjiA4wTcFomzRWt_fHTQ7eVp9uHErp-O7MnODC69j3IGK933IWJt7j1kxU8yAaE_g43GmeI-_xPMHLcWodhdFlcFGs1xBb6HIQJUCzVcjWglYV86MhAP0R1nLb_-7Na7cH0IzD0MID1Ln69iiqIYgiPheabG8NIwIsPECtzjvwlRGkBmxT8S5p7ysOb23c07wCtD5HOCiyO5LD72ZRDeq0CEOhfSAGuLVBNchK8gxTXtEt3GwcNNQyjecfZCUl8a8bYfodcKEBLmIMsRNkKTzGNkbfMGeF72f88SGIILxk2TnKkYTLovkzSgMU5woN1NuNKmvMCEq91S3Y1Puj9q9LFIYuuBtopfRPT9hmPX2aodDL2JA38brIpZhtwkdB5v3sAjt0Nx0I5Snb_7-4vLyYPdx8vigZbqNkj0EY_hwXkUs3kvn_m6kteEiRvCQM0TojuN76D-BxQXEXhEYRGKxwMw79_uhzQJ5Z5znJURBmQtSgzq2259u0GJ2mT4QSJDReGlD1tgldRGtqkART9YqxxDa0d5jhnNC0h6pbTFL8FKFNigeSGcpylkSKUJmxWrpNhLaITeUmWqNwS7Rlm7CqHzZrwoW3K5Qc-jII_IEfeOICbh1MdGRTbV-I0GCHCV183iSCzLf1u9hlm5BU2ZHCllR5m5B9EQ9tuti8SQS5LkK6BOrmJAbpClG6CMk0CGlg2tLshyRmxg5epAYQIXgHfogHvS2CH_MVSaseEUqwSviGYrazeqp2IVmxLZ-OmGiL0FzYHkMblbWIrfpgZ8WWbUJq6dTSHVfW7hH0iFsk5kUceKxZBL_KjjoUWJugGsvioaNC3iYkiap27AihbBRaaMxlT5-SAO96m-3ObybIKorvwBctGb4DmboyFKJ1GaLscWu1lW2D6Hla7MH-BMVskG--jQhdr99GgS7bb6NAc8BICHu-k8bM9yYvDWadmW4PvCTZi_HrLPbFFHiu_WJ0VgoIhw6wWFrw9MWOuuvbaC3yIq630QQmdYArAd8hTosH2lET5eu_PCXadW2849sJQRpwLZpvDlKqi-FrgkJ6ryIJv43g9jGZgAoGadHtzGKNYlxR-zgmyx-WXpJnQJRVb-d02zT7Ji4h_EebFp3Tk6ocPJ0lsR8sJcRvIbEfC5LTIpONV7ewAXhjVQ-6oAmC4ooDXh6eBxk9m7q4vqcp5ce4Fdr24tGD-YBye0YIzUNBsGDU4WYMKi1uXoLHxMNKALoPOhZxtoJqpqoeRuDxtH8U3idQOKtVN_3TLIv6-qLXB4JSd0NHY8VtVawrIlhzlJKP6ac4-KUghyjUXJe2zSkCYpZPvVxSZtCb-nTrlAQpGocLgWSTr5I0_gmUI93E0sOKSHdNIilK5-NyhSIJYnqSzmBphSRC2TgSKk3FSSYlvnROMohaC-CCpKzhCqXFIxSm0mKVBjEZRVeb_ooepbNkCRaBlrh4HIf9V9AQioN_R-sk-48MZuitghilQRGdhch7_Dt6HkVPv9gQOqNrmMZjkqJFEIKlSdcoDIXp3MQgl7DARFJ_AjkF0ixNsozeo0jCnIwWUkNO-ykNUCp9hhUHnu4WDAM19nQP0yWrJMQkLbHZ0lzQbZM-292FX3hJ6q3GIKzAu42Ab1xVkqbFmp67zNINEFh2Vpe8lwI45DMQ5yV0naUJc_YVpjOMiEmUxJdJGu2wu2c0Qh1VVYtVCLZsagdQ2KZ3tTlX7xHapghaVTpWaIfYo2cF20M5piGAdd8WnSaAsM2acZC31j3dGkkAZ0d0IgPRE7EvBLGbNqOVXB6lQVoxR3F7aOsgJoikO0P1EEpdntfsKdYhsdAzp_Fqplij1Nw-CBNWM7vs3log6iH46uBp_IRq1FGz2jkcE55a96h1DKflFnZjR3uGAtdEQymv-oTsqElXZkUKtWbe3fxq7F6IxnkARQalMo2ihJoAFnLnPQSu4A_C5CU0aI0ZE1ynduOweV5IM8SXEghoNclOO7zHGb1vsiChL-ZCsmAZhB99pr-daFahzYosT6K7BAc-DMcKAwmEBdVCXcXkQR4StgOFgC9ebfzAkE96sFmFclKXKLywYb_o4020TtJcIl_p_-5Rmm_q3KLIyBXYKJTzBN_kJHogX_OSBVYe0basrInoc1kRSdkqeaZnFZW2odyuOH8mkH_F7dKJIrarJkiog3zzTrqbXt3MJnMSxD5kGwRDchREGdR0U9AFFFqQe92BWDwy4cm3dHP-TnI8ImPf8pCPdWS6nuFiz1d9YtuW7XlY1bDrm5ZjIUMzFWJhjWAdIxupSHEti7gTxg3zU0Bswh7m5Jd3kj4BOYWBB2X6O0mZaMeqRHfOJHZZh_AND2kNis7Y3emJov9JCmIvJQgsTeKpwURR2o1VLIIUMpd49GMqBN2x2FIKRUrpD3Y1sLKQDoR6EELbhTg9oRPtyl_tyn8-nV9MrkH10j0V8jwplisJli16ItmET-idZNpt6SNb9pFp-p6BiK_YxDE11TN0w_NtxVEUQkVvq4ZtEc3GGqjAx4aBZOQQWXM11dqS_n8WKGSsyC1FmG1FyJM3uinlSSXgN6pDf0V854JpaPLGok2LHOxwma8mbxT5T7ShdvUS9_VM_G8UjQMXtH6CIoau3j9MKVsQ-kEIQ0yxWo9iPwdenqQb6TMJwskcfAY1yAKqzqylXLOjXNU2NayqsIZMpHuuJ6u2ZhqOizzZtUzfVDzN0lVLVXVTVUxHtohtKorrIsv1fcXrKNdslKsPrTJQrmJ3lGvvKtfsVS4NK229KgeXK8XSpCqKg_Khks4kzKL5_yoD2IIwxUxE7_O9V2EQ52w3IQVpzekTOF2IftIsTArcNg7bRIqqKSZysGyonudi25U900C-YvqyQlRTlZFKfN3AvmOA6bgWtgxb94hJVLCbjnFYLYuQu353inEmMWXpjbJ4zsUshZ39Zy0wbR_YXl_wz3TFRp86FkEUEXrxhHlhSAPpLg2S2IFKpZgvAe7EQ5Cxobq6gbCmua6sabajuwRj1SGgDsWVkeFDsPR0-KtrGMmurjmO7yNi2Aos8o5eFKXfJStyd9mqIFXgp7rCKqE1TZywdBNT0ULGNVGNdiCsVnR5wvGdJN8nV7NPrrMkWkMOU0uVOYqOVGcJ57wtWR-5huWp4P1cC9mmqtsOwhD3HKSDpXu24RqyRzRYAcQzsWE5DvZ0G6s-MlQV23JXsqqYZA25k1Ww286VnAmeqFonv-DilJaIvo74O0rV6okvdxBKvJBIV0GKQzK5BRZi6YyE-YQd9kmLMOEruiVSDTuKbmFDNcEOFcVWLEQIMmzTxaZjGwRhLCNfRjakdDqSIXPTPcjgPMPQFNexrG1jbeRot8WoQlZDvUPDyEQz24Jjy6q2Xj9NIm4O4DBUczcEKXq7jSJvJXrclrpUaU5N_U8nfP3fjzP2UI75kBTeCpLMNaw2eu2vTkJUe8JLVonXrKBZvW00RHZt3bHAQnQfuzoBLwf5Paw00_FczUYmeDfTMDVI8nV49BRHVQxd0Q3FBtNRva3I07sMje20xGinJZ2spMMrQPbZi7ZjL2_M4ThEz4ckk3slmrGwTQPpkR2m_D-wGKfHYr7A6lmVCTpJJ4sISnIqtWtEI2THpXjI0Q0ZQ5Jh-q5s2hZUpJop25oBxuEhVfeJTDBxLd8A-0AWBD0oVwj1L8S3jY512G3r4N9fAHtYQPock3cAlGWgnnP6shI4ZWgbSmPUyW9QE0PBl__jtxTg_sHSFeZFTJ668lRlG-wMMlUCC0DrRAF-PgZ2RP9fQPj_zaefliggIHDCzFjB07QpNyNa2wlS5dCqu4ISf-9hcgXayjNJbSyRHc_R6nXSCefMiiV-q_oVGdcWhCVmforclzKcgQsPd9Pis7TIO-mXCc4IGZAWeMQhukJcHXIrDcmGRzzfl31VAYPDtoN95EAlrDmu7Lu6pWmGgyB7cL9zWtwXqrj7-sNDUK-se3eAoBjHYPbSPfhBWqU-0M2z0sFSwT-sAu9RWjwGcR0zrE6EMC3MVrSKEax3z_dcGWPfcGwZUzFDnquosiU7kFkoru4bru84kE1oiCAoa11PKAc2uwopFwu7wQtOCwUZqWOCrrSjh_VP3HDoVcLWNtCHj_O76e1kAUn8ijoQljW1xQsVhuWBkYNxW4oNwnaJgSDttRRkKthWoABUIONVTaJD7acTB8KvqjuaiogLntjsilcWiMCQNFI_87yClHKTFFKOHmmODubA63WesiHmmQYm2bcl8lNKb4RIn4MsSSdnKa22sHRNwqi2K02blEcy4MSNthCwqsAC9k3ZQI5FbF-3kawhU1c83VEIGJEiq47rQgjCYH6OBWJBHjY13dB104CsYLQQ5K0iivMooRhLJY8Tu93Pp0oXDN-19aF2AGN0hhMP5VjZv2nyepKPLR0393C2d8p3959_OKUVgAQhNLph6QZ7vHc_zW_pOyN83_4Lw5LqLfoOirwXRVo8o_WL8GASWi8i-Mk9mOr4wdQXMqnuY1LrxaTrieS9GP0IZwneSO0rzVtYdi_WVQhlVtaLoA4Mk-T98P3C5ocQvQh6LwLLE_oNSJGHMcZokyH0a8PqnzTU4x1wfpRT35Wr-OsXGa-fFQEC8h589RvxNQF8sxefl-Ui_Bt78McoaLojr8PwY-jfkuUo-hS-pk8rFoZDa432t-oyaPzQWrystpH-TRmB2FrE3wV7DNPcFbxoWHAJXTweZ6ozVBZI6dOHJCfspUHaWv04ZWepkPUlz1P8RCPqQ5KEWX24CgkViZt7rphkUGah8hWO8hLZKUsgqyPW8rXAvHzfkUW0KxLd8g8Dxkka1V_vafeXuQRABCE_mwW9Q2EHXQ037Mi2WNMzYGinL6RB3_T2Fnp4U3a2Ob9fVCuj03hJ89ruh8_4JdyS386dWNa4fZ4NaQq9t3YTl2_XlryGyKUz4x88nDYyYALYamM3dcuXPukroSWfhL4JWs2R5FrzA_TcCuwwoyL1mkyhrJnKo_VTmKvk8btopbhhRZUNrcvKHt2QZUzwCYLtuSisuWk3qt3GWhRLvmDvSI4wyhE3shMY_4RNEx74u7Qln8r1HaJ3isqvQ-p8adMvBdAL3B6hlV3wCAC_VFYAjLN3U_koISGcBKdK38Fl78_S3r6BTgYFwjTWEkn5-_cTSHbSGOwsiellDnZTgV-Ebz6Y2RZJGw5cCkEDgikpt8EpdI-QtkFKzNcqKLoJdBP7Bb9X1icitk0E1g9-L2Jf29knoCktzZsrZz3y2YLoiueUG_X39Aysu983cP833juojXegMn2nKO_ENyVeowfhfPJXDnptoL1hMWQADY0erbdH-N1U_Q1BgHUIauaPWJ-lYs4gBclWKM9J2u_SOwC9emlB9Oiljf9KPdQNO41lN8af0RPpN1AOJLWgeoWxRascpEcu_YCvVURsr98P9oe6GojFOelmvyOvoQfCXKf_tTvxV7q6uVPkx_K1zrS2zsoAUoHscbwcZNDzlhT-paBRCrqAim0FQn8cSKjb_b26aQB6NNPCfkV6qZ9fr1ou0yTLz6C67F80rFvi_b1aqfF7lNLQ_pdOxugEagiSxiic0U8U9mmlApAYRH90bmj0heSylw3xigJxKw4_QFkTsu_19gXgpndf4K2geiRQdf0r3L7IROlLWkG8XIQoGqhyOIDEIXqV1KLRo6D2CK82VUzzAIUPJFonQ7XeOsDVFYFDaSIDLmH7BNLq_r5Wyy9k_z7eta7uy0FepEn2vKXLnTa101ZPvU8tA3rgLJai3xFt-VhtUPPdY_r4kBJS7SIz8uXLN_RH-9-oKc8KeAuKvQ17pxi8MO0o_12a8kSFP7e6TaoH-nrapvwQFTtoSDDdSdYczXxrWIr81jRU561lqcpbFf6abzVVV-CvZhjmW11TTP2tbmqq8Va3FMt4axi6pR2VB84o3Uy7rDJh5jC3-t-9UX4uL-ycfprfckWu8nydvTs5eX5-Pl6jfJX45GsQkmMviU7WQAhk8iOT74-U0skU_jtb_m06WzrLy0f9v5dzfe1eGD8mN3effvnrRnZw8BVA3nPRV6OclvfBSpXQz1ukAeanAvC7_qxW1SFh8vUDlw01_bx-zvK0eq7U2yEGWgWdMfVSpVbKpV8GLD9wuMhTRmj4Jaxfk6Q6NdD4r_9iaqdPfyvfJD492fk3jf4HFKSnPQ=="
+        "pob": "eNrtPVtzozjWz-NfQWVrv5dOJ4g7vendcpzrTtLJ2unub_ZlSghhM8HgAZy0Z2r_-x5JgMEGW6Tnkq3qechgcc6RdO5HF_rkH1_mkfJE0yxM4vcH6Eg9UGhMEj-Mp-8PPj5cvHUO_vH3wck9zmd3wekyjNgb7e-D7074DwVnhMb-KMJZ9gHP6fuDD0lMDxQywykmOU1v6BONhss8uU18eBvgKGOv1_CfcZqGSXqgRAwShmAdKHMcxpOEPNL8Mk2Wi_cH0JbjdErzT-VI1R_RgfIU0mdB92F8fn4Ao_ru5D7CK5pOcpwrGfx5fzCE2eEpPcNz-As4OFoCgmkc2aaluSZCB8c7EU-XaZb3x54sKPUrBPXI0M0u0NEMxzGNHsI5rSE4qmG6tq0iZLiG3oV7FebNntCRZmiOaSPxtwvvPqXnQUBJHj7RURrmbAykNsEjs3u42-Dakevau-Bvl1EeLqKQpmucHVPaHI3RBfuQ5Dg6u59UoJZzpJqGZmqGq8P8d-Ml-ZrfXZDX0zjMab0L9QghZDu6pWuObhjuHsym5oAiGDbSDVNHum67zr4BvqTj0TKKwEobqF2wY5rR9AnnYFRS8KNk7oUx9YdP07V4zCNN1Q3NtQyYVOeUbnGMR0kmwXMGeU9T8Cx5L4QJJQk4ozoKkumkHbUT8yYMqDxkr4kUCH1H87J5nE9k4XoTftmAIBb0gOzF2AKhz2jGYLdykJNkGUlC5msHaFvdRvlzHbA7cpzRL2tNd3aQqwN2UruOa3bj7qDWADS6B_eUML-ynysPaegtcyoByLzi-dX9ei62c4R0TbMcS3OMTg7cz1ZZSHB0i7-E8-UcIswDfqTrkRmu1W1e01kegzvtwtW1ziB7Eaa0C02zuv13EvmdI1WtHWlEknXiaXa3IwzjKxz7Q0KWkLStZIZ4htPHmGaZbIChvjzGZBFCxrBWsN1wH-O06KHCeKu5sjiFD6mjqjs9bY2h-o7Uj7xjwNcxkfPfLZPYQZ9hjMGRsfzUi6gsSves0e45j-mUxkWHa-1wd6HcUEpml6BY0NVVTZjaXqThPFnGOTd0Od5xrDPQ3IavQbvCfs15WTuFyIClhMgAW4S4g34To4dEGGK7RMyjnblXl0zUvUi9ZFJhycvkPKbpdDWZhTRa886WgS55MMKL_YhcpHVsKdE2u2vjuxRqb-5vIfeSwha2vDRYqiSXUPVkx7hRCO2C6svnJ5zVp7ZHAwS0nPCfsE83qtFuzacRpb0w7tPkJ1aDR_3QYBpR1B_jhb2d0SBiaEk8Bg2Kp9IYsh0MU9DsWl5sazvlJ8Dr4jPMfYmfqMLH1F-SXEpTqsWR0yghjxszMdS9aJzh_XCHeY7J41niT_uJtRdGc4CT5WIBIYiZgywBltNCThfWqp23lgT0HZhy3Uuru7LfrQ72A0vTrxL6zU50QxJFfiosI9_oRgZYuoNKmrfgKeeQQPC1wNukvvDoajvWADMKQh9jP1xmtzSH32s97RTpMoqkloo44MYKVudQkmeY8oyt8Wb9oKHgWZdinUNJafzLSpp-A1yqg_PYh_gKvNzsQxqjrZvTZRBk4pEtDkdgqWc4x4pfVNafcBriOEcsmG82arwxozglsxvQqfcH9V8XOIo88DbQyuifHPPVfPY0whHJeJfX8WKZKzFfpZ-HGfnRg-Gw5XYglKd8g-D84uJ89HD96bwYcB0lewyj6Md4OffYoq_4P1vJF5ATEVEUkkQRXmTUr_YGQnicMNwJZUEEOlt6mYB-f_AppM_85RnNcRhlUtQg3SpXYeu0OJ31OxlKkPSQNGTirRM6ny-YQlKfiVduSHzpeWswYiQs6eF7AVKcEov_dVIijoxwlkO8lqMy4gV3nQhrkZvK9XyBow3WFm3Son5YLahg3jZTcniXQdwPg5DIM7i2idDgTbnGIUPjNNrirWiSQb5PwowlGnXsok2Kq3zzYIOrok1KvyjBqya2aJJBrkqVJoGqOYlZASND6TyiwzBigWlDsh-SmCs7eJEKQIbgLfghEfQ2CN7lM5qWb2QogZWIVcdsy3rKdile8TWhBptYi9Rc-EpEHZW3yFl9uGWxRZuUWBr1dsOV1d9IesQNEuNlHBLeLINfZkcNCrxNUoxF7dAQoWiT4kRZOTaYUDRKGRp32cOnJPS3vc3my68myAuK32BcrGL4DchUhaEUrYsIZ48b1la0daLn6XIH9keoZcN89XVEmL1-HQVmtl9HgeWAcyns8VYaM96ZvKwxq8x0s-MpzV6MX2WxL6Ygcu0Xo_NSQDp0gMaygqctdlSvvo7WJF_G1VKbxKT2jErCd8jTEoG210SF_RdbSduuTbz4ekKQBlzJ5pudlKpi-IriKJ_dJ0n0dQQ399IkRNBJiy1mLhc49ktqd32y_G7uJXkGRHn1dsYWTbOvGiWE__mqRufkuCwHT0ZJHIRTBYsTQ_zHhOasyOT9VS28A9FY1oMeSILiuByBKA_PwoxtXp1f3bOU8i6uhbadeGz_PmSjPaWU5aHAWFDqaNUHlRU3L8Hj7OElAFsG7Ys4mkE1U1YPPfBE2t8L7yMInNeqq_ZpFkV9dSjrA8Wpt2K98eK2LNaRDNYYp_Qu_RiHPy_pPgrVqAvdFhQBMcuHJFfQCN6mAVs5pWGK--FCIFnlsySNvwfhKNex8jCjyu06kZSlczed4bkCMT1JR2BaEZ3jrB8JjaXiNFOSQDmjGUStCYyCprzhEqfLRyhMlcksDWPai64-_AU_KqfJFDQCT_3lYz_sf4KEcBz-H14k2d8ymCGZhTFOw-X8NMLk8Sf83Iuecb6ibEZXMI3HJMWTMAJNU65wFEnTuY6BL9HSp4r2PfApVEZpkmXssEUS5bQ3k9bk9O_TEKfKJ7A48HQ3oBi4U5_qFrTM6NZSXoF1D0yisyTyaVoAc4OesMWWNo3fhp-QJCWzPggz8Ik94NcOLknT5YJt1ozSFRCYNmxS3UkB3PgpCOECXp2mCQ8RFabWjenTeRJfJOl8a7w7uqPMv5UlXIngqJa-B4WvlZdreiWe7lgyaGXFWaLtGx7bYtjsyrVMCaz7Ou90CYTNoZl7x1Y7ilshSeBssU6mI7aP9plifoqnt5CLDTjIRsY4rndt78UEljRnqO1Dqar6anjI3scWtlPVX8wMq5eY69tn0mLmh-hrBqLtgy_3q_pPqELtNautPTXpqTU3aPuMtFj5XuvRjq7ANbEILIpFKT1aZzmjZQolat5cM1vrvRSNsxBqE0ZlOJ8nTAV8KX_eQuAS_mCfvoQGK01j6lcZYT9skU6yxPKlBEJWhPJNEvI4YkdZJjQK5FxIFk7D6C7g8tsKZyXaaJnlyfw28cMAuuP1hALMgiKjKn7yMI8oX7jCMC5RpHzHkY9bsHlhc1xVNqIe4r_Y4_V8kaS5Qr-w_93jNF9VKQlkEZegoymGtP06p_MH-iUvhsCrKtaWFaUUey4KKSWbJc9si6OUNlTp5cifKaRtcb3iYoj1Ygvy8DBfvVNuh5fXo8GYhnEA6Qb1IacK5xmUgkOQBdRnkLLdAlsIHYicXbk-e6e4hKp-YBMc-Aa2PGJ6Pgm0gDqO7RDia7rvBZbt2tjULURtX6e-4WMHaxh5tk29AR8N91NAbMAfxvTnd4oxAD5FIYHq_p2CBvqRprAFN4Wf8KFinURZgKAzfjJ7gIy_KmFMUopB0xSRGgwQqjeWsQgyz1wR0Y-LEGTHY0vBFCVlP9gOeOVJGhDaXgh9G-LkmE20yX-tyf_xcHw-uALRK_eMyeNkOZ0pYLb4iWYDMaF3iuXUuY8dNcCWFRAT0wA51LV0jZiGSQIHuQhRxnpHMx2b6o6vgwgC3zSxil2q6p6u2Rvc_9cSR3woak0QVl0Q6uCNYSl5UjL4jeayX3Ox4MElNHhjs6ZJDno4zWeDN0j9K2uoXL0ifD1n_xukC-AlK7ug9mHW-4cJZQPC2AthyglWbzOsyyiMc15hpqC5Y_YEFgWuTRlFydKvi9WxMNJ0ZGHXV02NEM93PJVYJg6QFaiIapamYo0GhukHrklUzbN923QMQi2qEb0pVrsmS7VpVEPfzxTEBGAoZTxVREDlMub7wVkNTN8FtlPQf6adGS12NuK3B1mhSKNowEUyWoYpVOyVqSFgZN3WsAdC0FQbPJ6hYRth5Jo2dd3ANFTbsxyqGz7RCaXE9UEyHia-4WiOi0EiLiINoSDUbmzQ3rQ2u2ZsSGtxcW8cznRWBTQMy-qWBafprkX5wBY_MsXnEv2fNz6zPapFIQvoygQvFjPIgRoGCO7Hh8ykLm3iMimbBAKbp1OPahC2HDDGgCKKLZ0QcLoIgi22AsMNXCuwwRDBvWIDUWLTpgkirS5irWmEbzTULkFTyL44eKCIM5RgZRprZisWURRO6Z9tXFYbu-9WLGsuF4wmMDNIjXgsA3ZH85LvFxHOn6Hyr0zOVesyULGBwa0RJ_A8ioiuEsNziYepj21b80zV0lzqI4_oBnFcAzILzQKHiHxEkOPpGxZndlic1rQ4pLca2VaU04_s3QnJnykUu00oo2S-gNRRiAHGyUfPNxWrQMSqHdw0hAB7pk008GaejR1LM8Ch-ZBuuNiAGEQcE-RAqA6xiRLLN23X9Ynh-FqATU0Dk9k0hHYhqE0hmGpDCPz8ulIc66b-QGvIqFhuU6aY3S_9jfjexlWnJY7cQswg4Fcuw9SP6OAGhhArpzTKB3xrVplEiTDzGkt130WG7ZuahVUPIQfZmFJsOpbnW65jUuz7Kg5U7EAmbWAVPI9BIHEmpqkjz7XtzUiy5qNTZ6MGySSL2-uBDHSrzji2_VxydaUEaTIX6gChXLO20zpk1NsY8kZ-LXSpSZWVMiwzaKSE_0shZgPCklMVt0VVPgMvZkWWS9PBZA51LQtCV3g-h991BSHYNUzVh2TOCjzVcmyINLqlOrrp6Q7BmhFQlfrUswMTfCTkIgaBnJ8ybaGBYzYUxKmbnPg4AijHZDBexvQdAGUZ-IIzdp0ITAzautJFbfArBBuomvL__JoC3H94Wsh1wlLYskKREm6CnYIzpD5MqmHTYm8KlIX9H6Lv4NeAffdhCeYtCJuMMOhNnfK6R3szES3VczNcXoK08kwpikfmnvnWGCsBB2Z9QDxTUsSJ5lekXBsQtpz6IbVF_yCWAaN8H8LUA47A1UOJuQCnz84Kr5NeayAWrBSxYsXqh5pmeggqTIwJ1g1Xt6lh2xY1Ldc2dGy5nuZBARJQCiGCXaw1qOYgBIFBCxDkzaaP9abrMtqjgdMMBhrajsgKjn2lMVChHLyaNHdWKe5GdcoLmzP6BUIijOQV-aZWwW6s2Xy4G98ObwZVVst9fV1gpgPRG5vgKwwbOZbte9TEEKyhfLGQD-KxQDaar1nUgNTJoC4yDfYJDA1TDzyO1RSY2i4ws5nRsrU-5XkGgXCVLJUcP1KR3IoCQwQazC2wY5JaW_rCknRwJMopmDf874Et6RWyZ_nLwywkj8rkMYzX2WQj6joORiboIFJNhE3b8YljEdeCwlm1fOLqVMc2cQPdAy9qE1-1XKjtDFX3PMAjRtOpIl0mm0Sl--HnkcEMcZjRUl_fGKi-kFKGyD9lIaRVCq2rGHcLzBha5pA82DdyyM-h31ggRCqEKupbnueYDsYOogYUw5ppmFBYIc_ybItQhDzqmYalQaLv2CjQqOER2wafgV-UPxr6zvyxGYrKjKbII3-fBHJ9wGVzLXl7hfa7E5asKRAf59c8l-CP997H8Q27jCFWtj9zLKVaxG6gqDtRlMkzXrwIDyahtyKCye7A1Pp3pr1wkNqOQVqtiFdQkNK8FcFoRThN_JVSPyq8yYv2AV5GoH1ZK4bW0U-St8OjVnixTN-KoLci8CWQdgUyuxH6CJMjtAvDaZ8zVE4NcLHXUZ1BKxnQzgFR6SAJAuoOfO0r8XUJfLsVXzhSmfEjfQeBPhIabjFsP3wf-jd02os-g6_os3KE47BCov6VuAwaP9Sslxcuyl9QD8SaFf8m2H0GLVzBi7oFl9DEE3Gm3GXkG4Ts6UOSU34bj7WWP074biMkIMnz0H9iq4wPSRJl1fYjZJE0Xh8g9WkGNRQu7kYUp7NOeC5TbkIW9-3y4iIhj2iXdH4jPskXJ1BylN_Oqb8vgjhAhJHYvQS5Q9UGr9aj4ZuaywXbJYV2dtML3g1vbuCNaMpOV2f3k9I0Go0XLMVaf3SMXSUVp1uL8TYOm_LGzR1fyA_YgbDruLi2Wow1wh6bmfjU4HDNg-L1Ris_BFvcp2S3LYuRUnbJspwlzfX1D5B0LbTDnJYpWecKRRFTbD-fwGwVIg5sFQwHmyoaaueACct--CDEFEH7PBxVo6k3as3GihlTYbK3NMc-zrFQs2Po_5hPEx7ENdVinOjqFrNzN8WXGU1h3OwOPjsbTdiCexo-AsDPpR7AwPm1T9FLRKkgIaiy6638aip729bRcSdDuFBqLCl-_34MyY7XKiuuXJSfp6wzgb1RrjvmXxBgMC3zZ80FROk4hBD-IF0WFttfm7W1NjNmvUPaO-mK7jUqvBinOHzeIeN1sdcl6TWNFknXe3hFkq6e9eJZUjh_hOkVsrlIkyw_Bd9fSUavS4a_VsT7VrlU-C1SWdP-JpM-MrmOA5rGOBqx7_IUUjHqUikBFA7RKpcajRbJlG95F68oJNQiwkOY8o8xtHuM9dtdcaGEauFA-eq1x4dXqqLC4YploHYdLYJTCbLDqQuQTq9eUHidWjrJk_kCKnf2De3Yb9fVEkYpgXapbJNgG1MaAL-7-qKXJ-qvSnXX2TdN2RXGMq1uy7sLkN2pd4NOW_Ld6OeVpt1sxxBiwVKc5G9TXr6nCLUU1NFz_vHEXco7ZDnq-pB_C1c2IJrq--rYM0pidgybnzEWN1_bmVSHU4YpxbvZVAdn0C182gT5FqZeFKbOcZrPQBSPHUGq_r5VYmuAFiHVsL_Zt4R9f1NbSbVlV7ggxE8iPO8omAWAIiBaRVaj0bY0UuvhleruLVhXiKMHOl8kXcsGi9AvTyvsXyMC4AK2da1o_fpbUtVbY0-TmN3CznOatnvaBkCrnGoQLfKp479Shb3mZ0b5feJn_NSxnCmAlBpUe_nepFV00lbJtwK-Xpuexuzu185sqgLiqdQ-u66gOzKpxvtXGI9e7XpUZdvAwTk-ZZdAuoybQygVSPtWRY1Ku5jWnXzLpv6AbEpcZfl9dLjavyg6eZE8-fOGRLfatEZbNfU24XRIQwyx4P4Wa4vHctNY7Oiyx4eU0nJnl5MvroyyH_V_sa3YvxctOCYr_gGNGPO-i3-lrThxI55rr_k_08auh6yKry7yzf_EZ7u7uqtbh6aN1EPL1NxD29bQIbJszTxEjgUNGrRYhzqyVPdQ1wwEz7ppwl8LWTr8ZTC6ayL70AAg49CwdMA1bGSbh6au2_qhaTgIHZqmAc-WoWv2QXFfA6erYXOCXAQ5cKT6t-PQj8W52pOP4xsh_lmeL7J3x8fPz89HC5zPkoB-CSN6RJL58QIIASffcqm8ZZSOh_Df6fSH4fmzO714NP49HRuLf336dP3l85c7qkdvk-vbjz99vLu_-PfC__mfK9X1T100e_ohC_IrQH0vBFn2flIc5y4EzL4MlYa-2PeH39UXKcsXik-_fBCcZoaUV89ZnhbPgtuCk5xXlfY0qIPSgEpw7WE6U-oO-8pu8bHgSZ5yyt03k39JkvKggC5-_T_XKvb0Q_F5jZPjrX9A8L932TPp"
       },
-      "gearFetchedAt": "2026-12-13T16:31:44.559379Z",
+      "gearFetchedAt": "2026-12-13T23:51:52.327852Z",
       "skillGroups": [
         {
-          "main": "Mace Strike",
-          "level": 4,
+          "main": "Perfect Strike",
+          "level": 5,
           "supports": [
-            "Concentrated Area",
-            "Fire Attunement"
+            "Fire Attunement",
+            "Concentrated Area"
           ]
         },
         {
@@ -449,10 +470,31 @@
           ]
         },
         {
+          "main": "Mace Strike",
+          "level": 5,
+          "supports": [
+            "Rage I"
+          ]
+        },
+        {
           "main": "Infernal Cry",
-          "level": 3,
+          "level": 4,
           "supports": [
             "Tireless"
+          ]
+        },
+        {
+          "main": "Shield Charge",
+          "level": 4,
+          "supports": [
+            "Stomping Ground"
+          ]
+        },
+        {
+          "main": "Earthquake",
+          "level": 4,
+          "supports": [
+            "Fire Attunement"
           ]
         },
         {
@@ -463,18 +505,15 @@
           ]
         },
         {
+          "main": "Magma Barrier",
+          "level": 4,
+          "supports": [
+            "Fire Attunement"
+          ]
+        },
+        {
           "main": "Raise Shield",
           "level": 1,
-          "supports": []
-        },
-        {
-          "main": "Shield Charge",
-          "level": 3,
-          "supports": []
-        },
-        {
-          "main": "Earthquake",
-          "level": 4,
           "supports": []
         },
         {
@@ -663,68 +702,68 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-13T23:30:20Z",
+    "generatedAt": "2026-12-14T09:30:27Z",
     "sampled": 1000,
     "topLevel": 96,
     "topName": "AngormusTTV",
     "topClass": "Warrior",
-    "cutoffLevel": 63,
-    "medianLevel": 66,
-    "meanLevel": 70.2,
+    "cutoffLevel": 64,
+    "medianLevel": 70,
+    "meanLevel": 72.6,
     "bins": [
       {
         "level": 60,
-        "count": 258
+        "count": 47
       },
       {
         "level": 65,
-        "count": 350
+        "count": 416
       },
       {
         "level": 70,
-        "count": 138
+        "count": 189
       },
       {
         "level": 75,
-        "count": 110
+        "count": 146
       },
       {
         "level": 80,
-        "count": 66
+        "count": 89
       },
       {
         "level": 85,
-        "count": 51
+        "count": 67
       },
       {
         "level": 90,
-        "count": 21
+        "count": 39
       },
       {
         "level": 95,
-        "count": 6
+        "count": 7
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 266
+        "count": 274
       },
       {
         "class": "Duelist",
-        "count": 195
+        "count": 199
       },
       {
         "class": "Witch",
-        "count": 139
-      },
-      {
-        "class": "Monk",
-        "count": 102
+        "count": 128
       },
       {
         "class": "Sorceress",
-        "count": 96
+        "count": 105
+      },
+      {
+        "class": "Monk",
+        "count": 95
       },
       {
         "class": "Shadow",
@@ -732,11 +771,11 @@
       },
       {
         "class": "Mercenary",
-        "count": 57
+        "count": 59
       },
       {
         "class": "Ranger",
-        "count": 29
+        "count": 27
       },
       {
         "class": "Huntress",
@@ -744,7 +783,7 @@
       },
       {
         "class": "Druid",
-        "count": 24
+        "count": 21
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
