@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-15T19:00:01Z",
+    "generatedAt": "2026-12-15T19:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -69,7 +69,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 49,
-      "quip": "Level 25 Warrior. 4 levels ahead.",
+      "quip": "Level 25 Warrior. 3 levels ahead.",
       "notes": "poe.ninja sheet: Level 25 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (25). SSF Conquerors: In Builds section (25), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -595,16 +595,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 21,
+      "level": 22,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-15T18:55:49Z",
-      "lastSeenNote": "Act 2, area 2",
-      "currentArea": "Act 2, area 2",
-      "act": 2,
+      "lastSeen": "2026-12-15T19:12:50Z",
+      "lastSeenNote": "G2 town",
+      "currentArea": "G2 town",
+      "act": 1,
       "deaths": 8,
       "attempts": 9,
-      "timeToLevelHours": 12.065,
-      "levelsPerHour": 1.66,
+      "timeToLevelHours": 12.813,
+      "levelsPerHour": 1.64,
       "rank": null,
       "xp": null,
       "build": [
@@ -615,8 +615,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 21. 8 deaths this league.",
-      "notes": "Alive and level 21, last seen in Act 2, area 2. The rival is 4 level(s) ahead.",
+      "quip": "Level 22. 8 deaths this league.",
+      "notes": "Alive and level 22, last seen in G2 town. The rival is 3 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -701,51 +701,55 @@
         {
           "t": "2026-12-15T17:56:11Z",
           "level": 21
+        },
+        {
+          "t": "2026-12-15T19:07:14Z",
+          "level": 22
         }
       ],
       "campaign": {
-        "act": 2,
-        "furthestArea": "Act 2, area 2",
-        "currentArea": "Act 2, area 2",
+        "act": 1,
+        "furthestArea": "Act 1, area 15",
+        "currentArea": "G2 town",
         "checkpoints": [
           {
-            "label": "Act 2",
+            "label": "Riverbank",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 1",
+            "label": "Clearfell",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 2",
+            "label": "Encampment",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 3",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
-            "label": "Beyond",
-            "done": false,
+            "label": "Area 6+",
+            "done": true,
             "current": false
           }
         ]
       },
-      "wallClockHours": 21.26
+      "wallClockHours": 22.444
     }
   ],
   "graveyard": {
@@ -755,7 +759,7 @@
     "survivalRate": 0.11,
     "averageLifeMinutes": 289,
     "longestLifeMinutes": 1435,
-    "furthestLevel": 21,
+    "furthestLevel": 22,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -850,10 +854,10 @@
     "current": {
       "name": "im_hc_haha_no_die",
       "class": "Warrior",
-      "level": 21,
+      "level": 22,
       "createdAt": "2026-12-14T20:40:36Z",
       "status": "alive",
-      "note": "Alive. Level 21."
+      "note": "Alive. Level 22."
     }
   },
   "ladder": {
