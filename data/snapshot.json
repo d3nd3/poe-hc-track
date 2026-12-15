@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-15T18:30:01Z",
+    "generatedAt": "2026-12-15T19:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -597,10 +597,10 @@
       "ascendancy": null,
       "level": 21,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-15T17:58:03Z",
-      "lastSeenNote": "G2 town",
-      "currentArea": "G2 town",
-      "act": 1,
+      "lastSeen": "2026-12-15T18:55:49Z",
+      "lastSeenNote": "Act 2, area 2",
+      "currentArea": "Act 2, area 2",
+      "act": 2,
       "deaths": 8,
       "attempts": 9,
       "timeToLevelHours": 12.065,
@@ -616,7 +616,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 21. 8 deaths this league.",
-      "notes": "Alive and level 21, last seen in G2 town. The rival is 2 level(s) ahead.",
+      "notes": "Alive and level 21, last seen in Act 2, area 2. The rival is 4 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -704,43 +704,43 @@
         }
       ],
       "campaign": {
-        "act": 1,
-        "furthestArea": "Act 1, area 15",
-        "currentArea": "G2 town",
+        "act": 2,
+        "furthestArea": "Act 2, area 2",
+        "currentArea": "Act 2, area 2",
         "checkpoints": [
           {
-            "label": "Riverbank",
+            "label": "Act 2",
             "done": true,
             "current": false
           },
           {
-            "label": "Clearfell",
+            "label": "Area 1",
             "done": true,
             "current": false
           },
           {
-            "label": "Encampment",
+            "label": "Area 2",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 3",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
-            "label": "Area 6+",
-            "done": true,
+            "label": "Beyond",
+            "done": false,
             "current": false
           }
         ]
