@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-15T12:30:01Z",
+    "generatedAt": "2026-12-15T13:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -69,7 +69,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 49,
-      "quip": "Level 22 Warrior. 7 levels ahead.",
+      "quip": "Level 22 Warrior. 6 levels ahead.",
       "notes": "poe.ninja sheet: Level 22 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (22). SSF Conquerors: In Builds section (22), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -595,16 +595,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 15,
+      "level": 16,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-15T12:24:59Z",
-      "lastSeenNote": "Conquerors Prison",
-      "currentArea": "Conquerors Prison",
+      "lastSeen": "2026-12-15T12:57:32Z",
+      "lastSeenNote": "Act 1, area 14",
+      "currentArea": "Act 1, area 14",
       "act": 1,
       "deaths": 8,
       "attempts": 9,
-      "timeToLevelHours": 5.902,
-      "levelsPerHour": 2.37,
+      "timeToLevelHours": 7.064,
+      "levelsPerHour": 2.12,
       "rank": null,
       "xp": null,
       "build": [
@@ -615,8 +615,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 15. 8 deaths this league.",
-      "notes": "Alive and level 15, last seen in Conquerors Prison. The rival is 7 level(s) ahead.",
+      "quip": "Level 16. 8 deaths this league.",
+      "notes": "Alive and level 16, last seen in Act 1, area 14. The rival is 6 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -677,12 +677,16 @@
         {
           "t": "2026-12-15T11:18:07Z",
           "level": 15
+        },
+        {
+          "t": "2026-12-15T12:52:29Z",
+          "level": 16
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 14",
-        "currentArea": "Conquerors Prison",
+        "currentArea": "Act 1, area 14",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -721,7 +725,7 @@
           }
         ]
       },
-      "wallClockHours": 14.625
+      "wallClockHours": 16.198
     }
   ],
   "graveyard": {
@@ -731,7 +735,7 @@
     "survivalRate": 0.11,
     "averageLifeMinutes": 289,
     "longestLifeMinutes": 1435,
-    "furthestLevel": 15,
+    "furthestLevel": 16,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -826,10 +830,10 @@
     "current": {
       "name": "im_hc_haha_no_die",
       "class": "Warrior",
-      "level": 15,
+      "level": 16,
       "createdAt": "2026-12-14T20:40:36Z",
       "status": "alive",
-      "note": "Alive. Level 15."
+      "note": "Alive. Level 16."
     }
   },
   "ladder": {
