@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-15T18:00:01Z",
+    "generatedAt": "2026-12-15T18:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 23,
+      "level": 25,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,19 +40,19 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 23",
+        "Level 25",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 23,
+          "level": 25,
           "hc": true,
           "class": "Warrior"
         },
         {
           "name": "In Builds section",
-          "level": 23,
+          "level": 25,
           "hc": false
         },
         {
@@ -69,8 +69,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 49,
-      "quip": "Level 23 Warrior. 2 levels ahead.",
-      "notes": "poe.ninja sheet: Level 23 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (23). SSF Conquerors: In Builds section (23), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 25 Warrior. 4 levels ahead.",
+      "notes": "poe.ninja sheet: Level 25 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (25). SSF Conquerors: In Builds section (25), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
