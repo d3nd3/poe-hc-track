@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-15T14:30:01Z",
+    "generatedAt": "2026-12-15T15:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -597,7 +597,7 @@
       "ascendancy": null,
       "level": 18,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-15T14:28:56Z",
+      "lastSeen": "2026-12-15T14:53:06Z",
       "lastSeenNote": "Act 1, area 15",
       "currentArea": "Act 1, area 15",
       "act": 1,
@@ -845,72 +845,72 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-15T12:30:19Z",
+    "generatedAt": "2026-12-15T15:00:19Z",
     "sampled": 1000,
     "topLevel": 98,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 68,
-    "medianLevel": 77,
-    "meanLevel": 78.6,
+    "medianLevel": 78,
+    "meanLevel": 79.1,
     "bins": [
       {
         "level": 65,
-        "count": 94
+        "count": 51
       },
       {
         "level": 70,
-        "count": 236
+        "count": 260
       },
       {
         "level": 75,
-        "count": 267
+        "count": 265
       },
       {
         "level": 80,
-        "count": 188
+        "count": 195
       },
       {
         "level": 85,
-        "count": 114
+        "count": 123
       },
       {
         "level": 90,
-        "count": 87
+        "count": 91
       },
       {
         "level": 95,
-        "count": 14
+        "count": 15
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 319
+        "count": 320
       },
       {
         "class": "Duelist",
-        "count": 179
+        "count": 182
       },
       {
         "class": "Witch",
-        "count": 128
+        "count": 132
       },
       {
         "class": "Sorceress",
-        "count": 101
+        "count": 99
       },
       {
         "class": "Monk",
-        "count": 85
+        "count": 81
       },
       {
         "class": "Shadow",
-        "count": 52
+        "count": 54
       },
       {
         "class": "Mercenary",
-        "count": 51
+        "count": 52
       },
       {
         "class": "Huntress",
@@ -918,11 +918,11 @@
       },
       {
         "class": "Druid",
-        "count": 29
+        "count": 26
       },
       {
         "class": "Ranger",
-        "count": 26
+        "count": 24
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
