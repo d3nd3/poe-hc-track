@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-15T23:00:01Z",
+    "generatedAt": "2026-12-15T23:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 29,
+      "level": 30,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,19 +40,19 @@
       "build": [
         "Warrior",
         "HC SSF",
-        "Level 29",
+        "Level 30",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevakthar",
-          "level": 29,
+          "level": 30,
           "hc": true,
           "class": "Warrior"
         },
         {
           "name": "In Builds section",
-          "level": 29,
+          "level": 30,
           "hc": false
         },
         {
@@ -69,8 +69,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 49,
-      "quip": "Level 29 Warrior. 2 levels ahead.",
-      "notes": "poe.ninja sheet: Level 29 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (29). SSF Conquerors: In Builds section (29), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 30 Warrior. 2 levels ahead.",
+      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -595,16 +595,16 @@
       "status": "alive",
       "class": "Warrior",
       "ascendancy": null,
-      "level": 27,
+      "level": 28,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-15T22:57:14Z",
-      "lastSeenNote": "Act 2, area 7",
-      "currentArea": "Act 2, area 7",
-      "act": 2,
+      "lastSeen": "2026-12-15T23:15:28Z",
+      "lastSeenNote": "G2 town",
+      "currentArea": "G2 town",
+      "act": 1,
       "deaths": 8,
       "attempts": 9,
-      "timeToLevelHours": 16.072,
-      "levelsPerHour": 1.62,
+      "timeToLevelHours": 16.841,
+      "levelsPerHour": 1.6,
       "rank": null,
       "xp": null,
       "build": [
@@ -615,8 +615,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 27. 8 deaths this league.",
-      "notes": "Alive and level 27, last seen in Act 2, area 7. The rival is 2 level(s) ahead.",
+      "quip": "Level 28. 8 deaths this league.",
+      "notes": "Alive and level 28, last seen in G2 town. The rival is 1 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -725,25 +725,29 @@
         {
           "t": "2026-12-15T22:22:46Z",
           "level": 27
+        },
+        {
+          "t": "2026-12-15T23:08:55Z",
+          "level": 28
         }
       ],
       "campaign": {
-        "act": 2,
-        "furthestArea": "Act 2, area 7",
-        "currentArea": "Act 2, area 7",
+        "act": 1,
+        "furthestArea": "Act 1, area 15",
+        "currentArea": "G2 town",
         "checkpoints": [
           {
-            "label": "Act 2",
+            "label": "Riverbank",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 1",
+            "label": "Clearfell",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 2",
+            "label": "Encampment",
             "done": true,
             "current": false
           },
@@ -763,13 +767,13 @@
             "current": false
           },
           {
-            "label": "Beyond",
+            "label": "Area 6+",
             "done": true,
-            "current": true
+            "current": false
           }
         ]
       },
-      "wallClockHours": 25.703
+      "wallClockHours": 26.472
     }
   ],
   "graveyard": {
@@ -779,7 +783,7 @@
     "survivalRate": 0.11,
     "averageLifeMinutes": 289,
     "longestLifeMinutes": 1435,
-    "furthestLevel": 27,
+    "furthestLevel": 28,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -874,10 +878,10 @@
     "current": {
       "name": "im_hc_haha_no_die",
       "class": "Warrior",
-      "level": 27,
+      "level": 28,
       "createdAt": "2026-12-14T20:40:36Z",
       "status": "alive",
-      "note": "Alive. Level 27."
+      "note": "Alive. Level 28."
     }
   },
   "ladder": {
