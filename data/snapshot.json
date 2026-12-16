@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T16:30:01Z",
+    "generatedAt": "2026-12-16T17:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -95,7 +95,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 30 Warrior. 16 levels ahead.",
+      "quip": "Level 30 Warrior. 27 levels ahead.",
       "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (4), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakthar (31), In Builds section (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -616,21 +616,21 @@
     },
     {
       "id": "taste",
-      "name": "mage_second_attempt",
+      "name": "from_the_grave_lulxd",
       "owner": "You",
-      "status": "dead",
+      "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 14,
-      "createdAt": "2026-12-16T11:35:49Z",
-      "lastSeen": "2026-12-16T16:11:17Z",
-      "lastSeenNote": "G1 13 2",
-      "currentArea": "G1 13 2",
+      "level": 3,
+      "createdAt": "2026-12-16T16:36:41Z",
+      "lastSeen": "2026-12-16T16:59:16Z",
+      "lastSeenNote": "Clearfell",
+      "currentArea": "Clearfell",
       "act": 1,
       "deaths": 9,
-      "attempts": 10,
-      "timeToLevelHours": 4.372,
-      "levelsPerHour": 2.97,
+      "attempts": 11,
+      "timeToLevelHours": 0.376,
+      "levelsPerHour": 5.31,
       "rank": null,
       "xp": null,
       "build": [
@@ -641,70 +641,26 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 14. Deceased.",
-      "notes": "Deceased in G1 13 2 at level 14.",
+      "quip": "Level 3. 9 deaths this league.",
+      "notes": "Alive and level 3, last seen in Clearfell. The rival is 27 level(s) ahead.",
       "history": [
         {
-          "t": "2026-12-16T11:35:49Z",
+          "t": "2026-12-16T16:36:41Z",
           "level": 1
         },
         {
-          "t": "2026-12-16T11:39:46Z",
+          "t": "2026-12-16T16:39:52Z",
           "level": 2
         },
         {
-          "t": "2026-12-16T11:52:06Z",
+          "t": "2026-12-16T16:59:16Z",
           "level": 3
-        },
-        {
-          "t": "2026-12-16T11:58:20Z",
-          "level": 4
-        },
-        {
-          "t": "2026-12-16T12:08:33Z",
-          "level": 5
-        },
-        {
-          "t": "2026-12-16T12:14:33Z",
-          "level": 6
-        },
-        {
-          "t": "2026-12-16T12:37:01Z",
-          "level": 7
-        },
-        {
-          "t": "2026-12-16T12:53:13Z",
-          "level": 8
-        },
-        {
-          "t": "2026-12-16T13:05:00Z",
-          "level": 9
-        },
-        {
-          "t": "2026-12-16T13:37:50Z",
-          "level": 10
-        },
-        {
-          "t": "2026-12-16T14:39:48Z",
-          "level": 11
-        },
-        {
-          "t": "2026-12-16T15:18:16Z",
-          "level": 12
-        },
-        {
-          "t": "2026-12-16T15:48:27Z",
-          "level": 13
-        },
-        {
-          "t": "2026-12-16T15:58:08Z",
-          "level": 14
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 11",
-        "currentArea": "G1 13 2",
+        "furthestArea": "Clearfell Encampment",
+        "currentArea": "Clearfell",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -719,38 +675,38 @@
           {
             "label": "Encampment",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 3",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 6+",
-            "done": true,
+            "done": false,
             "current": false
           }
         ]
       },
-      "wallClockHours": 4.372
+      "wallClockHours": 0.376
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 10,
+    "leagueAttempts": 11,
     "leagueDeaths": 9,
-    "survivalRate": 0.1,
+    "survivalRate": 0.18,
     "averageLifeMinutes": 287,
     "longestLifeMinutes": 1435,
     "furthestLevel": 28,
@@ -857,12 +813,12 @@
       }
     ],
     "current": {
-      "name": "mage_second_attempt",
+      "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 14,
-      "createdAt": "2026-12-16T11:35:49Z",
-      "status": "dead",
-      "note": "Deceased at level 14."
+      "level": 3,
+      "createdAt": "2026-12-16T16:36:41Z",
+      "status": "alive",
+      "note": "Alive. Level 3."
     }
   },
   "ladder": {
