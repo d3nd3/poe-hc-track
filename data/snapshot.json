@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T00:00:02Z",
+    "generatedAt": "2026-12-16T00:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -31,8 +31,8 @@
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
       "currentArea": null,
       "act": null,
-      "deaths": 3,
-      "attempts": 4,
+      "deaths": 4,
+      "attempts": 6,
       "timeToLevelHours": null,
       "levelsPerHour": null,
       "rank": null,
@@ -44,6 +44,11 @@
         "Boneshatter"
       ],
       "characters": [
+        {
+          "name": "Drevakhai",
+          "level": 2,
+          "hc": true
+        },
         {
           "name": "Drevakthar",
           "level": 30,
@@ -64,13 +69,19 @@
           "name": "Drevokhan",
           "level": 3,
           "hc": false
+        },
+        {
+          "name": "Drevakthar",
+          "level": 31,
+          "hc": false,
+          "class": "Warrior"
         }
       ],
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
-      "danger": 49,
+      "danger": 57,
       "quip": "Level 30 Warrior. 2 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 4 league characters. HC SSF: Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakhor (3), Drevokhan (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 6 league characters. HC SSF: Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakhor (3), Drevokhan (3), Drevakthar (31). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -597,9 +608,9 @@
       "ascendancy": null,
       "level": 28,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-15T23:45:26Z",
-      "lastSeenNote": "G2 town",
-      "currentArea": "G2 town",
+      "lastSeen": "2026-12-16T00:21:27Z",
+      "lastSeenNote": "Conquerors FaridunGates",
+      "currentArea": "Conquerors FaridunGates",
       "act": 1,
       "deaths": 8,
       "attempts": 9,
@@ -616,7 +627,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 28. 8 deaths this league.",
-      "notes": "Alive and level 28, last seen in G2 town. The rival is 2 level(s) ahead.",
+      "notes": "Alive and level 28, last seen in Conquerors FaridunGates. The rival is 2 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-14T20:40:36Z",
@@ -734,7 +745,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 15",
-        "currentArea": "G2 town",
+        "currentArea": "Conquerors FaridunGates",
         "checkpoints": [
           {
             "label": "Riverbank",
