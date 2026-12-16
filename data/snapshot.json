@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T01:00:01Z",
+    "generatedAt": "2026-12-16T11:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -31,8 +31,8 @@
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
       "currentArea": null,
       "act": null,
-      "deaths": 4,
-      "attempts": 6,
+      "deaths": 6,
+      "attempts": 9,
       "timeToLevelHours": null,
       "levelsPerHour": null,
       "rank": null,
@@ -44,6 +44,32 @@
         "Boneshatter"
       ],
       "characters": [
+        {
+          "name": "Drevakthar",
+          "level": 31,
+          "hc": false,
+          "class": "Warrior"
+        },
+        {
+          "name": "In Builds section",
+          "level": 31,
+          "hc": false
+        },
+        {
+          "name": "Drevakhai",
+          "level": 4,
+          "hc": false
+        },
+        {
+          "name": "Drevokhan",
+          "level": 3,
+          "hc": false
+        },
+        {
+          "name": "Drevakhor",
+          "level": 3,
+          "hc": false
+        },
         {
           "name": "Drevakhai",
           "level": 2,
@@ -61,27 +87,16 @@
           "hc": false
         },
         {
-          "name": "Drevakhor",
-          "level": 3,
-          "hc": false
-        },
-        {
-          "name": "Drevokhan",
-          "level": 3,
-          "hc": false
-        },
-        {
-          "name": "Drevakthar",
-          "level": 31,
-          "hc": false,
-          "class": "Warrior"
+          "name": "Drevazhen",
+          "level": 4,
+          "hc": true
         }
       ],
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
-      "danger": 57,
+      "danger": 70,
       "quip": "Level 30 Warrior. 2 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 6 league characters. HC SSF: Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakhor (3), Drevokhan (3), Drevakthar (31). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevakhai (2), Drevakthar (30), Drevazhen (4). SSF Conquerors: Drevakthar (31), In Builds section (31), Drevakhai (4), Drevokhan (3), Drevakhor (3), In Builds section (30). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -608,7 +623,7 @@
       "ascendancy": null,
       "level": 28,
       "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-16T00:58:48Z",
+      "lastSeen": "2026-12-16T11:29:23Z",
       "lastSeenNote": "G2 town",
       "currentArea": "G2 town",
       "act": 1,
@@ -896,44 +911,44 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-16T01:00:19Z",
+    "generatedAt": "2026-12-16T11:30:17Z",
     "sampled": 1000,
     "topLevel": 98,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 72,
-    "medianLevel": 80,
-    "meanLevel": 81.0,
+    "cutoffLevel": 73,
+    "medianLevel": 81,
+    "meanLevel": 82.2,
     "bins": [
       {
         "level": 70,
-        "count": 166
+        "count": 72
       },
       {
         "level": 75,
-        "count": 312
+        "count": 343
       },
       {
         "level": 80,
-        "count": 231
+        "count": 248
       },
       {
         "level": 85,
-        "count": 163
+        "count": 186
       },
       {
         "level": 90,
-        "count": 105
+        "count": 126
       },
       {
         "level": 95,
-        "count": 23
+        "count": 25
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 317
+        "count": 315
       },
       {
         "class": "Duelist",
@@ -941,35 +956,35 @@
       },
       {
         "class": "Witch",
-        "count": 138
+        "count": 137
       },
       {
         "class": "Sorceress",
-        "count": 100
+        "count": 101
       },
       {
         "class": "Monk",
-        "count": 84
+        "count": 89
       },
       {
         "class": "Shadow",
-        "count": 56
+        "count": 60
       },
       {
         "class": "Mercenary",
-        "count": 50
+        "count": 46
       },
       {
         "class": "Huntress",
-        "count": 29
+        "count": 26
       },
       {
         "class": "Druid",
-        "count": 24
+        "count": 23
       },
       {
         "class": "Ranger",
-        "count": 21
+        "count": 22
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
