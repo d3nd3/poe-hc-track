@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T11:30:01Z",
+    "generatedAt": "2026-12-16T12:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -45,6 +45,27 @@
       ],
       "characters": [
         {
+          "name": "Drevazhen",
+          "level": 4,
+          "hc": true
+        },
+        {
+          "name": "Drevakhai",
+          "level": 2,
+          "hc": true
+        },
+        {
+          "name": "Drevakthar",
+          "level": 30,
+          "hc": true,
+          "class": "Warrior"
+        },
+        {
+          "name": "In Builds section",
+          "level": 30,
+          "hc": false
+        },
+        {
           "name": "Drevakthar",
           "level": 31,
           "hc": false,
@@ -69,34 +90,13 @@
           "name": "Drevakhor",
           "level": 3,
           "hc": false
-        },
-        {
-          "name": "Drevakhai",
-          "level": 2,
-          "hc": true
-        },
-        {
-          "name": "Drevakthar",
-          "level": 30,
-          "hc": true,
-          "class": "Warrior"
-        },
-        {
-          "name": "In Builds section",
-          "level": 30,
-          "hc": false
-        },
-        {
-          "name": "Drevazhen",
-          "level": 4,
-          "hc": true
         }
       ],
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 30 Warrior. 2 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevakhai (2), Drevakthar (30), Drevazhen (4). SSF Conquerors: Drevakthar (31), In Builds section (31), Drevakhai (4), Drevokhan (3), Drevakhor (3), In Builds section (30). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 30 Warrior. 26 levels ahead.",
+      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (4), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakthar (31), In Builds section (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -616,21 +616,21 @@
     },
     {
       "id": "taste",
-      "name": "im_hc_haha_no_die",
+      "name": "mage_second_attempt",
       "owner": "You",
       "status": "alive",
-      "class": "Warrior",
+      "class": "Sorceress",
       "ascendancy": null,
-      "level": 28,
-      "createdAt": "2026-12-14T20:40:36Z",
-      "lastSeen": "2026-12-16T11:29:23Z",
-      "lastSeenNote": "G2 town",
-      "currentArea": "G2 town",
+      "level": 4,
+      "createdAt": "2026-12-16T11:35:49Z",
+      "lastSeen": "2026-12-16T11:58:20Z",
+      "lastSeenNote": "Act 1, area 3",
+      "currentArea": "Act 1, area 3",
       "act": 1,
       "deaths": 8,
-      "attempts": 9,
-      "timeToLevelHours": 16.841,
-      "levelsPerHour": 1.6,
+      "attempts": 10,
+      "timeToLevelHours": 0.375,
+      "levelsPerHour": 7.99,
       "rank": null,
       "xp": null,
       "build": [
@@ -638,129 +638,33 @@
         "SSF",
         "Act 1"
       ],
-      "portrait": "assets/img/warrior.webp",
+      "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 28. 8 deaths this league.",
-      "notes": "Alive and level 28, last seen in G2 town. The rival is 2 level(s) ahead.",
+      "quip": "Level 4. 8 deaths this league.",
+      "notes": "Alive and level 4, last seen in Act 1, area 3. The rival is 26 level(s) ahead.",
       "history": [
         {
-          "t": "2026-12-14T20:40:36Z",
+          "t": "2026-12-16T11:35:49Z",
           "level": 1
         },
         {
-          "t": "2026-12-14T20:44:19Z",
+          "t": "2026-12-16T11:39:46Z",
           "level": 2
         },
         {
-          "t": "2026-12-14T20:56:28Z",
+          "t": "2026-12-16T11:52:06Z",
           "level": 3
         },
         {
-          "t": "2026-12-14T21:04:51Z",
+          "t": "2026-12-16T11:58:20Z",
           "level": 4
-        },
-        {
-          "t": "2026-12-14T21:10:08Z",
-          "level": 5
-        },
-        {
-          "t": "2026-12-14T21:16:16Z",
-          "level": 6
-        },
-        {
-          "t": "2026-12-14T21:38:08Z",
-          "level": 7
-        },
-        {
-          "t": "2026-12-14T22:01:15Z",
-          "level": 8
-        },
-        {
-          "t": "2026-12-14T22:10:47Z",
-          "level": 9
-        },
-        {
-          "t": "2026-12-14T22:18:43Z",
-          "level": 10
-        },
-        {
-          "t": "2026-12-14T23:03:03Z",
-          "level": 11
-        },
-        {
-          "t": "2026-12-14T23:15:26Z",
-          "level": 12
-        },
-        {
-          "t": "2026-12-14T23:28:52Z",
-          "level": 13
-        },
-        {
-          "t": "2026-12-14T23:39:59Z",
-          "level": 14
-        },
-        {
-          "t": "2026-12-15T11:18:07Z",
-          "level": 15
-        },
-        {
-          "t": "2026-12-15T12:52:29Z",
-          "level": 16
-        },
-        {
-          "t": "2026-12-15T13:51:08Z",
-          "level": 17
-        },
-        {
-          "t": "2026-12-15T14:28:56Z",
-          "level": 18
-        },
-        {
-          "t": "2026-12-15T15:39:02Z",
-          "level": 19
-        },
-        {
-          "t": "2026-12-15T16:37:04Z",
-          "level": 20
-        },
-        {
-          "t": "2026-12-15T17:56:11Z",
-          "level": 21
-        },
-        {
-          "t": "2026-12-15T19:07:14Z",
-          "level": 22
-        },
-        {
-          "t": "2026-12-15T19:43:08Z",
-          "level": 23
-        },
-        {
-          "t": "2026-12-15T20:07:24Z",
-          "level": 24
-        },
-        {
-          "t": "2026-12-15T20:36:52Z",
-          "level": 25
-        },
-        {
-          "t": "2026-12-15T21:05:44Z",
-          "level": 26
-        },
-        {
-          "t": "2026-12-15T22:22:46Z",
-          "level": 27
-        },
-        {
-          "t": "2026-12-15T23:08:55Z",
-          "level": 28
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 15",
-        "currentArea": "G2 town",
+        "furthestArea": "Act 1, area 3",
+        "currentArea": "Act 1, area 3",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -780,33 +684,33 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 4",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": true,
+            "done": false,
             "current": false
           },
           {
             "label": "Area 6+",
-            "done": true,
+            "done": false,
             "current": false
           }
         ]
       },
-      "wallClockHours": 26.472
+      "wallClockHours": 0.375
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 9,
+    "leagueAttempts": 10,
     "leagueDeaths": 8,
-    "survivalRate": 0.11,
+    "survivalRate": 0.2,
     "averageLifeMinutes": 289,
     "longestLifeMinutes": 1435,
     "furthestLevel": 28,
@@ -902,12 +806,12 @@
       }
     ],
     "current": {
-      "name": "im_hc_haha_no_die",
-      "class": "Warrior",
-      "level": 28,
-      "createdAt": "2026-12-14T20:40:36Z",
+      "name": "mage_second_attempt",
+      "class": "Sorceress",
+      "level": 4,
+      "createdAt": "2026-12-16T11:35:49Z",
       "status": "alive",
-      "note": "Alive. Level 28."
+      "note": "Alive. Level 4."
     }
   },
   "ladder": {
