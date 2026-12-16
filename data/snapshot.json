@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T17:00:02Z",
+    "generatedAt": "2026-12-16T17:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -31,8 +31,8 @@
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
       "currentArea": null,
       "act": null,
-      "deaths": 6,
-      "attempts": 9,
+      "deaths": 5,
+      "attempts": 8,
       "timeToLevelHours": null,
       "levelsPerHour": null,
       "rank": null,
@@ -46,7 +46,7 @@
       "characters": [
         {
           "name": "Drevazhen",
-          "level": 4,
+          "level": 8,
           "hc": true
         },
         {
@@ -72,11 +72,6 @@
           "class": "Warrior"
         },
         {
-          "name": "In Builds section",
-          "level": 31,
-          "hc": false
-        },
-        {
           "name": "Drevakhai",
           "level": 4,
           "hc": false
@@ -94,9 +89,9 @@
       ],
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
-      "danger": 70,
-      "quip": "Level 30 Warrior. 27 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (4), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakthar (31), In Builds section (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "danger": 65,
+      "quip": "Level 30 Warrior. 24 levels ahead.",
+      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 8 league characters. HC SSF: Drevazhen (8), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -621,16 +616,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 3,
+      "level": 6,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-16T16:59:16Z",
-      "lastSeenNote": "Clearfell",
-      "currentArea": "Clearfell",
+      "lastSeen": "2026-12-16T17:29:45Z",
+      "lastSeenNote": "Act 1, area 4",
+      "currentArea": "Act 1, area 4",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 0.376,
-      "levelsPerHour": 5.31,
+      "timeToLevelHours": 0.796,
+      "levelsPerHour": 6.28,
       "rank": null,
       "xp": null,
       "build": [
@@ -641,8 +636,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 3. 9 deaths this league.",
-      "notes": "Alive and level 3, last seen in Clearfell. The rival is 27 level(s) ahead.",
+      "quip": "Level 6. 9 deaths this league.",
+      "notes": "Alive and level 6, last seen in Act 1, area 4. The rival is 24 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -655,12 +650,24 @@
         {
           "t": "2026-12-16T16:59:16Z",
           "level": 3
+        },
+        {
+          "t": "2026-12-16T17:03:13Z",
+          "level": 4
+        },
+        {
+          "t": "2026-12-16T17:20:16Z",
+          "level": 5
+        },
+        {
+          "t": "2026-12-16T17:24:27Z",
+          "level": 6
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Clearfell Encampment",
-        "currentArea": "Clearfell",
+        "furthestArea": "Act 1, area 5",
+        "currentArea": "Act 1, area 4",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -675,22 +682,22 @@
           {
             "label": "Encampment",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 3",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": false,
-            "current": false
+            "done": true,
+            "current": true
           },
           {
             "label": "Area 6+",
@@ -699,7 +706,7 @@
           }
         ]
       },
-      "wallClockHours": 0.376
+      "wallClockHours": 0.796
     }
   ],
   "graveyard": {
@@ -815,10 +822,10 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 3,
+      "level": 6,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 3."
+      "note": "Alive. Level 6."
     }
   },
   "ladder": {
