@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T23:00:02Z",
+    "generatedAt": "2026-12-16T23:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -46,12 +46,12 @@
       "characters": [
         {
           "name": "Drevazhen",
-          "level": 20,
+          "level": 21,
           "hc": true
         },
         {
           "name": "In Builds section",
-          "level": 20,
+          "level": 21,
           "hc": false
         },
         {
@@ -95,8 +95,8 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 30 Warrior. 20 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (20), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (20), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 30 Warrior. 18 levels ahead.",
+      "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (21), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (21), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -621,16 +621,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 10,
+      "level": 12,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-16T22:59:02Z",
-      "lastSeenNote": "Act 1, area 9",
-      "currentArea": "Act 1, area 9",
+      "lastSeen": "2026-12-16T23:14:28Z",
+      "lastSeenNote": "Act 1, area 11",
+      "currentArea": "Act 1, area 11",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 2.205,
-      "levelsPerHour": 4.08,
+      "timeToLevelHours": 3.081,
+      "levelsPerHour": 3.57,
       "rank": null,
       "xp": null,
       "build": [
@@ -641,8 +641,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 10. 9 deaths this league.",
-      "notes": "Alive and level 10, last seen in Act 1, area 9. The rival is 20 level(s) ahead.",
+      "quip": "Level 12. 9 deaths this league.",
+      "notes": "Alive and level 12, last seen in Act 1, area 11. The rival is 18 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -683,12 +683,20 @@
         {
           "t": "2026-12-16T18:49:00Z",
           "level": 10
+        },
+        {
+          "t": "2026-12-16T23:02:24Z",
+          "level": 11
+        },
+        {
+          "t": "2026-12-16T23:14:28Z",
+          "level": 12
         }
       ],
       "campaign": {
         "act": 1,
-        "furthestArea": "Act 1, area 9",
-        "currentArea": "Act 1, area 9",
+        "furthestArea": "Act 1, area 11",
+        "currentArea": "Act 1, area 11",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -727,7 +735,7 @@
           }
         ]
       },
-      "wallClockHours": 2.205
+      "wallClockHours": 6.63
     }
   ],
   "graveyard": {
@@ -843,10 +851,10 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 10,
+      "level": 12,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 10."
+      "note": "Alive. Level 12."
     }
   },
   "ladder": {
