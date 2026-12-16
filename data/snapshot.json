@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-16T16:00:02Z",
+    "generatedAt": "2026-12-16T16:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -618,16 +618,16 @@
       "id": "taste",
       "name": "mage_second_attempt",
       "owner": "You",
-      "status": "alive",
+      "status": "dead",
       "class": "Sorceress",
       "ascendancy": null,
       "level": 14,
       "createdAt": "2026-12-16T11:35:49Z",
-      "lastSeen": "2026-12-16T15:58:08Z",
+      "lastSeen": "2026-12-16T16:11:17Z",
       "lastSeenNote": "G1 13 2",
       "currentArea": "G1 13 2",
       "act": 1,
-      "deaths": 8,
+      "deaths": 9,
       "attempts": 10,
       "timeToLevelHours": 4.372,
       "levelsPerHour": 2.97,
@@ -641,8 +641,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 14. 8 deaths this league.",
-      "notes": "Alive and level 14, last seen in G1 13 2. The rival is 16 level(s) ahead.",
+      "quip": "Level 14. Deceased.",
+      "notes": "Deceased in G1 13 2 at level 14.",
       "history": [
         {
           "t": "2026-12-16T11:35:49Z",
@@ -749,9 +749,9 @@
   "graveyard": {
     "account": "a_question_of_taste",
     "leagueAttempts": 10,
-    "leagueDeaths": 8,
-    "survivalRate": 0.2,
-    "averageLifeMinutes": 289,
+    "leagueDeaths": 9,
+    "survivalRate": 0.1,
+    "averageLifeMinutes": 287,
     "longestLifeMinutes": 1435,
     "furthestLevel": 28,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
@@ -843,6 +843,17 @@
         "lifespanMinutes": 414,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "mage_second_attempt",
+        "class": "Sorceress",
+        "level": 14,
+        "createdAt": "2026-12-16T11:35:49Z",
+        "diedAt": "2026-12-16T16:11:17Z",
+        "area": "G1 13 2",
+        "lifespanMinutes": 275,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
@@ -850,8 +861,8 @@
       "class": "Sorceress",
       "level": 14,
       "createdAt": "2026-12-16T11:35:49Z",
-      "status": "alive",
-      "note": "Alive. Level 14."
+      "status": "dead",
+      "note": "Deceased at level 14."
     }
   },
   "ladder": {
