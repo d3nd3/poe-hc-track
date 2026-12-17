@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-17T02:00:01Z",
+    "generatedAt": "2026-12-17T02:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -95,7 +95,7 @@
       "portrait": "assets/img/warrior.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 30 Warrior. 18 levels ahead.",
+      "quip": "Level 30 Warrior. 16 levels ahead.",
       "notes": "poe.ninja sheet: Level 30 Warrior. 845 life · 1124 armour · 42% block · -4% / 5% / 0% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (25), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (25), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -621,16 +621,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 12,
+      "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-17T01:41:37Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
+      "lastSeen": "2026-12-17T02:28:55Z",
+      "lastSeenNote": "Act 1, area 11",
+      "currentArea": "Act 1, area 11",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 3.081,
-      "levelsPerHour": 3.57,
+      "timeToLevelHours": 5.023,
+      "levelsPerHour": 2.59,
       "rank": null,
       "xp": null,
       "build": [
@@ -641,8 +641,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 12. 9 deaths this league.",
-      "notes": "Alive and level 12, last seen in Clearfell Encampment. The rival is 18 level(s) ahead.",
+      "quip": "Level 14. 9 deaths this league.",
+      "notes": "Alive and level 14, last seen in Act 1, area 11. The rival is 16 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -691,12 +691,20 @@
         {
           "t": "2026-12-16T23:14:28Z",
           "level": 12
+        },
+        {
+          "t": "2026-12-17T02:06:34Z",
+          "level": 13
+        },
+        {
+          "t": "2026-12-17T02:28:55Z",
+          "level": 14
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 12",
-        "currentArea": "Clearfell Encampment",
+        "currentArea": "Act 1, area 11",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -735,7 +743,7 @@
           }
         ]
       },
-      "wallClockHours": 6.63
+      "wallClockHours": 9.871
     }
   ],
   "graveyard": {
@@ -851,10 +859,10 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 12,
+      "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 12."
+      "note": "Alive. Level 14."
     }
   },
   "ladder": {
