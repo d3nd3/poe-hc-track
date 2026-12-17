@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-17T19:30:01Z",
+    "generatedAt": "2026-12-17T20:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -669,9 +669,9 @@
       "ascendancy": null,
       "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-17T19:20:53Z",
-      "lastSeenNote": "Conquerors FaridunQimah",
-      "currentArea": "Conquerors FaridunQimah",
+      "lastSeen": "2026-12-17T19:59:29Z",
+      "lastSeenNote": "G2 5 2",
+      "currentArea": "G2 5 2",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
@@ -688,7 +688,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 14. 9 deaths this league.",
-      "notes": "Alive and level 14, last seen in Conquerors FaridunQimah. The rival is 16 level(s) ahead.",
+      "notes": "Alive and level 14, last seen in G2 5 2. The rival is 16 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -750,7 +750,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 12",
-        "currentArea": "Conquerors FaridunQimah",
+        "currentArea": "G2 5 2",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -799,7 +799,7 @@
     "survivalRate": 0.18,
     "averageLifeMinutes": 287,
     "longestLifeMinutes": 1435,
-    "furthestLevel": 32,
+    "furthestLevel": 33,
     "allTimeNote": "All-time character count since PoE2 release is unknown until the account is connected to poe.ninja. The four above are the league-start attempts recovered from Client.txt.",
     "characters": [
       {
@@ -912,40 +912,40 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-17T17:30:19Z",
+    "generatedAt": "2026-12-17T20:00:19Z",
     "sampled": 1000,
     "topLevel": 99,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 78,
     "medianLevel": 85,
-    "meanLevel": 85.3,
+    "meanLevel": 85.6,
     "bins": [
       {
         "level": 75,
-        "count": 113
+        "count": 92
       },
       {
         "level": 80,
-        "count": 381
+        "count": 377
       },
       {
         "level": 85,
-        "count": 284
+        "count": 303
       },
       {
         "level": 90,
-        "count": 180
+        "count": 184
       },
       {
         "level": 95,
-        "count": 42
+        "count": 44
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 322
+        "count": 326
       },
       {
         "class": "Duelist",
@@ -957,27 +957,27 @@
       },
       {
         "class": "Sorceress",
-        "count": 115
+        "count": 111
       },
       {
         "class": "Monk",
-        "count": 85
+        "count": 86
       },
       {
         "class": "Shadow",
-        "count": 49
+        "count": 52
       },
       {
         "class": "Mercenary",
-        "count": 41
+        "count": 39
       },
       {
         "class": "Huntress",
-        "count": 27
+        "count": 26
       },
       {
         "class": "Ranger",
-        "count": 26
+        "count": 25
       },
       {
         "class": "Druid",
