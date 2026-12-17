@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-17T03:00:02Z",
+    "generatedAt": "2026-12-17T03:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -623,10 +623,10 @@
       "ascendancy": null,
       "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-17T02:42:11Z",
-      "lastSeenNote": "Clearfell Encampment",
-      "currentArea": "Clearfell Encampment",
-      "act": 1,
+      "lastSeen": "2026-12-17T03:24:47Z",
+      "lastSeenNote": "Act 2, area 6",
+      "currentArea": "Act 2, area 6",
+      "act": 2,
       "deaths": 9,
       "attempts": 11,
       "timeToLevelHours": 5.023,
@@ -642,7 +642,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 14. 9 deaths this league.",
-      "notes": "Alive and level 14, last seen in Clearfell Encampment. The rival is 16 level(s) ahead.",
+      "notes": "Alive and level 14, last seen in Act 2, area 6. The rival is 16 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -702,22 +702,22 @@
         }
       ],
       "campaign": {
-        "act": 1,
-        "furthestArea": "Act 1, area 12",
-        "currentArea": "Clearfell Encampment",
+        "act": 2,
+        "furthestArea": "Act 2, area 6",
+        "currentArea": "Act 2, area 6",
         "checkpoints": [
           {
-            "label": "Riverbank",
+            "label": "Act 2",
             "done": true,
             "current": false
           },
           {
-            "label": "Clearfell",
+            "label": "Area 1",
             "done": true,
             "current": false
           },
           {
-            "label": "Encampment",
+            "label": "Area 2",
             "done": true,
             "current": false
           },
@@ -737,9 +737,9 @@
             "current": false
           },
           {
-            "label": "Area 6+",
+            "label": "Beyond",
             "done": true,
-            "current": false
+            "current": true
           }
         ]
       },
@@ -866,30 +866,30 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-17T01:30:18Z",
+    "generatedAt": "2026-12-17T03:30:18Z",
     "sampled": 1000,
     "topLevel": 99,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 76,
     "medianLevel": 83,
-    "meanLevel": 84.0,
+    "meanLevel": 84.1,
     "bins": [
       {
         "level": 75,
-        "count": 267
+        "count": 259
       },
       {
         "level": 80,
-        "count": 304
+        "count": 303
       },
       {
         "level": 85,
-        "count": 239
+        "count": 244
       },
       {
         "level": 90,
-        "count": 159
+        "count": 163
       },
       {
         "level": 95,
@@ -903,15 +903,15 @@
       },
       {
         "class": "Duelist",
-        "count": 178
+        "count": 177
       },
       {
         "class": "Witch",
-        "count": 137
+        "count": 138
       },
       {
         "class": "Sorceress",
-        "count": 106
+        "count": 107
       },
       {
         "class": "Monk",
@@ -927,7 +927,7 @@
       },
       {
         "class": "Huntress",
-        "count": 28
+        "count": 27
       },
       {
         "class": "Ranger",
