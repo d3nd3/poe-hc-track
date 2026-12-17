@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-17T22:00:01Z",
+    "generatedAt": "2026-12-17T22:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -19,7 +19,7 @@
   "players": [
     {
       "id": "drevakthar",
-      "name": "Drevakthar",
+      "name": "Drevazhen",
       "account": "4lfalfa#4706",
       "owner": "Rival",
       "status": "alive",
@@ -46,21 +46,6 @@
       "characters": [
         {
           "name": "Drevazhen",
-          "level": 29,
-          "hc": true
-        },
-        {
-          "name": "In Builds section",
-          "level": 29,
-          "hc": false
-        },
-        {
-          "name": "Drevakhai",
-          "level": 2,
-          "hc": true
-        },
-        {
-          "name": "Drevakthar",
           "level": 30,
           "hc": true,
           "class": "Warbringer"
@@ -71,10 +56,24 @@
           "hc": false
         },
         {
+          "name": "Drevakhai",
+          "level": 2,
+          "hc": true
+        },
+        {
+          "name": "Drevakthar",
+          "level": 30,
+          "hc": true
+        },
+        {
+          "name": "In Builds section",
+          "level": 30,
+          "hc": false
+        },
+        {
           "name": "Drevakthar",
           "level": 31,
-          "hc": false,
-          "class": "Warbringer"
+          "hc": false
         },
         {
           "name": "Drevakhai",
@@ -96,7 +95,7 @@
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
       "quip": "Level 30 Warbringer. 16 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warbringer. 979 life · 21 ES · 1371 armour · 52% block · -4% / -16% / 10% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (29), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (29), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "notes": "poe.ninja sheet: Level 30 Warbringer. 979 life · 21 ES · 1371 armour · 52% block · -4% / -16% / 10% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (30), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -669,9 +668,9 @@
       "ascendancy": null,
       "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-17T21:52:49Z",
-      "lastSeenNote": "Sanctum 1 Foyer 1",
-      "currentArea": "Sanctum 1 Foyer 1",
+      "lastSeen": "2026-12-17T22:18:34Z",
+      "lastSeenNote": "G2 town",
+      "currentArea": "G2 town",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
@@ -688,7 +687,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 14. 9 deaths this league.",
-      "notes": "Alive and level 14, last seen in Sanctum 1 Foyer 1. The rival is 16 level(s) ahead.",
+      "notes": "Alive and level 14, last seen in G2 town. The rival is 16 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -750,7 +749,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 12",
-        "currentArea": "Sanctum 1 Foyer 1",
+        "currentArea": "G2 town",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -912,34 +911,34 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-17T20:00:19Z",
+    "generatedAt": "2026-12-17T22:30:18Z",
     "sampled": 1000,
     "topLevel": 99,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 78,
+    "cutoffLevel": 79,
     "medianLevel": 85,
-    "meanLevel": 85.6,
+    "meanLevel": 85.9,
     "bins": [
       {
         "level": 75,
-        "count": 92
+        "count": 62
       },
       {
         "level": 80,
-        "count": 377
+        "count": 388
       },
       {
         "level": 85,
-        "count": 303
+        "count": 312
       },
       {
         "level": 90,
-        "count": 184
+        "count": 192
       },
       {
         "level": 95,
-        "count": 44
+        "count": 46
       }
     ],
     "classCounts": [
@@ -949,7 +948,7 @@
       },
       {
         "class": "Duelist",
-        "count": 174
+        "count": 172
       },
       {
         "class": "Witch",
@@ -957,23 +956,23 @@
       },
       {
         "class": "Sorceress",
-        "count": 111
+        "count": 114
       },
       {
         "class": "Monk",
-        "count": 86
+        "count": 87
       },
       {
         "class": "Shadow",
-        "count": 52
+        "count": 49
       },
       {
         "class": "Mercenary",
-        "count": 39
+        "count": 40
       },
       {
         "class": "Huntress",
-        "count": 26
+        "count": 28
       },
       {
         "class": "Ranger",
@@ -981,7 +980,7 @@
       },
       {
         "class": "Druid",
-        "count": 20
+        "count": 18
       },
       {
         "class": "Witchb",
