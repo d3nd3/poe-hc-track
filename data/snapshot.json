@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-18T17:30:01Z",
+    "generatedAt": "2026-12-18T18:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -668,9 +668,9 @@
       "ascendancy": null,
       "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-18T17:23:33Z",
-      "lastSeenNote": "G3 6 2",
-      "currentArea": "G3 6 2",
+      "lastSeen": "2026-12-18T17:57:15Z",
+      "lastSeenNote": "G3 2 2",
+      "currentArea": "G3 2 2",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
@@ -687,7 +687,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 14. 9 deaths this league.",
-      "notes": "Alive and level 14, last seen in G3 6 2. The rival is 19 level(s) ahead.",
+      "notes": "Alive and level 14, last seen in G3 2 2. The rival is 19 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -749,7 +749,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 12",
-        "currentArea": "G3 6 2",
+        "currentArea": "G3 2 2",
         "checkpoints": [
           {
             "label": "Riverbank",
