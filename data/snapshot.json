@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-18T02:30:01Z",
+    "generatedAt": "2026-12-18T14:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -25,7 +25,7 @@
       "status": "alive",
       "class": "Warbringer",
       "ascendancy": null,
-      "level": 30,
+      "level": 33,
       "createdAt": null,
       "lastSeen": null,
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
@@ -40,19 +40,19 @@
       "build": [
         "Warbringer",
         "HC SSF",
-        "Level 30",
+        "Level 33",
         "Boneshatter"
       ],
       "characters": [
         {
           "name": "Drevazhen",
-          "level": 30,
+          "level": 33,
           "hc": true,
           "class": "Warbringer"
         },
         {
           "name": "In Builds section",
-          "level": 30,
+          "level": 33,
           "hc": false
         },
         {
@@ -94,8 +94,8 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 30 Warbringer. 16 levels ahead.",
-      "notes": "poe.ninja sheet: Level 30 Warbringer. 979 life · 21 ES · 1371 armour · 52% block · -4% / -16% / 10% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (30), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (30), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "quip": "Level 33 Warbringer. 19 levels ahead.",
+      "notes": "poe.ninja sheet: Level 33 Warbringer. 979 life · 21 ES · 1371 armour · 52% block · -4% / -16% / 10% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (33), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (33), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -668,10 +668,10 @@
       "ascendancy": null,
       "level": 14,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-18T02:29:59Z",
-      "lastSeenNote": "Act 3, area 4",
-      "currentArea": "Act 3, area 4",
-      "act": 3,
+      "lastSeen": "2026-12-18T14:28:30Z",
+      "lastSeenNote": "G2 town",
+      "currentArea": "G2 town",
+      "act": 1,
       "deaths": 9,
       "attempts": 11,
       "timeToLevelHours": 5.023,
@@ -687,7 +687,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 14. 9 deaths this league.",
-      "notes": "Alive and level 14, last seen in Act 3, area 4. The rival is 16 level(s) ahead.",
+      "notes": "Alive and level 14, last seen in G2 town. The rival is 16 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -747,22 +747,22 @@
         }
       ],
       "campaign": {
-        "act": 3,
-        "furthestArea": "Act 3, area 4",
-        "currentArea": "Act 3, area 4",
+        "act": 1,
+        "furthestArea": "Act 1, area 12",
+        "currentArea": "G2 town",
         "checkpoints": [
           {
-            "label": "Act 3",
+            "label": "Riverbank",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 1",
+            "label": "Clearfell",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 2",
+            "label": "Encampment",
             "done": true,
             "current": false
           },
@@ -774,16 +774,16 @@
           {
             "label": "Area 4",
             "done": true,
-            "current": true
-          },
-          {
-            "label": "Area 5",
-            "done": false,
             "current": false
           },
           {
-            "label": "Beyond",
-            "done": false,
+            "label": "Area 5",
+            "done": true,
+            "current": false
+          },
+          {
+            "label": "Area 6+",
+            "done": true,
             "current": false
           }
         ]
@@ -911,34 +911,30 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-18T01:00:20Z",
+    "generatedAt": "2026-12-18T14:30:18Z",
     "sampled": 1000,
     "topLevel": 99,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 79,
+    "cutoffLevel": 80,
     "medianLevel": 86,
-    "meanLevel": 86.1,
+    "meanLevel": 86.9,
     "bins": [
       {
-        "level": 75,
-        "count": 34
-      },
-      {
         "level": 80,
-        "count": 400
+        "count": 356
       },
       {
         "level": 85,
-        "count": 321
+        "count": 356
       },
       {
         "level": 90,
-        "count": 198
+        "count": 230
       },
       {
         "level": 95,
-        "count": 47
+        "count": 58
       }
     ],
     "classCounts": [
@@ -948,11 +944,11 @@
       },
       {
         "class": "Duelist",
-        "count": 173
+        "count": 174
       },
       {
         "class": "Witch",
-        "count": 140
+        "count": 135
       },
       {
         "class": "Sorceress",
@@ -960,27 +956,27 @@
       },
       {
         "class": "Monk",
-        "count": 85
+        "count": 89
       },
       {
         "class": "Shadow",
-        "count": 49
+        "count": 53
       },
       {
         "class": "Mercenary",
-        "count": 42
+        "count": 46
       },
       {
         "class": "Huntress",
-        "count": 28
-      },
-      {
-        "class": "Ranger",
         "count": 25
       },
       {
+        "class": "Ranger",
+        "count": 21
+      },
+      {
         "class": "Druid",
-        "count": 17
+        "count": 16
       },
       {
         "class": "Witchb",
