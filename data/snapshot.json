@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-19T16:30:02Z",
+    "generatedAt": "2026-12-19T17:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -93,7 +93,7 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 33 Martial. 14 levels ahead.",
+      "quip": "Level 33 Martial. 13 levels ahead.",
       "notes": "poe.ninja sheet: Level 33 Martial. 747 life · 43 ES · 493 armour · 7% / 17% / 23% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (33), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (33), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -613,16 +613,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 19,
+      "level": 20,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-19T15:58:22Z",
-      "lastSeenNote": "G2 10 1",
-      "currentArea": "G2 10 1",
+      "lastSeen": "2026-12-19T16:59:58Z",
+      "lastSeenNote": "G2 10 2",
+      "currentArea": "G2 10 2",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 31.228,
-      "levelsPerHour": 0.58,
+      "timeToLevelHours": 31.824,
+      "levelsPerHour": 0.6,
       "rank": null,
       "xp": null,
       "build": [
@@ -633,8 +633,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 19. 9 deaths this league.",
-      "notes": "Alive and level 19, last seen in G2 10 1. The rival is 14 level(s) ahead.",
+      "quip": "Level 20. 9 deaths this league.",
+      "notes": "Alive and level 20, last seen in G2 10 2. The rival is 13 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -711,12 +711,16 @@
         {
           "t": "2026-12-19T15:58:22Z",
           "level": 19
+        },
+        {
+          "t": "2026-12-19T16:59:58Z",
+          "level": 20
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 15",
-        "currentArea": "G2 10 1",
+        "currentArea": "G2 10 2",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -755,7 +759,7 @@
           }
         ]
       },
-      "wallClockHours": 71.361
+      "wallClockHours": 72.388
     }
   ],
   "graveyard": {
@@ -871,10 +875,10 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 19,
+      "level": 20,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 19."
+      "note": "Alive. Level 20."
     }
   },
   "ladder": {
