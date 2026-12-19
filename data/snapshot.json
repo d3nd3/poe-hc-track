@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-19T15:30:02Z",
+    "generatedAt": "2026-12-19T16:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -93,7 +93,7 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 33 Martial. 15 levels ahead.",
+      "quip": "Level 33 Martial. 14 levels ahead.",
       "notes": "poe.ninja sheet: Level 33 Martial. 747 life · 43 ES · 493 armour · 7% / 17% / 23% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (33), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (33), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -613,16 +613,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 18,
+      "level": 19,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-19T15:16:57Z",
-      "lastSeenNote": "Act 2, area 1",
-      "currentArea": "Act 2, area 1",
-      "act": 2,
+      "lastSeen": "2026-12-19T15:58:22Z",
+      "lastSeenNote": "G2 10 1",
+      "currentArea": "G2 10 1",
+      "act": 1,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 30.373,
-      "levelsPerHour": 0.56,
+      "timeToLevelHours": 31.228,
+      "levelsPerHour": 0.58,
       "rank": null,
       "xp": null,
       "build": [
@@ -633,8 +633,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 18. 9 deaths this league.",
-      "notes": "Alive and level 18, last seen in Act 2, area 1. The rival is 15 level(s) ahead.",
+      "quip": "Level 19. 9 deaths this league.",
+      "notes": "Alive and level 19, last seen in G2 10 1. The rival is 14 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -707,51 +707,55 @@
         {
           "t": "2026-12-19T15:07:06Z",
           "level": 18
+        },
+        {
+          "t": "2026-12-19T15:58:22Z",
+          "level": 19
         }
       ],
       "campaign": {
-        "act": 2,
-        "furthestArea": "Act 2, area 1",
-        "currentArea": "Act 2, area 1",
+        "act": 1,
+        "furthestArea": "Act 1, area 15",
+        "currentArea": "G2 10 1",
         "checkpoints": [
           {
-            "label": "Act 2",
+            "label": "Riverbank",
             "done": true,
             "current": false
           },
           {
-            "label": "Area 1",
+            "label": "Clearfell",
             "done": true,
-            "current": true
+            "current": false
           },
           {
-            "label": "Area 2",
-            "done": false,
+            "label": "Encampment",
+            "done": true,
             "current": false
           },
           {
             "label": "Area 3",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 4",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
             "label": "Area 5",
-            "done": false,
+            "done": true,
             "current": false
           },
           {
-            "label": "Beyond",
-            "done": false,
+            "label": "Area 6+",
+            "done": true,
             "current": false
           }
         ]
       },
-      "wallClockHours": 70.507
+      "wallClockHours": 71.361
     }
   ],
   "graveyard": {
@@ -867,10 +871,10 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 18,
+      "level": 19,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 18."
+      "note": "Alive. Level 19."
     }
   },
   "ladder": {
