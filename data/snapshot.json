@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-18T23:30:01Z",
+    "generatedAt": "2026-12-19T01:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -93,7 +93,7 @@
       "portrait": "assets/img/unknown.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
-      "quip": "Level 33 Martial. 19 levels ahead.",
+      "quip": "Level 33 Martial. 18 levels ahead.",
       "notes": "poe.ninja sheet: Level 33 Martial. 747 life · 43 ES · 493 armour · 7% / 17% / 23% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (33), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (33), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
@@ -613,16 +613,16 @@
       "status": "alive",
       "class": "Sorceress",
       "ascendancy": null,
-      "level": 14,
+      "level": 15,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-18T23:15:11Z",
-      "lastSeenNote": "G3 town",
-      "currentArea": "G3 town",
+      "lastSeen": "2026-12-19T00:59:53Z",
+      "lastSeenNote": "Clearfell Encampment",
+      "currentArea": "Clearfell Encampment",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 5.023,
-      "levelsPerHour": 2.59,
+      "timeToLevelHours": 26.248,
+      "levelsPerHour": 0.53,
       "rank": null,
       "xp": null,
       "build": [
@@ -633,8 +633,8 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": null,
       "danger": 46,
-      "quip": "Level 14. 9 deaths this league.",
-      "notes": "Alive and level 14, last seen in G3 town. The rival is 19 level(s) ahead.",
+      "quip": "Level 15. 9 deaths this league.",
+      "notes": "Alive and level 15, last seen in Clearfell Encampment. The rival is 18 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -691,12 +691,16 @@
         {
           "t": "2026-12-17T02:28:55Z",
           "level": 14
+        },
+        {
+          "t": "2026-12-19T00:59:47Z",
+          "level": 15
         }
       ],
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 12",
-        "currentArea": "G3 town",
+        "currentArea": "Clearfell Encampment",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -735,7 +739,7 @@
           }
         ]
       },
-      "wallClockHours": 9.871
+      "wallClockHours": 56.385
     }
   ],
   "graveyard": {
@@ -851,71 +855,71 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Sorceress",
-      "level": 14,
+      "level": 15,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 14."
+      "note": "Alive. Level 15."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-18T22:30:27Z",
+    "generatedAt": "2026-12-19T01:00:19Z",
     "sampled": 1000,
     "topLevel": 99,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 81,
+    "cutoffLevel": 82,
     "medianLevel": 87,
-    "meanLevel": 87.6,
+    "meanLevel": 87.8,
     "bins": [
       {
         "level": 80,
-        "count": 285
+        "count": 261
       },
       {
         "level": 85,
-        "count": 391
+        "count": 408
       },
       {
         "level": 90,
-        "count": 260
+        "count": 265
       },
       {
         "level": 95,
-        "count": 64
+        "count": 66
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 322
+        "count": 325
       },
       {
         "class": "Duelist",
-        "count": 176
+        "count": 175
       },
       {
         "class": "Witch",
-        "count": 139
+        "count": 141
       },
       {
         "class": "Sorceress",
-        "count": 116
+        "count": 118
       },
       {
         "class": "Monk",
-        "count": 88
+        "count": 86
       },
       {
         "class": "Shadow",
-        "count": 51
+        "count": 50
       },
       {
         "class": "Mercenary",
-        "count": 47
+        "count": 45
       },
       {
         "class": "Huntress",
-        "count": 23
+        "count": 22
       },
       {
         "class": "Ranger",
