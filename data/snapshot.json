@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-19T16:00:01Z",
+    "generatedAt": "2026-12-19T16:30:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -878,30 +878,30 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-19T14:00:30Z",
+    "generatedAt": "2026-12-19T16:30:22Z",
     "sampled": 1000,
     "topLevel": 99,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 82,
+    "cutoffLevel": 83,
     "medianLevel": 88,
-    "meanLevel": 88.4,
+    "meanLevel": 88.5,
     "bins": [
       {
         "level": 80,
-        "count": 193
+        "count": 174
       },
       {
         "level": 85,
-        "count": 435
+        "count": 447
       },
       {
         "level": 90,
-        "count": 295
+        "count": 301
       },
       {
         "level": 95,
-        "count": 77
+        "count": 78
       }
     ],
     "classCounts": [
@@ -911,15 +911,15 @@
       },
       {
         "class": "Duelist",
-        "count": 166
+        "count": 164
       },
       {
         "class": "Witch",
-        "count": 140
+        "count": 143
       },
       {
         "class": "Sorceress",
-        "count": 116
+        "count": 117
       },
       {
         "class": "Monk",
@@ -927,11 +927,11 @@
       },
       {
         "class": "Shadow",
-        "count": 48
+        "count": 47
       },
       {
         "class": "Mercenary",
-        "count": 43
+        "count": 42
       },
       {
         "class": "Huntress",
