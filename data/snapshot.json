@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-19T23:00:01Z",
+    "generatedAt": "2026-12-19T23:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -615,9 +615,9 @@
       "ascendancy": null,
       "level": 29,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-19T22:58:17Z",
-      "lastSeenNote": "G2 9 1",
-      "currentArea": "G2 9 1",
+      "lastSeen": "2026-12-19T23:26:54Z",
+      "lastSeenNote": "G2 9 2",
+      "currentArea": "G2 9 2",
       "act": 1,
       "deaths": 9,
       "attempts": 11,
@@ -634,7 +634,7 @@
       "profileUrl": null,
       "danger": 46,
       "quip": "Level 29. 9 deaths this league.",
-      "notes": "Alive and level 29, last seen in G2 9 1. The rival is 4 level(s) ahead.",
+      "notes": "Alive and level 29, last seen in G2 9 2. The rival is 4 level(s) ahead.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -756,7 +756,7 @@
       "campaign": {
         "act": 1,
         "furthestArea": "Act 1, area 15",
-        "currentArea": "G2 9 1",
+        "currentArea": "G2 9 2",
         "checkpoints": [
           {
             "label": "Riverbank",
@@ -918,30 +918,30 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-19T21:30:18Z",
+    "generatedAt": "2026-12-19T23:30:21Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 83,
+    "cutoffLevel": 84,
     "medianLevel": 88,
-    "meanLevel": 88.9,
+    "meanLevel": 89.0,
     "bins": [
       {
         "level": 80,
-        "count": 127
+        "count": 109
       },
       {
         "level": 85,
-        "count": 466
+        "count": 476
       },
       {
         "level": 90,
-        "count": 326
+        "count": 333
       },
       {
         "level": 95,
-        "count": 80
+        "count": 81
       },
       {
         "level": 100,
@@ -951,15 +951,15 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 327
+        "count": 328
       },
       {
         "class": "Duelist",
-        "count": 167
+        "count": 169
       },
       {
         "class": "Witch",
-        "count": 144
+        "count": 142
       },
       {
         "class": "Sorceress",
@@ -971,11 +971,11 @@
       },
       {
         "class": "Shadow",
-        "count": 46
+        "count": 45
       },
       {
         "class": "Mercenary",
-        "count": 42
+        "count": 43
       },
       {
         "class": "Huntress",
@@ -983,7 +983,7 @@
       },
       {
         "class": "Ranger",
-        "count": 19
+        "count": 18
       },
       {
         "class": "Druid",
