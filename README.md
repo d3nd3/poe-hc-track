@@ -7,7 +7,7 @@
 A static, GitHub Pages–friendly comparison site for two Hardcore SSF accounts in
 Path of Exile 2's **Conquerors of Wraeclast** league:
 
-- **Drevakthar / 4lfalfa#4706** — the rival. Public poe.ninja profile:
+- **4lfalfa#4706** — rival account (Drevakthar's characters). Public poe.ninja profile:
   <https://poe.ninja/poe2/profile/4lfalfa-4706>
 - **d3nd3#3053** — the local account, verified and connected on poe.ninja:
   <https://poe.ninja/poe2/profile/d3nd3-3053>. Its local run history, areas, and
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 Opening `index.html` directly with `file://` will block the `fetch()` of
 `data/snapshot.json`; use a server.
 
-## What's real, what's inferred
+## What's real
 
 | Data | Source | Status |
 | --- | --- | --- |
@@ -41,12 +41,12 @@ Opening `index.html` directly with `file://` will block the `fetch()` of
 | Both accounts' rosters, classes, stats, gem groups, equipped items, flasks, and PoB codes | public poe.ninja character models (current character fetched in full) | confirmed |
 | Local account level-ups (including ascendancy labels), areas, confirmed deaths, and graveyard | local `Client.txt` | confirmed |
 | Local account living characters in the current league | verified poe.ninja profile `d3nd3-3053` | confirmed |
-| Rival suspected deaths | rival characters sitting in SSF Conquerors, the parent league for dead HC characters | **inferred** |
-| Level-up history for the rival | not exposed by poe.ninja | unknown |
+| 4lfalfa's dead characters | characters no longer in HC SSF (sitting in SSF Conquerors) — HC characters only move there on death | confirmed by league status |
+| Level-up history for 4lfalfa | not exposed by poe.ninja | unknown |
 | All-time character count before this league | not exposed by poe.ninja | unknown |
 | Ladder snapshot | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
 
-The site deliberately does not invent the rival's level-up timeline, and it
+The site deliberately does not invent 4lfalfa's level-up timeline, and it
 treats an account's current character as poe.ninja's last-logged-in star rather
 than simply the highest-level character on the roster.
 
@@ -191,7 +191,7 @@ The updater writes `class`, `sheet`, `sheetFetchedAt`, `gear`, `gearFetchedAt`,
 scrapes without launching a browser:
 
 ```bash
-# Rival scrape (4lfalfa-4706) and verified local-profile scrape (d3nd3-3053)
+# 4lfalfa scrape (4lfalfa-4706) and verified d3nd3 scrape (d3nd3-3053)
 node scripts/scrape_ninja.mjs https://poe.ninja/poe2/profile/4lfalfa-4706 > /tmp/ninja-rival.json
 node scripts/scrape_ninja.mjs https://poe.ninja/poe2/profile/d3nd3-3053 > /tmp/ninja-taste.json
 python3 scripts/refresh_snapshot.py \
@@ -223,11 +223,11 @@ How it stores history without exploding in size:
 2. **Only on a meaningful change:** append one event row and one compact
    roster snapshot (character name, level, class, league, current flag — about
    1–2 KB). Event types are `level_up`, `ascended`, `current_changed`,
-   `character_seen`, `character_removed`, `death_suspected`,
+   `character_seen`, `character_removed`, `character_died`,
    `level_correction`, and `tracker_started`.
 3. **Never per poll:** Path of Building exports, item mods, icons, or full
    gear snapshots. The compact snapshots make level-up-triggered history cheap
-   while still letting the race graph plot future rival level-ups observed
+   while still letting the race graph plot future 4lfalfa level-ups observed
    over time.
 4. When new events exist, the Pi exports `data/progress.json` and commits/pushes
    just that file. The website reads it for the Pi tracker chip, the events
@@ -268,7 +268,7 @@ can be revoked at any time; no password is shared.
 
 Both accounts now supply their current character (`isCurrent` ★), roster,
 class, stats, gem groups, equipped items, flasks, and Path of Building code.
-The local `Client.txt` remains the source for your level-up history, areas,
+The local `Client.txt` remains the source for d3nd3's level-up history, areas,
 confirmed league deaths, and graveyard, and the two sources are merged by the
 auto-sync. When the current character changes, stale sheet/gear details from
 the previous character are cleared until the next full (game-closed) model

@@ -11,7 +11,7 @@ What is stored:
   * one snapshots row per change event — compact character roster only, no
     Path of Building codes or item text
   * one events row per meaningful change: level_up, ascended, current_changed,
-    character_seen, character_removed, death_suspected, level_correction,
+    character_seen, character_removed, character_died, level_correction,
     tracker_started
 
 This makes level-up-triggered snapshots cheap: a few hundred bytes per event
@@ -36,8 +36,8 @@ DEFAULT_EXPORT = ROOT / "data" / "progress.json"
 DEFAULT_DB = Path.home() / ".local" / "state" / "poe-hc-track" / "progress.sqlite3"
 NINJA_API = "https://poe.ninja/poe2/api/profile/characters/{slug}/3"
 DEFAULT_ACCOUNTS = {
-    "rival": {"slug": "4lfalfa-4706", "label": "Rival"},
-    "taste": {"slug": "d3nd3-3053", "label": "You"},
+    "rival": {"slug": "4lfalfa-4706", "label": "4lfalfa"},
+    "taste": {"slug": "d3nd3-3053", "label": "d3nd3"},
 }
 BASE_CLASSES = {
     "Sorceress",
@@ -443,20 +443,20 @@ def detect_events(account: str, label: str, prev: list[dict], now: list[dict], a
         )
         if replacement:
             migrated_names.add(old.get("name") or "")
-            missing_status[key] = "suspected_dead"
+            missing_status[key] = "dead"
             events.append(
                 {
                     "at": at,
                     "account": account,
-                    "type": "death_suspected",
+                    "type": "character_died",
                     "character": old.get("name"),
                     "league": old.get("league"),
                     "level": old.get("level"),
                     "previous_level": old.get("level"),
                     "class": old.get("class"),
                     "summary": (
-                        f"{old.get('name')} left HC SSF for {replacement.get('league')} — "
-                        f"suspected hardcore death (Lv {old.get('level')} {old.get('class') or 'Class unknown'})"
+                        f"{old.get('name')} is no longer in HC SSF and now sits in {replacement.get('league')} — "
+                        f"hardcore death (Lv {old.get('level')} {old.get('class') or 'Class unknown'})"
                     ),
                     "save_snapshot": True,
                 }

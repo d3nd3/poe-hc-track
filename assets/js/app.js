@@ -195,7 +195,7 @@
     console.error("Could not load snapshot.json", err);
     const fallback = `<div class="panel" style="padding:24px;color:var(--muted);font-family:var(--mono);font-size:.72rem;line-height:1.6">
       Could not load <code>data/snapshot.json</code>.<br>
-      If you opened this file directly, serve the folder over HTTP instead (Python: <code>python3 -m http.server</code>).
+      If this file was opened directly, serve the folder over HTTP instead (Python: <code>python3 -m http.server</code>).
     </div>`;
     const hero = $("#hero-stats");
     if (hero) hero.innerHTML = `<div class="hero-stat" style="grid-column:1/-1"><span class="hero-stat-value">?</span><span class="hero-stat-label">data unavailable</span></div>`;
@@ -307,7 +307,7 @@
           <span class="online-dot"></span>
           <div>
             <p class="kicker">Raspberry Pi 4 · always on</p>
-            <h3>${esc(currentTaste?.name || "Your current")} &amp; ${esc(currentRival?.name || "rival current")} under watch</h3>
+            <h3>${esc(currentTaste?.name || "d3nd3")} &amp; ${esc(currentRival?.name || "4lfalfa")} under watch</h3>
           </div>
         </div>
         <span class="build-badge is-public">${fmtNum(changes.length)} change event${changes.length === 1 ? "" : "s"} recorded</span>
@@ -337,10 +337,10 @@
           <h4>What gets saved</h4>
           <ul>
             <li><b>Every poll:</b> only the latest roster state per account in SQLite. No site write, no git commit, no growing history.</li>
-            <li><b>On a change:</b> one event plus one compact roster snapshot — triggered by a level-up, ascension, current-character switch, new roster character, or suspected death.</li>
+            <li><b>On a change:</b> one event plus one compact roster snapshot — triggered by a level-up, ascension, current-character switch, new roster character, or a character leaving HC SSF.</li>
             <li><b>Never per poll:</b> Path of Building codes, item text, or icons. The desktop PC still handles the heavy full-sheet sync when the game is closed.</li>
           </ul>
-          <p class="tracker-fine">Tracked profiles: ${Object.entries(tracker.accounts || {}).map(([key, slug]) => `${esc(key)} (${esc(slug)})`).join(" · ")}. Future rival level-ups observed by the Pi appear on the Level Race graph automatically.</p>
+          <p class="tracker-fine">Tracked profiles: ${Object.entries(tracker.accounts || {}).map(([key, slug]) => `${esc(key === "rival" ? "4lfalfa" : "d3nd3")} (${esc(slug)})`).join(" · ")}. Future 4lfalfa level-ups observed by the Pi appear on the Level Race graph automatically.</p>
         </div>
       </div>`;
   }
@@ -350,16 +350,16 @@
     const { rival, taste } = players();
     const scouted = state.data.players.filter((p) => p.level != null).length;
     const totalDeaths = state.data.players.reduce((sum, p) => sum + (p.deaths || 0), 0);
-    const rivalLabel = rival.account || "the rival";
-    const tasteLabel = taste.account || "you";
+    const rivalLabel = rival.account || "4lfalfa#4706";
+    const tasteLabel = taste.account || "d3nd3#3053";
     const deathsEl = $("#stat-deaths");
     deathsEl.textContent = totalDeaths;
-    deathsEl.title = `${graveyard.leagueDeaths} confirmed on ${tasteLabel}; ${rival.deaths} suspected on ${rivalLabel}`;
+    deathsEl.title = `${graveyard.leagueDeaths} confirmed on ${tasteLabel}; ${rival.deaths} dead on ${rivalLabel} (no longer in HC SSF)`;
     $("#stat-survivors").textContent = state.data.players.filter((p) => p.status === "alive").length;
     $("#stat-gap").textContent = taste.level != null ? ladder.topLevel - taste.level : "—";
     $("#stat-scouted").textContent = `${scouted} / ${state.data.players.length}`;
     const footnote = $("#hero-footnote");
-    if (footnote) footnote.textContent = `${graveyard.leagueDeaths} confirmed deaths on ${tasteLabel} · ${rival.deaths} suspected on ${rivalLabel} · current characters shown`;
+    if (footnote) footnote.textContent = `${graveyard.leagueDeaths} confirmed deaths on ${tasteLabel} · ${rival.deaths} dead on ${rivalLabel} (out of HC SSF) · current characters shown`;
 
     const rivalCard = $("#score-rival");
     const tasteCard = $("#score-taste");
@@ -373,8 +373,8 @@
         gap.textContent = diff === 0
           ? "Level"
           : diff > 0
-            ? `Rival +${diff}`
-            : `You +${Math.abs(diff)}`;
+            ? `4lfalfa +${diff}`
+            : `d3nd3 +${Math.abs(diff)}`;
       } else {
         gap.textContent = "—";
       }
@@ -394,7 +394,7 @@
 
     return `
       <div class="score-person-head">
-        <span class="score-role">${p.id === "drevakthar" ? "Rival" : "You"}${p.account ? ` · ${esc(p.account)}` : ""}</span>
+        <span class="score-role">${esc(p.account || (p.id === "drevakthar" ? "4lfalfa#4706" : "d3nd3#3053"))}</span>
         <span class="score-person-tags">
           ${p.current ? '<span class="current-pill" title="Last logged-in character on poe.ninja">★ Current</span>' : ""}
           <span class="status-pill ${statusClass(p.status)}">${statusLabel(p.status)}</span>
@@ -564,7 +564,7 @@
     const grid = $("#roster-grid");
     if (!grid) return;
     const { rival, taste } = players();
-    grid.innerHTML = rosterPanelMarkup(rival, "The rival") + rosterPanelMarkup(taste, "You");
+    grid.innerHTML = rosterPanelMarkup(rival, "4lfalfa") + rosterPanelMarkup(taste, "d3nd3");
     const note = $("#roster-note");
     if (note) {
       note.textContent = "Current = the character each account last logged into on poe.ninja (the ★ row). It is the default everywhere on this page; dead characters stay in the ledger.";
@@ -576,7 +576,7 @@
     const alive = chars.filter((c) => c.status === "alive").length;
     const dead = chars.filter((c) => c.status !== "alive").length;
     const account = p.account || p.owner || role;
-    const deathLabel = p.id === "drevakthar" ? "suspected deaths" : "confirmed deaths";
+    const deathLabel = p.id === "drevakthar" ? "dead characters" : "confirmed deaths";
     const cards = chars.length
       ? chars.map(rosterCardMarkup).join("")
       : `<div class="skill-side-empty"><p>No roster indexed yet.</p></div>`;
@@ -612,12 +612,14 @@
     if (isCurrent) {
       badge = `<span class="roster-badge is-current">★ Current · last login</span>`;
     } else if (isDead) {
-      badge = `<span class="roster-badge is-dead">${c.confirmed ? "Deceased" : "SSF · suspected death"}</span>`;
+      badge = `<span class="roster-badge is-dead">${c.confirmed ? "Deceased" : "Out of HC SSF"}</span>`;
     } else {
       badge = `<span class="roster-badge is-alive">HC SSF · alive</span>`;
     }
     const meta = isDead
-      ? `${c.area ? `Died in ${esc(c.area)}` : "SSF Conquerors ledger"} · ${c.confirmed ? "confirmed in Client.txt" : "inferred from HC→SSF"}`
+      ? (c.diedAt
+          ? `Died in ${esc(c.area)} · confirmed in Client.txt`
+          : "No longer in HC SSF · SSF Conquerors")
       : isCurrent
         ? "Last logged-in · shown across the site"
         : "Indexed in HC SSF · not current";
@@ -661,8 +663,8 @@
 
     const rivalHead = $("#tape-rival-head");
     const tasteHead = $("#tape-you-head");
-    if (rivalHead) rivalHead.textContent = `Rival · ${rival.name}`;
-    if (tasteHead) tasteHead.textContent = `You · ${taste.name}`;
+    if (rivalHead) rivalHead.textContent = `4lfalfa · ${rival.name}`;
+    if (tasteHead) tasteHead.textContent = `d3nd3 · ${taste.name}`;
 
     const gearLabel = (p) => p.gear
       ? `${p.gear.items?.length || 0} items · ${p.gear.flasks?.length || 0} flasks`
@@ -702,7 +704,7 @@
 
     const footnote = $("#tape-footnote");
     if (footnote) {
-      footnote.innerHTML = `<b>*</b> ${esc(rival.account || "The rival account")} has ${rival.deaths ?? "—"} suspected deaths: those characters sit in SSF Conquerors, where hardcore characters go when they die. ${esc(taste.account || "Your account")} has ${graveyard.leagueDeaths} confirmed deaths across ${graveyard.leagueAttempts} league attempts in Client.txt.`;
+      footnote.innerHTML = `<b>*</b> ${esc(rival.account || "4lfalfa#4706")} has ${rival.deaths ?? "—"} dead characters: they are no longer in HC SSF and now sit in SSF Conquerors, where dead hardcore characters go. ${esc(taste.account || "d3nd3#3053")} has ${graveyard.leagueDeaths} confirmed deaths across ${graveyard.leagueAttempts} league attempts in Client.txt.`;
     }
 
     const note = $("#tape-note");
@@ -782,7 +784,7 @@
             <img src="${esc(p.portrait)}" alt="" width="64" height="64" loading="lazy">
           </div>
           <div class="build-id">
-            <p class="build-eyebrow">${isRival ? "The rival" : "You"} · current${p.current ? " · ★" : ""}</p>
+            <p class="build-eyebrow">${isRival ? "4lfalfa" : "d3nd3"} · current${p.current ? " · ★" : ""}</p>
             <h3>${esc(p.name)}</h3>
             <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
           </div>
@@ -833,11 +835,11 @@
 
     grid.innerHTML = `
       <div class="skill-side">
-        <h4 class="skill-side-title">Rival · ${esc(rival.name)} <span>Level ${rival.level ?? "?"} ${esc(rival.class || "")} · ★ current</span></h4>
+        <h4 class="skill-side-title">4lfalfa · ${esc(rival.name)} <span>Level ${rival.level ?? "?"} ${esc(rival.class || "")} · ★ current</span></h4>
         ${groupCards(rival)}
       </div>
       <div class="skill-side">
-        <h4 class="skill-side-title">You · ${esc(taste.name)} <span>Level ${taste.level ?? "?"} ${esc(taste.class || "")} · ★ current</span></h4>
+        <h4 class="skill-side-title">d3nd3 · ${esc(taste.name)} <span>Level ${taste.level ?? "?"} ${esc(taste.class || "")} · ★ current</span></h4>
         ${groupCards(taste)}
       </div>`;
   }
@@ -860,7 +862,7 @@
         <article class="gear-panel gear-empty-panel">
           <div class="gear-empty-head">
             <div>
-              <p class="kicker">${p.id === "drevakthar" ? "The rival · current" : "You · current"}</p>
+              <p class="kicker">${p.id === "drevakthar" ? "4lfalfa · current" : "d3nd3 · current"}</p>
               <h3>${esc(p.name)}</h3>
               <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
             </div>
@@ -877,7 +879,7 @@
       <article class="gear-panel">
         <div class="gear-panel-head">
           <div>
-            <p class="kicker">${p.id === "drevakthar" ? "The rival's current kit" : "Your current character's kit"} · ★</p>
+            <p class="kicker">${p.id === "drevakthar" ? "4lfalfa's current kit" : "d3nd3's current kit"} · ★</p>
             <h3>${esc(p.name)}</h3>
             <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}${p.account ? ` · ${esc(p.account)}` : ""}</p>
           </div>
@@ -1011,7 +1013,7 @@
     const lead = taste.level != null && rival.level != null ? taste.level - rival.level : null;
     const leadLabel = lead == null ? "—" : lead === 0 ? "Tied" : lead > 0 ? `+${lead}` : `${lead}`;
     const leadSub = lead == null
-      ? "rival level unknown"
+      ? "4lfalfa level unknown"
       : lead === 0
         ? `tied with ${rival.name} (L${rival.level})`
         : lead > 0
@@ -1132,7 +1134,7 @@
     svg.innerHTML = "";
     const title = el("title", { id: "race-chart-title" }, "Level progression and fallen attempts over league time");
     const desc = el("desc", { id: "race-chart-desc" },
-      `${taste.name} climbed from level 1 to level ${currentLevel ?? "?"} over league time. ${graveyard.leagueDeaths} earlier league characters died. ${rival.name} is currently level ${rival.level ?? "?"} according to poe.ninja; the rival's level-up history is not public, so the rival level is a horizontal reference line, not a timeline.`);
+      `${taste.name} climbed from level 1 to level ${currentLevel ?? "?"} over league time. ${graveyard.leagueDeaths} earlier league characters died. ${rival.name} is currently level ${rival.level ?? "?"} according to poe.ninja; 4lfalfa's level-up history is not public, so the level is a horizontal reference line, not a timeline.`);
     svg.append(title, desc);
 
     const defs = el("defs");
@@ -1196,12 +1198,12 @@
     }, "SNAPSHOT"));
     plot.append(el("line", { x1: plotRight, y1: levelTop, x2: plotRight, y2: laneBottom + 5, class: "now-line" }));
 
-    // Rival current-level reference line (not a timeline).
+    // 4lfalfa current-level reference line (not a timeline).
     if (rival.level != null) {
       const ry = y(rival.level);
       plot.append(el("line", { x1: plotLeft, y1: ry, x2: plotRight, y2: ry, class: "rival-ref-line" }));
     }
-    // Rival levels observed over time by the Pi progress tracker.
+    // 4lfalfa levels observed over time by the Pi progress tracker.
     if (rivalTracked.length >= 2) {
       const rpts = rivalTracked.map((p) => ({ ...p, x: x(p.t), y: y(p.level) }));
       const d = rpts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
@@ -1286,7 +1288,7 @@
     if (yYou != null) {
       const labelY = clampLabel(youLabelY);
       plot.append(el("line", { x1: nowX + 4, y1: yYou, x2: nowX + 11, y2: labelY, class: "right-leader is-you" }));
-      plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: "right-label is-you" }, `You · L${currentLevel}`));
+      plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: "right-label is-you" }, `d3nd3 · L${currentLevel}`));
       plot.append(el("text", { x: nowX + 16, y: labelY + 11, class: "right-sub" }, taste.name));
     }
     if (yRival != null) {
@@ -1296,7 +1298,7 @@
         class: "rival-diamond"
       }));
       plot.append(el("line", { x1: nowX + 7, y1: yRival, x2: nowX + 11, y2: labelY, class: "right-leader is-rival" }));
-      plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: "right-label is-rival" }, `Rival · L${rival.level}`));
+      plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: "right-label is-rival" }, `4lfalfa · L${rival.level}`));
       plot.append(el("text", { x: nowX + 16, y: labelY + 11, class: "right-sub" }, `${rival.name} · ${rival.class || "?"}`));
     }
 
@@ -1383,7 +1385,7 @@
     // Callout and highlight tiles.
     const callout = $("#chart-callout");
     if (callout) {
-      callout.innerHTML = `<strong>How to read:</strong> the blue line is <b>${esc(taste.name)}</b>'s logged level climb (L1 → L${currentLevel ?? "?"}). The gold dotted line is <b>${esc(rival.name)}</b>'s current level (L${rival.level ?? "?"}) from poe.ninja — a reference line, since the rival's level-up history is not public. Below the plot, red bars are your fallen league attempts and the blue bar is the current run.`;
+      callout.innerHTML = `<strong>How to read:</strong> the blue line is <b>${esc(taste.name)}</b>'s logged level climb (L1 → L${currentLevel ?? "?"}). The gold dotted line is <b>${esc(rival.name)}</b>'s current level (L${rival.level ?? "?"}) from poe.ninja — a reference line, since 4lfalfa's level-up history is not public. Below the plot, red bars are d3nd3's fallen league attempts and the blue bar is the current run.`;
     }
     const highlights = $("#race-highlights");
     if (highlights) {
@@ -1439,18 +1441,16 @@
     const leadLine = lead == null
       ? "the level race is still being counted"
       : lead > 0
-        ? `you lead the level race by ${lead} level${lead === 1 ? "" : "s"}`
+        ? `d3nd3 leads the level race by ${lead} level${lead === 1 ? "" : "s"}`
         : lead < 0
-          ? `the rival leads the level race by ${-lead} level${-lead === 1 ? "" : "s"}`
+          ? `4lfalfa leads the level race by ${-lead} level${-lead === 1 ? "" : "s"}`
           : "the level race is dead even";
 
     // Rivalry banter banner.
     const verdict = $("#casualty-verdict");
     if (verdict) {
       const rivalBetterSurvival = rivalSurvival > meSurvival;
-      const yourName = taste.account || "you";
-      const yourVerb = taste.account ? "has" : "have";
-      const banter = `${rival.account || "The rival"} has ${rivalDeaths} suspected corpse${rivalDeaths === 1 ? "" : "s"} and a ${fmtPct(rivalSurvival)} survival rate; ${yourName} ${yourVerb} donated ${meDeaths} confirmed corpse${meDeaths === 1 ? "" : "s"} (${fmtPct(meSurvival)} survival). ${rivalBetterSurvival ? "The rival is winning the staying-alive contest" : "You are winning the staying-alive contest"} — but ${leadLine}.`;
+      const banter = `4lfalfa#4706 has ${rivalDeaths} dead character${rivalDeaths === 1 ? "" : "s"} and a ${fmtPct(rivalSurvival)} survival rate across ${rivalTracked} tracked characters; d3nd3#3053 has donated ${meDeaths} confirmed corpse${meDeaths === 1 ? "" : "s"} across ${meAttempts} attempts (${fmtPct(meSurvival)} survival). ${rivalBetterSurvival ? "4lfalfa is winning the staying-alive contest" : "d3nd3 is winning the staying-alive contest"} — but ${leadLine}.`;
       verdict.innerHTML = `
         <span class="verdict-icon"><svg><use href="#i-skull"></use></svg></span>
         <div>
@@ -1474,11 +1474,11 @@
       summary.innerHTML = `
         <article class="casualty-player is-you">
           <div class="casualty-player-head">
-            <span class="score-role">You · ${esc(taste.account || "local account")}</span>
+            <span class="score-role">${esc(taste.account || "d3nd3#3053")}</span>
             <span class="current-pill">★ ${esc(taste.name)} · L${taste.level ?? "?"}</span>
           </div>
           <h3><span class="casualty-big is-blood">${meDeaths}</span> confirmed deaths</h3>
-          <p class="casualty-player-sub">${esc(taste.class || "Unknown")} is the one still standing · ${fmtAgo(taste.lastSeen || graveyard.current?.createdAt)} last seen</p>
+          <p class="casualty-player-sub">${esc(taste.class || "Unknown")} is d3nd3's current character · last seen ${fmtAgo(taste.lastSeen || graveyard.current?.createdAt)}</p>
           <div class="casualty-stats">
             <div><strong>${meAttempts}</strong><span>attempts</span></div>
             <div><strong>${fmtPct(meSurvival)}</strong><span>survival</span></div>
@@ -1490,19 +1490,19 @@
         </article>
         <article class="casualty-player is-rival">
           <div class="casualty-player-head">
-            <span class="score-role">Rival · ${esc(rival.account || "rival account")}</span>
+            <span class="score-role">${esc(rival.account || "4lfalfa#4706")}</span>
             <span class="current-pill">★ ${esc(rival.name)} · L${rival.level ?? "?"}</span>
           </div>
-          <h3><span class="casualty-big is-gold">${rivalDeaths}</span> suspected deaths</h3>
-          <p class="casualty-player-sub">${esc(rival.class || "Unknown")} is the current rival character · ${rivalAlive} still in HC SSF</p>
+          <h3><span class="casualty-big is-gold">${rivalDeaths}</span> dead characters</h3>
+          <p class="casualty-player-sub">${esc(rival.class || "Unknown")} is 4lfalfa's current character · ${rivalAlive} still in HC SSF</p>
           <div class="casualty-stats">
             <div><strong>${rivalTracked}</strong><span>characters tracked</span></div>
             <div><strong>${fmtPct(rivalSurvival)}</strong><span>survival</span></div>
-            <div><strong>${rivalDeaths}</strong><span>in SSF Conquerors</span></div>
+            <div><strong>${rivalDeaths}</strong><span>no longer in HC SSF</span></div>
             <div><strong>L${rival.level ?? "?"}</strong><span>current level</span></div>
           </div>
           ${meter(rivalSurvival, `${fmtPct(rivalSurvival)} survival · ${rivalTracked - rivalDeaths} still in HC SSF`)}
-          <p class="casualty-quip">Suspected deaths sit in <b>SSF Conquerors</b>, where hardcore characters go when they die. Cause of death: not exposed by poe.ninja.</p>
+          <p class="casualty-quip">4lfalfa's dead characters are no longer in <b>HC SSF</b>; they now sit in SSF Conquerors, which only happens when a hardcore character dies. Cause of death: not exposed by poe.ninja.</p>
         </article>`;
     }
 
@@ -1532,7 +1532,7 @@
               <div class="grave-life"><strong>${fmtMinutes(g.lifespanMinutes)}</strong><span>lifespan</span></div>
               <div class="grave-when"><strong>${fmtUTC(g.diedAt)} UTC</strong><span>${esc(fmtAgo(g.diedAt))}</span></div>
             </div>
-            <div class="grave-life-bar" title="${share}% of your longest fallen run"><span style="width:${share}%"></span></div>
+            <div class="grave-life-bar" title="${share}% of d3nd3's longest fallen run"><span style="width:${share}%"></span></div>
             <p class="grave-area">Fell in <b>${esc(g.area)}</b></p>
             <p class="grave-cause">${esc(cause)}</p>
           </article>`;
@@ -1546,7 +1546,7 @@
     const allTime = $("#graveyard-alltime");
     if (allTime) allTime.textContent = graveyard.allTimeNote;
 
-    // Rival's suspected ledger.
+    // 4lfalfa's dead characters (confirmed by no longer being in HC SSF).
     const rivalEl = $("#rival-grave");
     if (rivalEl) {
       const characters = rival.characters || [];
@@ -1566,14 +1566,14 @@
           <article class="grave-card rival-card" style="--class-accent:${accent}">
             <div class="grave-top">
               <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
-              <span class="grave-tag is-suspected">Suspected</span>
+              <span class="grave-tag">Deceased</span>
               <span class="grave-level">Lv ${c.level ?? "?"}</span>
             </div>
             <h3 class="grave-name">${esc(c.name)}</h3>
             <p class="grave-meta">${esc(c.class || "Class not fetched")} · Level ${c.level ?? "?"}</p>
             <div class="grave-rival-fact"><span>League</span><strong>SSF Conquerors</strong></div>
-            <p class="grave-area">No longer in HC SSF — sitting in <b>SSF Conquerors</b>.</p>
-            <p class="grave-cause">Inferred hardcore death: the parent league is where dead HC characters land.</p>
+            <p class="grave-area">No longer in HC SSF — now sitting in <b>SSF Conquerors</b>.</p>
+            <p class="grave-cause">Death confirmed by league status: hardcore characters move to SSF Conquerors only when they die.</p>
           </article>`;
       }).join("");
 
@@ -1581,8 +1581,8 @@
         <div class="rival-grave-head">
           <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
           <div>
-            <p class="kicker">The rival's ledger</p>
-            <h3 id="rival-grave-title">${esc(rival.account || "Rival")} · suspected deaths</h3>
+            <p class="kicker">4lfalfa's fallen ledger</p>
+            <h3 id="rival-grave-title">${esc(rival.account || "4lfalfa#4706")} · dead characters</h3>
           </div>
           ${profileLink}
         </div>
@@ -1590,15 +1590,15 @@
           <div class="rival-grave-summary">
             <div class="rival-grave-grid">
               <div><strong>${rivalTracked}</strong><span>characters tracked</span></div>
-              <div><strong>${rivalDeaths}</strong><span>suspected deaths</span></div>
+              <div><strong>${rivalDeaths}</strong><span>dead characters</span></div>
               <div><strong>${fmtPct(rivalSurvival)}</strong><span>survival rate</span></div>
               <div><strong>L${rival.level ?? "?"}</strong><span>current level</span></div>
             </div>
             <p class="rival-grave-note">${hcLine}</p>
-            <p class="rival-grave-fine">League-cycle view only. The rival's all-time character count before this league is not exposed by poe.ninja; dead HC characters migrate to SSF Conquerors, which is why these deaths are inferred rather than confirmed.</p>
+            <p class="rival-grave-fine">League-cycle view only. 4lfalfa's characters outside HC SSF are confirmed dead: hardcore characters migrate to SSF Conquerors on death. The all-time character count before this league is not exposed by poe.ninja.</p>
           </div>
           <div class="rival-dead-grid">
-            ${deadCards || `<div class="skill-side-empty"><p>No suspected deaths — suspiciously tidy.</p></div>`}
+            ${deadCards || `<div class="skill-side-empty"><p>No dead characters — suspiciously tidy.</p></div>`}
           </div>
         </div>`;
     }
@@ -1633,7 +1633,7 @@
           <div><p class="kicker">Still breathing</p><h3>Still standing</h3></div>
           <p class="standing-note">The last-logged-in character on each account is highlighted in gold; everyone else is waiting on the bench.</p>
         </div>
-        <div class="standing-grid">${standingSide(rival, "The rival")}${standingSide(taste, "You")}</div>`;
+        <div class="standing-grid">${standingSide(rival, "4lfalfa")}${standingSide(taste, "d3nd3")}</div>`;
     }
   }
 
@@ -1649,7 +1649,7 @@
     $("#ladder-top").textContent = `Lv ${ladder.topLevel}`;
     $("#ladder-top-sub").textContent = `${ladder.topName} · ${ladder.topClass}`;
     $("#ladder-cutoff").textContent = `Lv ${ladder.cutoffLevel}`;
-    $("#ladder-cutoff-sub").textContent = you != null ? `${ladder.cutoffLevel - you} levels above you` : "—";
+    $("#ladder-cutoff-sub").textContent = you != null ? `${ladder.cutoffLevel - you} levels above d3nd3` : "—";
     $("#ladder-median").textContent = `Lv ${ladder.medianLevel}`;
     $("#ladder-median-sub").textContent = "half the visible ladder is here or higher";
     $("#ladder-you").textContent = you != null ? `Lv ${you}` : "—";
@@ -1679,7 +1679,7 @@
       const youLevel = you != null ? `, level ${you}` : "";
       const belowCutoff = you != null ? ladder.cutoffLevel - you : "—";
       const belowLeader = you != null ? ladder.topLevel - you : "—";
-      copy.innerHTML = `The visible ladder starts at <strong>level ${ladder.cutoffLevel}</strong>. Your current character <strong>${esc(taste.name)}</strong> (${youClass}${youLevel}) is <strong>${belowCutoff} levels below the cutoff</strong> and <strong>${belowLeader} below the leader</strong> (level ${ladder.topLevel}).`;
+      copy.innerHTML = `The visible ladder starts at <strong>level ${ladder.cutoffLevel}</strong>. d3nd3's current character <strong>${esc(taste.name)}</strong> (${youClass}${youLevel}) is <strong>${belowCutoff} levels below the cutoff</strong> and <strong>${belowLeader} below the leader</strong> (level ${ladder.topLevel}).`;
     }
 
     const classBars = $("#class-bars");

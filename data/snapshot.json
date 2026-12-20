@@ -4,10 +4,10 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T11:30:01Z",
+    "generatedAt": "2026-12-20T11:46:03Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
-    "tagline": "HC SSF tracker for Drevakthar and d3nd3.",
+    "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
     "subtitle": "Current characters, deaths, builds, skill groups, and equipment for two Hardcore SSF accounts.",
     "sourceNote": "Current characters for both accounts — including class, stats, skill groups, equipped items, and the last-logged-in character flag — come from their public poe.ninja profiles (4lfalfa-4706 and d3nd3-3053). The local Client.txt supplies the d3nd3 account's level history, areas, confirmed league deaths, and graveyard. Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
     "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, cookies, or tracking.",
@@ -130,7 +130,7 @@
           "updated": "2026-12-16T08:57:48.432038Z",
           "eligibility": "belowCutoff",
           "status": "dead",
-          "confirmed": false,
+          "confirmed": true,
           "skills": [
             "Raise Shield",
             "Rolling Slam",
@@ -150,7 +150,7 @@
           "updated": null,
           "eligibility": "belowCutoff",
           "status": "dead",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "name": "Drevakhor",
@@ -163,7 +163,7 @@
           "updated": null,
           "eligibility": "belowCutoff",
           "status": "dead",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "name": "Drevokhan",
@@ -176,14 +176,14 @@
           "updated": null,
           "eligibility": "belowCutoff",
           "status": "dead",
-          "confirmed": false
+          "confirmed": true
         }
       ],
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 50,
       "quip": "Level 27 Monk. 7 levels behind.",
-      "notes": "Current character (last logged in): Level 27 Monk. 702 life · 181 ES · 281 mana · 171 armour · 37% / -19% / -40% / 0% resists. Roster of 8 indexed characters: 4 in HC SSF (Vaelthakir (27), Drevazhen (33), Drevakhai (2), Drevakthar (30)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — suspected hardcore deaths.",
+      "notes": "Current character (last logged in): Level 27 Monk. 702 life · 181 ES · 281 mana · 171 armour · 37% / -19% / -40% / 0% resists. Roster of 8 indexed characters: 4 in HC SSF (Vaelthakir (27), Drevazhen (33), Drevakhai (2), Drevakthar (30)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
       "history": [],
       "campaign": null,
       "sheet": {

@@ -4049,7 +4049,7 @@ p { margin: 0; }
 .tracker-event.type-level_up { border-left-color: var(--alive-bright); }
 .tracker-event.type-ascended { border-left-color: var(--gold-bright); }
 .tracker-event.type-current_changed { border-left-color: var(--chart-taste); }
-.tracker-event.type-death_suspected { border-left-color: var(--blood-bright); }
+.tracker-event.type-character_died { border-left-color: var(--blood-bright); }
 .tracker-event.type-tracker_started { border-left-color: var(--gold-dim); }
 .tracker-event-top {
   display: flex;

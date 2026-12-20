@@ -821,6 +821,12 @@ def apply_rival_profile(
     rival["build"] = build
 
     entries = [_roster_entry(item) for item in characters]
+    for entry in entries:
+        if not entry.get("hc"):
+            # Being outside HC SSF is proof of death: hardcore characters move
+            # to the parent SSF league only when they die.
+            entry["status"] = "dead"
+            entry["confirmed"] = True
     _mark_selected_current(entries, selected)
     entries.sort(key=_roster_sort_key)
     rival["characters"] = entries
@@ -838,7 +844,7 @@ def apply_rival_profile(
         notes += f" {sheet_line}."
     notes += (
         f" Roster of {len(characters)} indexed characters: {len(hc)} in HC SSF ({alive_names}); "
-        f"{len(dead)} in SSF Conquerors ({dead_names}) — suspected hardcore deaths."
+        f"{len(dead)} in SSF Conquerors ({dead_names}) — no longer in HC SSF, so confirmed dead."
     )
     rival["notes"] = notes
     taste_level = next(
@@ -850,7 +856,7 @@ def apply_rival_profile(
     if verbose:
         print(
             f"Rival: {rival['name']} level {rival['level']} {rival.get('class', '')} "
-            f"(current) · {rival['deaths']} suspected deaths / {rival['attempts']} characters"
+            f"(current) · {rival['deaths']} dead / {rival['attempts']} characters"
         )
     return old != rival
 
@@ -912,6 +918,7 @@ def apply_taste_profile(
         entry = _roster_entry(item)
         if not item.get("hc"):
             entry["status"] = "dead"
+            entry["confirmed"] = True
         entries.append(entry)
     _mark_selected_current(entries, selected)
 
@@ -1193,7 +1200,7 @@ def main() -> int:
         changed = True
 
     desired_meta = {
-        "tagline": "HC SSF tracker for Drevakthar and d3nd3.",
+        "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
         "subtitle": "Current characters, deaths, builds, skill groups, and equipment for two Hardcore SSF accounts.",
         "sourceNote": (
             "Current characters for both accounts — including class, stats, skill groups, equipped items, "
