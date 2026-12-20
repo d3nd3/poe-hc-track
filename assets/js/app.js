@@ -900,10 +900,131 @@
      Equipped inventory
   --------------------------------------------------------------- */
 
+  let gearPinnedTrigger = null;
+  let gearActiveTrigger = null;
+
+  const normalizeRarity = (rarity) =>
+    String(rarity || "normal").toLowerCase().replace(/[^a-z]/g, "") || "normal";
+
+  function buildInventoryLayout(items, flasks) {
+    const slotMap = {
+      Helm: "helmet",
+      Amulet: "amulet",
+      BodyArmour: "body",
+      Weapon: "weapon1",
+      Weapon2: "weapon2",
+      Gloves: "gloves",
+      Belt: "belt",
+      Ring: "ring1",
+      Ring2: "ring2",
+      Boots: "boots"
+    };
+    const slots = {};
+    const extras = [];
+    (items || []).forEach((item, index) => {
+      const entry = { item, kind: "item", index };
+      let key = slotMap[item.slotKey] || null;
+      if (item.slotKey === "Offhand") {
+        key = !slots.weapon2 ? "weapon2" : !slots.weapon1 ? "weapon1" : null;
+      }
+      if (key && !slots[key]) slots[key] = entry;
+      else extras.push(entry);
+    });
+
+    const flaskSlots = { life: null, mana: null, charms: [] };
+    (flasks || []).forEach((item, index) => {
+      const entry = { item, kind: "flask", index };
+      const haystack = `${item.slot || ""} ${item.base || ""} ${item.name || ""}`;
+      if (/life flask/i.test(haystack) && !flaskSlots.life) flaskSlots.life = entry;
+      else if (/mana flask/i.test(haystack) && !flaskSlots.mana) flaskSlots.mana = entry;
+      else if (/charm/i.test(haystack)) flaskSlots.charms.push(entry);
+      else extras.push(entry);
+    });
+
+    return { slots, flaskSlots, extras };
+  }
+
+  function invSlotMarkup(entry, playerId, label, extraClass = "") {
+    if (!entry) {
+      return `
+        <div class="inv-slot is-empty ${esc(extraClass)}" aria-label="${esc(label)} slot: empty">
+          <span class="inv-slot-label">${esc(label)}</span>
+          <span class="inv-empty-mark" aria-hidden="true">Empty</span>
+        </div>`;
+    }
+    const { item, kind, index } = entry;
+    const rarity = normalizeRarity(item.rarity);
+    return `
+      <button type="button"
+        class="inv-item inv-slot rarity-${rarity} ${esc(extraClass)}"
+        data-gear-player="${esc(playerId)}"
+        data-gear-kind="${kind}"
+        data-gear-index="${index}"
+        data-gear-slot="${esc(label)}"
+        aria-label="${esc(label)}: ${esc(item.name)} — ${esc(item.rarity || "Normal")}. Click for item details.">
+        <span class="inv-slot-label">${esc(label)}</span>
+        ${item.ilvl != null ? `<span class="inv-slot-ilvl">${esc(item.ilvl)}</span>` : ""}
+        <span class="inv-slot-art">
+          <img src="${esc(item.icon || "")}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        </span>
+        <span class="inv-slot-name">${esc(item.name)}</span>
+      </button>`;
+  }
+
+  function invCharmsMarkup(charms, playerId) {
+    const items = charms.length
+      ? charms.map((entry) => {
+          const rarity = normalizeRarity(entry.item.rarity);
+          return `
+            <button type="button"
+              class="inv-item inv-charm rarity-${rarity}"
+              data-gear-player="${esc(playerId)}"
+              data-gear-kind="flask"
+              data-gear-index="${entry.index}"
+              data-gear-slot="Charm"
+              aria-label="Charm: ${esc(entry.item.name)} — ${esc(entry.item.rarity || "Normal")}. Click for item details.">
+              <img src="${esc(entry.item.icon || "")}" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>`;
+        }).join("")
+      : `<span class="inv-empty-mark" aria-hidden="true">Empty</span>`;
+    return `
+      <div class="inv-slot inv-charms ${charms.length ? "" : "is-empty"}">
+        <span class="inv-slot-label">Charms</span>
+        <div class="inv-charm-row">${items}</div>
+      </div>`;
+  }
+
+  function gearTooltipMarkup(item, isFlask, slotLabel) {
+    const rarity = normalizeRarity(item.rarity);
+    const mods = [
+      ...(item.implicit || []).map((mod) => ({ mod, kind: "is-implicit" })),
+      ...(item.mods || []).map((mod) => ({ mod, kind: "" })),
+      ...(item.runes || []).map((mod) => ({ mod, kind: "is-rune" }))
+    ];
+    const properties = item.properties || [];
+    return `
+      <div class="inv-tip-card rarity-${rarity}">
+        <div class="inv-tip-head">
+          <span class="inv-tip-kind">${esc(item.rarity || "Normal")} · ${esc(slotLabel || item.slot || (isFlask ? "Flask" : "Item"))}</span>
+          <h4>${esc(item.name)}</h4>
+          <p class="inv-tip-base">${esc(item.base || "")}</p>
+        </div>
+        ${properties.length || item.ilvl != null ? `
+          <div class="inv-tip-props">
+            ${properties.map((prop) => `<span>${esc(prop)}</span>`).join("")}
+            ${item.ilvl != null ? `<span>Item level ${esc(item.ilvl)}</span>` : ""}
+          </div>` : ""}
+        ${mods.length ? `<div class="inv-tip-sep"></div><ul class="inv-tip-mods">${mods.map(({ mod, kind }) => `<li class="${kind}">${esc(mod)}</li>`).join("")}</ul>` : ""}
+        ${!mods.length && !properties.length ? `<p class="inv-tip-none">No modifiers recorded.</p>` : ""}
+      </div>`;
+  }
+
   function renderGear() {
     const grid = $("#gear-grid");
     if (!grid) return;
     const { rival, taste } = players();
+    gearPinnedTrigger = null;
+    gearActiveTrigger = null;
     grid.innerHTML = gearPanelMarkup(rival) + gearPanelMarkup(taste);
   }
 
@@ -926,9 +1047,20 @@
 
     const items = gear.items || [];
     const flasks = gear.flasks || [];
+    const { slots, flaskSlots, extras } = buildInventoryLayout(items, flasks);
+    const slot = (key, label, extraClass = "") =>
+      invSlotMarkup(slots[key] || null, p.id, label, extraClass);
+    const extrasMarkup = extras.length
+      ? `<div class="inv-extras">
+          <span class="inv-slot-label">Other equipped</span>
+          <div class="inv-extra-row">
+            ${extras.map((entry) => invSlotMarkup(entry, p.id, entry.item.slot || "Item", "inv-slot-extra")).join("")}
+          </div>
+        </div>`
+      : "";
 
     return `
-      <article class="gear-panel">
+      <article class="gear-panel inv-panel">
         <div class="gear-panel-head">
           <div>
             <p class="kicker">${p.id === "drevakthar" ? "4lfalfa's current kit" : "d3nd3's current kit"} · ★</p>
@@ -937,12 +1069,33 @@
           </div>
           <span class="build-badge is-public">${items.length} items · ${flasks.length} flasks</span>
         </div>
-        <div class="gear-items">
-          ${items.map((item) => gearItemMarkup(item, false)).join("")}
+        <div class="inv-stage">
+          <div class="inv-body" aria-hidden="true">
+            <svg viewBox="0 0 180 360" class="inv-body-silhouette">
+              <circle cx="90" cy="48" r="27" />
+              <path d="M90 78c-27 0-47 16-54 43l-14 53c-2 9 3 17 12 18 8 1 15-4 17-12l8-27 3 39-8 68c-2 11 4 17 12 17 8 0 12-5 13-14l7-57h8l7 57c1 9 5 14 13 14 8 0 14-6 12-17l-8-68 3-39 8 27c2 8 9 13 17 12 9-1 14-9 12-18l-14-53c-7-27-27-43-54-43Z" />
+            </svg>
+            <img class="inv-body-portrait" src="${esc(p.portrait)}" alt="">
+          </div>
+          <div class="inv-board" role="group" aria-label="${esc(p.name)} equipped inventory">
+            ${slot("weapon1", "Weapon 1", "inv-slot-weapon1")}
+            ${slot("helmet", "Helmet", "inv-slot-helmet")}
+            ${slot("weapon2", "Weapon 2", "inv-slot-weapon2")}
+            ${slot("ring1", "Ring 1", "inv-slot-ring1")}
+            ${slot("body", "Body Armour", "inv-slot-body")}
+            ${slot("amulet", "Amulet", "inv-slot-amulet")}
+            ${slot("gloves", "Gloves", "inv-slot-gloves")}
+            ${slot("belt", "Belt", "inv-slot-belt")}
+            ${slot("ring2", "Ring 2", "inv-slot-ring2")}
+            ${slot("boots", "Boots", "inv-slot-boots")}
+            ${invSlotMarkup(flaskSlots.life, p.id, "Life Flask", "inv-slot-life")}
+            ${invCharmsMarkup(flaskSlots.charms, p.id)}
+            ${invSlotMarkup(flaskSlots.mana, p.id, "Mana Flask", "inv-slot-mana")}
+          </div>
+          ${extrasMarkup}
         </div>
-        <div class="gear-flask-row">
-          ${flasks.map((item) => gearItemMarkup(item, true)).join("")}
-        </div>
+        <p class="inv-hint">Hover, focus, or tap an equipped slot to inspect it — layout mirrors the Path of Exile 2 character screen, with the helmet, body armour, belt, and flasks down the centre.</p>
+        <div class="inv-tooltip" role="tooltip" hidden></div>
         <div class="gear-footer">
           <span>Model updated ${fmtUTC(gear.updatedAt)} UTC</span>
           <div class="gear-actions">
@@ -953,54 +1106,69 @@
       </article>`;
   }
 
-  function gearItemMarkup(item, isFlask) {
-    const rarity = (item.rarity || "normal").toLowerCase().replace(/[^a-z]/g, "");
-    const slot = item.slot === "Weapon2" ? "Weapon Swap" : item.slot;
-    const mods = [
-      ...(item.implicit || []).map((mod) => ({ mod, kind: "is-implicit" })),
-      ...(item.mods || []).map((mod) => ({ mod, kind: "" })),
-      ...(item.runes || []).map((mod) => ({ mod, kind: "is-rune" }))
-    ];
-
-    return `
-      <article class="gear-item rarity-${rarity} ${isFlask ? "is-flask" : ""}">
-        <div class="gear-item-icon">
-          <img src="${esc(item.icon || "")}" alt="" loading="lazy" referrerpolicy="no-referrer">
-        </div>
-        <div class="gear-item-body">
-          <div class="gear-item-top">
-            <span class="gear-slot">${esc(slot)}</span>
-            ${item.ilvl != null ? `<span class="gear-ilvl">ilvl ${item.ilvl}</span>` : ""}
-          </div>
-          <h4>${esc(item.name)}</h4>
-          <p class="gear-base">${esc(item.base)}</p>
-          ${(item.properties || []).length ? `<p class="gear-props">${item.properties.map((prop) => `<span>${esc(prop)}</span>`).join("")}</p>` : ""}
-          ${mods.length ? `<ul class="gear-mods">${mods.map(({ mod, kind }) => `<li class="${kind}">${esc(mod)}</li>`).join("")}</ul>` : ""}
-        </div>
-      </article>`;
+  function gearLookupItem(trigger) {
+    const player = getPlayer(trigger.dataset.gearPlayer);
+    const kind = trigger.dataset.gearKind;
+    const index = Number(trigger.dataset.gearIndex);
+    const list = kind === "flask" ? player?.gear?.flasks : player?.gear?.items;
+    const item = Array.isArray(list) ? list[index] : null;
+    return item ? { item, kind, slotLabel: trigger.dataset.gearSlot || item.slot || "Item" } : null;
   }
 
-  function gearPlaceholderMarkup(p) {
-    const slots = ["Helmet", "Amulet", "Body Armour", "Weapon", "Offhand", "Gloves", "Belt", "Ring 1", "Ring 2", "Boots", "Life Flask", "Mana Flask", "Charm"];
-    return `
-      <article class="gear-panel gear-empty-panel">
-        <div class="gear-empty-head">
-          <div class="build-portrait">
-            <img src="${esc(p.portrait)}" alt="" width="56" height="56" loading="lazy">
-          </div>
-          <div>
-            <p class="kicker">Current character</p>
-            <h3>${esc(p.name)}</h3>
-            <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
-          </div>
-          <span class="build-badge is-local">No public sheet fetched</span>
-        </div>
-        <p class="gear-empty-copy">No public character model has been fetched for this current character yet. The client log records levels, areas, and deaths, not gear; the next full poe.ninja sync fills this panel.</p>
-        <div class="gear-empty-slots">
-          ${slots.map((slot) => `<span><b>${esc(slot)}</b><i>?</i></span>`).join("")}
-        </div>
-        ${p.profileUrl ? `<a class="btn btn-ghost is-small" href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer">Open poe.ninja profile</a>` : ""}
-      </article>`;
+  function hideGearTooltip() {
+    $$(".gear-panel .inv-tooltip").forEach((tip) => {
+      tip.hidden = true;
+      tip.classList.remove("is-pinned");
+    });
+    $$(".inv-item.is-active").forEach((el) => el.classList.remove("is-active"));
+    gearActiveTrigger = null;
+  }
+
+  function showGearTooltip(trigger, pinned = false) {
+    const found = gearLookupItem(trigger);
+    const panel = trigger.closest(".gear-panel");
+    const tooltip = panel?.querySelector(".inv-tooltip");
+    if (!found || !panel || !tooltip) return;
+
+    $$(".gear-panel .inv-tooltip").forEach((tip) => {
+      if (tip !== tooltip) {
+        tip.hidden = true;
+        tip.classList.remove("is-pinned");
+      }
+    });
+    $$(".inv-item.is-active").forEach((el) => {
+      if (el !== trigger) el.classList.remove("is-active");
+    });
+    trigger.classList.add("is-active");
+    tooltip.innerHTML = gearTooltipMarkup(found.item, found.kind === "flask", found.slotLabel);
+    tooltip.hidden = false;
+    tooltip.classList.toggle("is-pinned", pinned);
+    gearActiveTrigger = trigger;
+
+    if (window.matchMedia("(min-width: 901px)").matches) {
+      const stage = panel.querySelector(".inv-stage");
+      if (stage) {
+        const panelRect = panel.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        const slotRect = trigger.getBoundingClientRect();
+        const tipW = tooltip.offsetWidth || 264;
+        const tipH = tooltip.offsetHeight || 220;
+        const stageLeft = stageRect.left - panelRect.left;
+        const stageTop = stageRect.top - panelRect.top;
+        const onLeftHalf = slotRect.left + slotRect.width / 2 < stageRect.left + stageRect.width / 2;
+        let left = onLeftHalf
+          ? slotRect.right - panelRect.left + 12
+          : slotRect.left - panelRect.left - tipW - 12;
+        left = Math.max(stageLeft + 4, Math.min(stageLeft + stageRect.width - tipW - 4, left));
+        let top = slotRect.top - panelRect.top - 4;
+        top = Math.max(stageTop + 4, Math.min(stageTop + Math.max(0, stageRect.height - tipH) + 4, top));
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      }
+    } else {
+      tooltip.style.left = "";
+      tooltip.style.top = "";
+    }
   }
 
   function setupGearControls() {
@@ -1029,6 +1197,65 @@
       window.setTimeout(() => {
         button.textContent = original;
       }, 2400);
+    });
+
+    const triggerFrom = (target) => target?.closest?.("[data-gear-kind]");
+
+    document.addEventListener("mouseover", (event) => {
+      const trigger = triggerFrom(event.target);
+      if (!trigger || trigger.contains(event.relatedTarget)) return;
+      showGearTooltip(trigger, gearPinnedTrigger === trigger);
+    });
+
+    document.addEventListener("mouseout", (event) => {
+      const trigger = triggerFrom(event.target);
+      if (!trigger || trigger.contains(event.relatedTarget)) return;
+      if (gearPinnedTrigger === trigger) return;
+      if (gearPinnedTrigger) {
+        showGearTooltip(gearPinnedTrigger, true);
+        return;
+      }
+      if (gearActiveTrigger === trigger) hideGearTooltip();
+    });
+
+    document.addEventListener("focusin", (event) => {
+      const trigger = triggerFrom(event.target);
+      if (trigger) showGearTooltip(trigger, gearPinnedTrigger === trigger);
+    });
+
+    document.addEventListener("focusout", (event) => {
+      const trigger = triggerFrom(event.target);
+      if (!trigger || gearPinnedTrigger === trigger) return;
+      if (gearActiveTrigger === trigger) {
+        if (gearPinnedTrigger) showGearTooltip(gearPinnedTrigger, true);
+        else hideGearTooltip();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      const trigger = triggerFrom(event.target);
+      if (!trigger) {
+        if (event.target.closest?.(".inv-tooltip")) return;
+        if (gearPinnedTrigger) {
+          gearPinnedTrigger = null;
+          hideGearTooltip();
+        }
+        return;
+      }
+      if (gearPinnedTrigger === trigger) {
+        gearPinnedTrigger = null;
+        hideGearTooltip();
+        return;
+      }
+      gearPinnedTrigger = trigger;
+      showGearTooltip(trigger, true);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!gearPinnedTrigger && !gearActiveTrigger) return;
+      gearPinnedTrigger = null;
+      hideGearTooltip();
     });
   }
 
@@ -2305,7 +2532,20 @@
       if (tab) activateTab(tab, false, false);
     });
 
-    activateTab(tabFromHash(location.hash) || "overview", false, false);
+    const initialTab = tabFromHash(location.hash);
+    activateTab(initialTab || "overview", false, false);
+    if (initialTab) {
+      const jumpTop = () => {
+        const root = document.documentElement;
+        const previous = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = previous;
+      };
+      jumpTop();
+      requestAnimationFrame(jumpTop);
+      window.addEventListener("load", jumpTop, { once: true });
+    }
   }
 
   /* ---------------------------------------------------------------

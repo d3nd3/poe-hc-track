@@ -153,7 +153,7 @@ const compactGear = (model) => {
     Ring2: 9,
     Boots: 10
   };
-  const flaskLabels = { 0: "Life Flask", 1: "Mana Flask", 2: "Charm" };
+  const flaskLabels = { 0: "Life Flask", 1: "Mana Flask", 2: "Charm", 3: "Charm" };
 
   const items = (model.items || []).map((entry) => {
     const item = entry.itemData || {};

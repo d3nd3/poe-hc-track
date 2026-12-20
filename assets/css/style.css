@@ -2171,3 +2171,412 @@ html[data-theme="dusk"] .theme-icon.is-moon { display: none; }
   body { background: #fff; color: #111; }
   .panel, .score-person, .build-card, .oracle-card, .join-card, .race-stat { box-shadow: none; }
 }
+
+/* ------------------------------------------------------------------
+   Equipment screen — paper-doll layout around the body
+   Layout reference: Path of Exile 2 character/inventory screen
+   (helmet → body armour → belt down the centre, weapons in the tall
+   side slots, ring/amulet/gloves/boots at the sides, flasks at bottom).
+------------------------------------------------------------------ */
+
+.gear-panel { position: relative; }
+
+.inv-stage {
+  position: relative;
+  max-width: 620px;
+  margin: 16px auto 0;
+  padding: 14px 12px 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 58% 54% at 50% 42%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 68%),
+    var(--surface-2);
+}
+
+.inv-body {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.inv-body-silhouette {
+  width: min(46%, 240px);
+  height: 90%;
+  fill: color-mix(in srgb, var(--ink) 4%, transparent);
+  stroke: color-mix(in srgb, var(--ink) 11%, transparent);
+  stroke-width: 1.4;
+}
+
+.inv-body-portrait {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(28%, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.07;
+  filter: grayscale(1);
+  transform: translate(-50%, -50%);
+}
+
+.inv-board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 1.15fr);
+  grid-template-rows: 94px 74px 74px 104px 92px;
+  grid-template-areas:
+    "weapon1 . helmet . weapon2"
+    "weapon1 . body amulet weapon2"
+    "weapon1 ring1 body ring2 weapon2"
+    ". gloves belt boots ."
+    ". life charms mana .";
+  gap: 10px;
+  align-items: stretch;
+}
+
+.inv-slot-weapon1 { grid-area: weapon1; }
+.inv-slot-helmet { grid-area: helmet; }
+.inv-slot-weapon2 { grid-area: weapon2; }
+.inv-slot-ring1 { grid-area: ring1; }
+.inv-slot-body { grid-area: body; }
+.inv-slot-amulet { grid-area: amulet; }
+.inv-slot-gloves { grid-area: gloves; }
+.inv-slot-belt { grid-area: belt; }
+.inv-slot-ring2 { grid-area: ring2; }
+.inv-slot-boots { grid-area: boots; }
+.inv-slot-life { grid-area: life; }
+.inv-charms { grid-area: charms; }
+.inv-slot-mana { grid-area: mana; }
+
+.inv-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 17px 5px 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 62%, transparent), var(--surface));
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: center;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface) 75%, transparent), 0 1px 2px rgba(33, 48, 46, 0.05);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease, background 0.16s ease;
+}
+
+.inv-item { cursor: pointer; }
+.inv-item:hover,
+.inv-item:focus-visible,
+.inv-item.is-active {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--rarity-color, var(--accent)) 68%, var(--line));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rarity-color, var(--accent)) 20%, transparent), 0 6px 16px rgba(33, 48, 46, 0.1);
+}
+.inv-item.is-active {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rarity-color, var(--accent)) 42%, transparent), 0 8px 20px rgba(33, 48, 46, 0.12);
+}
+.inv-item:focus-visible { outline-offset: 2px; }
+
+.inv-slot.rarity-normal,
+.inv-charm.rarity-normal,
+.inv-tip-card.rarity-normal { --rarity-color: var(--rarity-normal); }
+.inv-slot.rarity-magic,
+.inv-charm.rarity-magic,
+.inv-tip-card.rarity-magic { --rarity-color: var(--rarity-magic); }
+.inv-slot.rarity-rare,
+.inv-charm.rarity-rare,
+.inv-tip-card.rarity-rare { --rarity-color: var(--rarity-rare); }
+.inv-slot.rarity-unique,
+.inv-charm.rarity-unique,
+.inv-tip-card.rarity-unique { --rarity-color: var(--rarity-unique); }
+
+.inv-slot:not(.is-empty) {
+  border-color: color-mix(in srgb, var(--rarity-color, var(--line-strong)) 48%, var(--line));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rarity-color, var(--accent)) 9%, var(--surface)) 0%, var(--surface) 78%);
+}
+
+.inv-slot.is-empty {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 34%, transparent);
+  color: var(--faint);
+}
+
+.inv-slot-label {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  z-index: 2;
+  max-width: calc(100% - 26px);
+  overflow: hidden;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.inv-slot:not(.is-empty) .inv-slot-label { color: color-mix(in srgb, var(--rarity-color, var(--faint)) 72%, var(--faint)); }
+
+.inv-slot-ilvl {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  z-index: 2;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  line-height: 1.2;
+}
+
+.inv-slot-art {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 2px 2px 0;
+}
+
+.inv-slot-art img {
+  display: block;
+  max-width: 88%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(20, 28, 26, 0.2));
+}
+
+.inv-slot-name {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: var(--rarity-color, var(--ink-soft));
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.18;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inv-slot-ring1 .inv-slot-name,
+.inv-slot-ring2 .inv-slot-name,
+.inv-slot-amulet .inv-slot-name,
+.inv-slot-life .inv-slot-name,
+.inv-slot-mana .inv-slot-name { display: none; }
+.inv-slot-ring1 .inv-slot-ilvl,
+.inv-slot-ring2 .inv-slot-ilvl,
+.inv-slot-amulet .inv-slot-ilvl,
+.inv-slot-life .inv-slot-ilvl,
+.inv-slot-mana .inv-slot-ilvl { display: none; }
+.inv-slot-ring1 .inv-slot-label,
+.inv-slot-ring2 .inv-slot-label,
+.inv-slot-amulet .inv-slot-label,
+.inv-slot-life .inv-slot-label,
+.inv-slot-mana .inv-slot-label { max-width: calc(100% - 10px); }
+.inv-slot-ring1 .inv-slot-art,
+.inv-slot-ring2 .inv-slot-art,
+.inv-slot-amulet .inv-slot-art { padding: 12px 4px 4px; }
+.inv-slot-ring1 .inv-slot-art img,
+.inv-slot-ring2 .inv-slot-art img,
+.inv-slot-amulet .inv-slot-art img { max-width: 62%; max-height: 82%; }
+
+.inv-slot-belt { height: 82px; align-self: center; }
+.inv-slot-helmet .inv-slot-art img { max-width: 64%; }
+.inv-slot-body .inv-slot-art img { max-width: 82%; }
+
+.inv-slot-life .inv-slot-art,
+.inv-slot-mana .inv-slot-art { padding: 15px 4px 5px; }
+.inv-slot-life .inv-slot-art img,
+.inv-slot-mana .inv-slot-art img { max-width: 78%; max-height: 92%; }
+
+.inv-empty-mark {
+  color: var(--faint);
+  font-size: 0.64rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.inv-charms {
+  justify-content: center;
+  padding: 17px 6px 6px;
+  cursor: default;
+}
+.inv-charms.is-empty { border-style: dashed; border-color: var(--line-strong); background: color-mix(in srgb, var(--surface) 34%, transparent); }
+
+.inv-charm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 0;
+}
+
+.inv-charm {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--rarity-color, var(--line-strong)) 55%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rarity-color, var(--accent)) 10%, var(--surface));
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.inv-charm:hover,
+.inv-charm:focus-visible,
+.inv-charm.is-active {
+  transform: translateY(-1px);
+  border-color: var(--rarity-color, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rarity-color, var(--accent)) 25%, transparent);
+}
+.inv-charm img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.inv-extras { position: relative; z-index: 1; margin-top: 10px; }
+.inv-extra-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.inv-slot-extra { width: 92px; height: 86px; flex: 0 0 auto; }
+
+.inv-hint {
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: var(--faint);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.inv-tooltip {
+  position: absolute;
+  z-index: 30;
+  width: 264px;
+  max-height: 430px;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+}
+.inv-tooltip[hidden] { display: none; }
+.inv-tooltip.is-pinned { pointer-events: auto; }
+
+.inv-tip-card {
+  --rarity-color: var(--rarity-normal);
+  padding: 13px 15px 14px;
+  border-top: 4px solid var(--rarity-color);
+  border-radius: 11px 11px 10px 10px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rarity-color) 9%, var(--surface)) 0%, var(--surface) 110px);
+}
+.inv-tip-head h4 {
+  margin: 3px 0 2px;
+  color: var(--rarity-color);
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.inv-tip-kind {
+  color: var(--rarity-color);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.inv-tip-base { color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+.inv-tip-props {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+.inv-tip-sep { height: 1px; margin: 10px 0; background: var(--line-soft); }
+.inv-tip-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.inv-tip-mods li::before { content: "· "; color: var(--faint); }
+.inv-tip-mods li.is-implicit { color: var(--rarity-magic); }
+.inv-tip-mods li.is-rune { color: var(--accent-strong); }
+.inv-tip-none { margin-top: 8px; color: var(--faint); font-size: 0.78rem; font-style: italic; }
+
+@media (max-width: 900px) {
+  .inv-tooltip {
+    position: static;
+    width: 100%;
+    max-width: 620px;
+    max-height: none;
+    margin: 12px auto 0;
+    overflow: visible;
+    pointer-events: auto;
+    box-shadow: var(--shadow-card);
+  }
+  .inv-tip-card { border-radius: 10px; }
+}
+
+@media (max-width: 620px) {
+  .inv-stage { padding: 10px 8px 12px; }
+  .inv-board {
+    grid-template-rows: 68px 54px 54px 78px 70px;
+    gap: 6px;
+  }
+  .inv-slot { padding: 14px 3px 4px; border-radius: 8px; }
+  .inv-slot-label { top: 4px; left: 4px; max-width: calc(100% - 8px); font-size: 0.47rem; letter-spacing: 0.015em; }
+  .inv-slot-ilvl { display: none; }
+  .inv-slot-name { display: none; }
+  .inv-slot-ring1 .inv-slot-art,
+  .inv-slot-ring2 .inv-slot-art,
+  .inv-slot-amulet .inv-slot-art,
+  .inv-slot-life .inv-slot-art,
+  .inv-slot-mana .inv-slot-art { padding: 9px 2px 2px; }
+  .inv-slot-art { padding-top: 10px; }
+  .inv-slot-art img { max-width: 92%; max-height: 100%; }
+  .inv-slot-ring1 .inv-slot-art img,
+  .inv-slot-ring2 .inv-slot-art img,
+  .inv-slot-amulet .inv-slot-art img { max-width: 72%; }
+  .inv-slot-belt { height: 58px; }
+  .inv-charms { padding: 14px 3px 4px; }
+  .inv-charm-row { gap: 4px; }
+  .inv-charm { width: 27px; height: 27px; padding: 3px; border-radius: 6px; }
+  .inv-empty-mark { font-size: 0.55rem; }
+  .inv-hint { font-size: 0.72rem; }
+  .inv-slot-extra { width: 74px; height: 68px; }
+  .inv-tip-card { padding: 11px 12px 12px; }
+  .inv-tip-head h4 { font-size: 0.96rem; }
+  .inv-tip-props, .inv-tip-mods, .inv-tip-base, .inv-tip-none { font-size: 0.76rem; }
+  .inv-body-silhouette { width: 58%; }
+}
