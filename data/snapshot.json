@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T12:00:01Z",
+    "generatedAt": "2026-12-20T12:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -309,7 +309,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-20T10:50:21.185Z",
+      "sheetFetchedAt": "2026-12-20T10:30:30.963Z",
       "gear": {
         "updatedAt": "2026-12-20T10:50:11.998002Z",
         "items": [
@@ -387,6 +387,31 @@
               "Bonded: +20 to maximum Mana"
             ],
             "sockets": 1
+          },
+          {
+            "slot": "Weapon Swap",
+            "slotKey": "Weapon2",
+            "name": "Tranquil Talons",
+            "base": "Frenzied Talisman",
+            "rarity": "Rare",
+            "ilvl": 23,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvRnJlbnppZWRUYWxpc21hbiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/d520e0ed80/FrenziedTalisman.png",
+            "properties": [
+              "Physical Damage: 39-68",
+              "Lightning Damage: 1-25",
+              "Critical Hit Chance: 8.00%",
+              "Attacks per Second: 1.30"
+            ],
+            "mods": [
+              "34% increased Physical Damage",
+              "Adds 3 to 7 Physical Damage",
+              "Adds 1 to 25 Lightning Damage",
+              "+47 to Accuracy Rating",
+              "+9 to Intelligence"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
           },
           {
             "slot": "Gloves",
@@ -494,31 +519,6 @@
               "+7 to Intelligence",
               "+10% to Lightning Resistance",
               "2.4 Life Regeneration per second"
-            ],
-            "implicit": [],
-            "runes": [],
-            "sockets": 0
-          },
-          {
-            "slot": "Weapon2",
-            "slotKey": "Weapon2",
-            "name": "Tranquil Talons",
-            "base": "Frenzied Talisman",
-            "rarity": "Rare",
-            "ilvl": 23,
-            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvRnJlbnppZWRUYWxpc21hbiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/d520e0ed80/FrenziedTalisman.png",
-            "properties": [
-              "Physical Damage: 39-68",
-              "Lightning Damage: 1-25",
-              "Critical Hit Chance: 8.00%",
-              "Attacks per Second: 1.30"
-            ],
-            "mods": [
-              "34% increased Physical Damage",
-              "Adds 3 to 7 Physical Damage",
-              "Adds 1 to 25 Lightning Damage",
-              "+47 to Accuracy Rating",
-              "+9 to Intelligence"
             ],
             "implicit": [],
             "runes": [],
@@ -971,7 +971,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-20T10:47:21.231Z",
+      "sheetFetchedAt": "2026-12-20T10:30:59.394Z",
       "gear": {
         "updatedAt": "2026-12-20T10:47:01.758888Z",
         "items": [
@@ -1074,6 +1074,22 @@
               "Bonded: 30% increased Immobilisation Buildup"
             ],
             "sockets": 2
+          },
+          {
+            "slot": "Weapon Swap",
+            "slotKey": "Weapon2",
+            "name": "Azure Chiming Staff",
+            "base": "Chiming Staff",
+            "rarity": "Magic",
+            "ilvl": 31,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvQmFzZXR5cGVzL1N0YWZmMDYiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7df6587cac/Staff06.png",
+            "properties": [],
+            "mods": [
+              "+68 to maximum Mana"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
           },
           {
             "slot": "Gloves",
@@ -1189,22 +1205,6 @@
               "Bonded: +20 to maximum Mana"
             ],
             "sockets": 1
-          },
-          {
-            "slot": "Weapon2",
-            "slotKey": "Weapon2",
-            "name": "Azure Chiming Staff",
-            "base": "Chiming Staff",
-            "rarity": "Magic",
-            "ilvl": 31,
-            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvQmFzZXR5cGVzL1N0YWZmMDYiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7df6587cac/Staff06.png",
-            "properties": [],
-            "mods": [
-              "+68 to maximum Mana"
-            ],
-            "implicit": [],
-            "runes": [],
-            "sockets": 0
           }
         ],
         "flasks": [
