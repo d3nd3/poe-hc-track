@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Wraeclast Deathwatch — HC SSF Conquerors of Wraeclast</title>
   <meta name="description" content="A HC SSF tracker for two Path of Exile 2 accounts in the Conquerors of Wraeclast league: current characters, deaths, builds, skill groups, and equipped items.">
-  <meta name="theme-color" content="#0b0907">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0907'/%3E%3Cpath d='M18 14h28v5H18zm4 5h20l-4 10 6 8v13H20V37l6-8z' fill='%23c9a227'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%230b0907'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23234b4a'/%3E%3Cpath d='M18 14h28v5H18zm4 5h20l-4 10 6 8v13H20V37l6-8z' fill='%23f3efe6'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23234b4a'/%3E%3C/svg%3E">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("wd-theme") === "dusk" ? "dusk" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220-4">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page-noise" aria-hidden="true"></div>
-  <div class="page-glow" aria-hidden="true"></div>
 
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
     <symbol id="i-skull" viewBox="0 0 24 24">
@@ -37,6 +42,12 @@
     <symbol id="i-link" viewBox="0 0 24 24">
       <path d="M10.6 13.4a4 4 0 0 0 5.6 0l2.8-2.8a4 4 0 0 0-5.6-5.6L11.8 6.6l1.4 1.4L14.8 6.4A2 2 0 0 1 17.6 9.2l-2.8 2.8a2 2 0 0 1-2.8-2.8l-1.4-1.4-1.4 1.4a4 4 0 0 0 1.4 4.2Zm2.8-2.8a4 4 0 0 0-5.6 0l-2.8 2.8a4 4 0 0 0 5.6 5.6l1.6-1.6-1.4-1.4-1.6 1.6a2 2 0 0 1-2.8-2.8l2.8-2.8a2 2 0 0 1 2.8 2.8l1.4 1.4 1.4-1.4a4 4 0 0 0-1.4-4.2Z"/>
     </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11 2h2v3h-2V2Zm0 17h2v3h-2v-3ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM4.9 4.9h2.8v1.4H6.3v1.4H4.9V4.9Zm11.4 12.8h1.4v1.4h-1.4V19h-1.4v-1.4h1.4Zm2.8-12.8v2.8h-1.4V6.3h-1.4V4.9h2.8ZM6.3 17.7v1.4H4.9v-1.4h1.4Zm0 0h1.4v1.4H6.3v-1.4Z"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8ZM11.6 5.8a10.4 10.4 0 0 0 6.6 6.6 6.5 6.5 0 1 1-6.6-6.6Z"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -49,6 +60,11 @@
         </span>
       </a>
       <div class="header-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="theme-icon is-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="theme-icon is-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <span class="theme-toggle-label">Dusk</span>
+        </button>
         <span class="league-day" id="league-day">League day —</span>
         <span class="snapshot-chip" title="Static snapshot. The site updates when new data is pushed.">
           <span class="snapshot-dot" aria-hidden="true"></span>
@@ -83,7 +99,7 @@
     <button type="button" class="tab-button is-active" data-tab="overview" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
     <button type="button" class="tab-button" data-tab="builds" id="tab-builds" role="tab" aria-selected="false" aria-controls="panel-builds">Skills &amp; Build</button>
     <button type="button" class="tab-button" data-tab="gear" id="tab-gear" role="tab" aria-selected="false" aria-controls="panel-gear">Gear</button>
-    <button type="button" class="tab-button" data-tab="race" id="tab-race" role="tab" aria-selected="false" aria-controls="panel-race">Race</button>
+    <button type="button" class="tab-button" data-tab="race" id="tab-race" role="tab" aria-selected="false" aria-controls="panel-race">Race Graphs</button>
     <button type="button" class="tab-button" data-tab="history" id="tab-history" role="tab" aria-selected="false" aria-controls="panel-history">Casualties</button>
     <button type="button" class="tab-button" data-tab="ladder" id="tab-ladder" role="tab" aria-selected="false" aria-controls="panel-ladder">Ladder</button>
     <button type="button" class="tab-button" data-tab="data" id="tab-data" role="tab" aria-selected="false" aria-controls="panel-data">Data</button>
@@ -173,9 +189,21 @@
       <div class="section-head">
         <div>
           <p class="kicker">Progression &amp; pace</p>
-          <h2 id="race-title">The Level Race</h2>
+          <h2 id="race-title">Race Graphs</h2>
         </div>
-        <p class="section-note">d3nd3's current run in full: level climb against 4lfalfa's current level, plus every fallen attempt on one shared league-day timeline. Hover any point or bar for details.</p>
+        <p class="section-note">Pick any character from either account to plot their climb. Compare against the other account's current character, and see every d3nd3 attempt on one shared league-day timeline. Hover any point or bar for details.</p>
+      </div>
+      <div class="race-picker panel">
+        <div class="race-picker-field">
+          <label for="race-character-select">Character on graph</label>
+          <div class="select-shell">
+            <select id="race-character-select" aria-describedby="race-picker-meta">
+              <option>Loading characters…</option>
+            </select>
+            <svg class="select-chevron" aria-hidden="true" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5l5-5"/></svg>
+          </div>
+        </div>
+        <p class="race-picker-meta" id="race-picker-meta">Loading character histories…</p>
       </div>
       <div class="race-summary" id="race-summary" aria-label="Race summary"></div>
       <div class="panel chart-panel race-panel">
@@ -187,7 +215,7 @@
           <div class="chart-stage" id="chart-stage">
             <svg id="race-chart" viewBox="0 0 1000 575" role="img" aria-labelledby="race-chart-title race-chart-desc">
               <title id="race-chart-title">Level progression over league time</title>
-              <desc id="race-chart-desc">Level progression for d3nd3's current character alongside d3nd3's fallen league attempts, with 4lfalfa's current level shown as a reference line.</desc>
+              <desc id="race-chart-desc">Level progression for the selected character, with the other account's current character as a reference, alongside d3nd3's league attempts.</desc>
             </svg>
             <div class="chart-tooltip" id="chart-tooltip" hidden></div>
           </div>
@@ -409,6 +437,6 @@
     <div class="noscript">This tracker needs JavaScript. The raw data is in <code>data/snapshot.json</code>.</div>
   </noscript>
 
-  <script src="assets/js/app.js?v=20261220-4" defer></script>
+  <script src="assets/js/app.js?v=20261220-5" defer></script>
 </body>
 </html>

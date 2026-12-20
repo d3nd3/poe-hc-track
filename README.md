@@ -17,8 +17,12 @@ Each side defaults to the account's **current character** — poe.ninja's
 `isCurrent` ★ row, i.e. the character last logged into — ahead of higher-level
 bench characters. The site compares current character level, deaths, attempts,
 current area, builds, gem groups, and equipment, and keeps a full roster and
-casualty ledger in horizontal tabs. It is a fan project, not affiliated with
-Grinding Gear Games.
+casualty ledger in horizontal tabs. The **Race Graphs** tab lets you pick any
+d3nd3 league run (from full Client.txt level histories) or any 4lfalfa roster
+character (from Pi observations) and compare it against the other account's
+current character. The default look is a soft warm-paper “Daylight” theme with
+a calm “Dusk” dark toggle in the header. It is a fan project, not affiliated
+with Grinding Gear Games.
 
 ## Run it locally
 
@@ -227,11 +231,11 @@ How it stores history without exploding in size:
    `level_correction`, and `tracker_started`.
 3. **Never per poll:** Path of Building exports, item mods, icons, or full
    gear snapshots. The compact snapshots make level-up-triggered history cheap
-   while still letting the race graph plot future 4lfalfa level-ups observed
+   while still letting Race Graphs plot future 4lfalfa level-ups observed
    over time.
 4. When new events exist, the Pi exports `data/progress.json` and commits/pushes
    just that file. The website reads it for the Pi tracker chip, the events
-   feed in the Data tab, and future tracked points on the race graph.
+   feed in the Data tab, and future tracked points on Race Graphs.
 
 Manual run on the Pi:
 

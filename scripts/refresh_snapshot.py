@@ -427,6 +427,28 @@ def update_local(
             print("Could not identify a current local character.")
         return False
 
+    # Full Client.txt level histories for every league attempt on the local
+    # account. The Race Graphs selector can then replay any past run (including
+    # the level 42 Titan bench character) without another browser scrape.
+    histories = {}
+    for character in characters:
+        if not character.get("league_attempt"):
+            continue
+        levels = [{"t": iso_z(character["created_at"]), "level": 1}]
+        levels.extend(
+            {"t": iso_z(item["at"]), "level": int(item["level"])}
+            for item in character["levels"]
+        )
+        histories[character["name"]] = {
+            "createdAt": iso_z(character["created_at"]),
+            "diedAt": iso_z(character["death_at"]) if character["death_at"] else None,
+            "classes": character.get("class") or "Unknown",
+            "levels": levels,
+            "lastLevel": character["last_level"],
+            "status": "dead" if character["death_at"] else "alive",
+        }
+    taste["histories"] = histories
+
     changed = False
     old_player = {key: taste.get(key) for key in ("name", "level", "status", "createdAt", "lastSeen")}
 
