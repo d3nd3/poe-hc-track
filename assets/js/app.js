@@ -315,7 +315,7 @@
       <div class="tracker-stats">
         <div><strong>${fmtUTC(tracker.startedAt)} UTC</strong><span>tracking since</span></div>
         <div><strong>${tracker.pollIntervalMinutes || 5}m</strong><span>poll interval</span></div>
-        <div><strong>${fmtNum(tracker.pollCount || 0)}</strong><span>polls logged</span></div>
+        <div><strong>${Object.keys(tracker.accounts || {}).length}</strong><span>profiles watched</span></div>
         <div><strong>${fmtNum(tracker.eventCount ?? events.length)}</strong><span>events total</span></div>
         <div><strong>${fmtNum(tracker.snapshotCount || 0)}</strong><span>compact snapshots</span></div>
       </div>
