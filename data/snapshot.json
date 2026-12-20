@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T12:34:11Z",
+    "generatedAt": "2026-12-20T13:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -276,7 +276,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-20T10:30:30.963Z",
+      "sheetFetchedAt": "2026-12-20T11:00:25.376Z",
       "gear": {
         "updatedAt": "2026-12-20T10:50:11.998002Z",
         "items": [
@@ -938,7 +938,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-20T10:30:59.394Z",
+      "sheetFetchedAt": "2026-12-20T11:01:09.862Z",
       "gear": {
         "updatedAt": "2026-12-20T10:47:01.758888Z",
         "items": [
@@ -1239,7 +1239,7 @@
             "sockets": 0
           },
           {
-            "slot": "Flask",
+            "slot": "Charm",
             "name": "Soaked Topaz Charm of the Verdant",
             "base": "Topaz Charm",
             "rarity": "Magic",
@@ -2299,7 +2299,7 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-20T11:00:17Z",
+    "generatedAt": "2026-12-20T13:01:11Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
@@ -2310,19 +2310,19 @@
     "bins": [
       {
         "level": 80,
-        "count": 20
+        "count": 11
       },
       {
         "level": 85,
-        "count": 526
+        "count": 525
       },
       {
         "level": 90,
-        "count": 362
+        "count": 367
       },
       {
         "level": 95,
-        "count": 91
+        "count": 96
       },
       {
         "level": 100,
@@ -2332,35 +2332,35 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 322
+        "count": 317
       },
       {
         "class": "Duelist",
-        "count": 166
+        "count": 168
       },
       {
         "class": "Witch",
-        "count": 141
+        "count": 142
       },
       {
         "class": "Sorceress",
-        "count": 122
+        "count": 121
       },
       {
         "class": "Monk",
-        "count": 94
+        "count": 95
       },
       {
         "class": "Shadow",
-        "count": 47
+        "count": 49
       },
       {
         "class": "Mercenary",
-        "count": 45
+        "count": 46
       },
       {
         "class": "Huntress",
-        "count": 28
+        "count": 27
       },
       {
         "class": "Ranger",
