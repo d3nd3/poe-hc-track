@@ -248,6 +248,104 @@ const cleanClass = (value) =>
     .replace(/\s+/g, " ")
     .trim() || null;
 
+const updatedMs = (item) => {
+  const value = Date.parse(item?.updated || "");
+  return Number.isFinite(value) ? value : 0;
+};
+
+// poe.ninja can keep a stale HC SSF row after a character dies and moves to
+// SSF Conquerors (non-HC), leaving two rows with the same name: an older HC
+// snapshot and the newer SSF row. A non-HC row with the same/higher level or a
+// newer/equal timestamp supersedes the stale HC row. If a name is later reused
+// for a fresh HC character newer than the old SSF row, both are kept.
+const canonicalizeCharacters = (characters) => {
+  const groups = new Map();
+  const order = [];
+  characters.forEach((item, index) => {
+    if (!item?.name) return;
+    const key = String(item.name).trim().toLowerCase();
+    if (!groups.has(key)) {
+      groups.set(key, []);
+      order.push(key);
+    }
+    groups.get(key).push({ item, index });
+  });
+
+  const bestPair = (pairs) =>
+    pairs
+      .slice()
+      .sort((left, right) => {
+        const diff = updatedMs(right.item) - updatedMs(left.item);
+        if (diff) return diff;
+        return (right.item.level || 0) - (left.item.level || 0);
+      })[0];
+
+  const mergedRow = (chosen, group) => {
+    const merged = { ...chosen.item };
+    const originals = group.map((pair) => pair.item);
+    if (originals.some((item) => item.current)) merged.current = true;
+    if (!merged.class) {
+      const fallbackClass = originals.find((item) => item.class)?.class;
+      if (fallbackClass) merged.class = fallbackClass;
+    }
+    if (!Array.isArray(merged.skills) || !merged.skills.length) {
+      const fallbackSkills = originals.find(
+        (item) => Array.isArray(item.skills) && item.skills.length
+      )?.skills;
+      if (fallbackSkills) merged.skills = [...fallbackSkills];
+    }
+    return { item: merged, index: chosen.index };
+  };
+
+  const nonHcSupersedes = (nonHc, hc) => {
+    if (hc.current && !nonHc.current) return false;
+    const hcTs = updatedMs(hc);
+    const ssfTs = updatedMs(nonHc);
+    const hcLevel = hc.level || 0;
+    const ssfLevel = nonHc.level || 0;
+    if (hcTs && ssfTs) return ssfTs >= hcTs;
+    if (ssfTs && !hcTs) return true;
+    if (hcTs && !ssfTs) return ssfLevel >= hcLevel;
+    return ssfLevel >= hcLevel;
+  };
+
+  const output = [];
+  for (const nameKey of order) {
+    const group = groups.get(nameKey);
+    const hcRows = group.filter((pair) => Boolean(pair.item.hc));
+    const nonHcRows = group.filter((pair) => !pair.item.hc);
+    if (hcRows.length && nonHcRows.length) {
+      const staleHc = new Set(
+        hcRows
+          .filter((pair) =>
+            nonHcRows.some((other) => nonHcSupersedes(other.item, pair.item))
+          )
+          .map((pair) => pair.item)
+      );
+      let survivors;
+      if (staleHc.size === hcRows.length) {
+        // All HC rows were stale tombstones for this dead character; merge
+        // missing metadata (e.g. class) from the whole group too.
+        survivors = [mergedRow(bestPair(nonHcRows), group)];
+      } else {
+        const replacement = mergedRow(bestPair(nonHcRows), nonHcRows);
+        const remainingHc = hcRows.filter((pair) => !staleHc.has(pair.item));
+        survivors = [];
+        if (remainingHc.length) {
+          survivors.push(mergedRow(bestPair(remainingHc), remainingHc));
+        }
+        survivors.push(replacement);
+        survivors.sort((left, right) => left.index - right.index);
+      }
+      output.push(...survivors.map((pair) => pair.item));
+    } else {
+      const chosen = mergedRow(bestPair(group), group);
+      output.push(chosen.item);
+    }
+  }
+  return output;
+};
+
 const main = async () => {
   let { browser, page } = await launch();
   try {
@@ -310,7 +408,7 @@ const main = async () => {
 
     const urlParts = new URL(url).pathname.split("/").filter(Boolean);
     let accountSlug = urlParts[2] || null;
-    const characters = [];
+    let characters = [];
 
     if (Array.isArray(profileCharacters) && profileCharacters.length) {
       const rowsByHref = new Map(
@@ -376,6 +474,8 @@ const main = async () => {
         });
       }
     }
+
+    characters = canonicalizeCharacters(characters);
 
     if (!characters.length) {
       console.error("No character links found on the profile page.");

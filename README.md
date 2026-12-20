@@ -45,14 +45,18 @@ Opening `index.html` directly with `file://` will block the `fetch()` of
 | Both accounts' rosters, classes, stats, gem groups, equipped items, flasks, and PoB codes | public poe.ninja character models (current character fetched in full) | confirmed |
 | Local account level-ups (including ascendancy labels), areas, confirmed deaths, and graveyard | local `Client.txt` | confirmed |
 | Local account living characters in the current league | verified poe.ninja profile `d3nd3-3053` | confirmed |
-| 4lfalfa's dead characters | characters no longer in HC SSF (sitting in SSF Conquerors) — HC characters only move there on death | confirmed by league status |
+| 4lfalfa's dead characters | characters no longer in HC SSF (sitting in SSF Conquerors) — HC characters only move there on death; a stale same-name HC row left by poe.ninja is superseded by the character's newer SSF row | confirmed by league status |
 | Level-up history for 4lfalfa | not exposed by poe.ninja | unknown |
 | All-time character count before this league | not exposed by poe.ninja | unknown |
 | Ladder snapshot | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
 
 The site deliberately does not invent 4lfalfa's level-up timeline, and it
 treats an account's current character as poe.ninja's last-logged-in star rather
-than simply the highest-level character on the roster.
+than simply the highest-level character on the roster. poe.ninja's profile JSON
+can also keep a stale pre-death HC row beside the same character's post-death
+SSF Conquerors row; the sync collapses those same-name rows when the non-HC
+row is at the same/higher level or has a newer timestamp, so the stale HC row
+is never shown as alive or double-counted as an extra character.
 
 ## Deploy
 

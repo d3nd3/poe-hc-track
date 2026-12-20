@@ -35,6 +35,7 @@ from pathlib import Path
 
 import parse_client_log as logparse
 import refresh_ladder as ladderlib
+from profile_status import canonicalize_character_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SNAPSHOT = ROOT / "data" / "snapshot.json"
@@ -651,8 +652,10 @@ def fetch_ninja_payload(
             print(f"{label} poe.ninja scrape returned invalid JSON.", file=sys.stderr)
             return None
 
-    if not (payload.get("characters") or []):
+    characters = canonicalize_character_rows(payload.get("characters") or [])
+    if not characters:
         return None
+    payload["characters"] = characters
     return payload
 
 

@@ -31,6 +31,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from profile_status import canonicalize_character_rows
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_EXPORT = ROOT / "data" / "progress.json"
 DEFAULT_DB = Path.home() / ".local" / "state" / "poe-hc-track" / "progress.sqlite3"
@@ -110,6 +112,10 @@ def normalize_characters(items: list[dict]) -> list[dict]:
                 "skills": skills,
             }
         )
+    # poe.ninja can retain a stale HC row for a character that died and moved
+    # to SSF Conquerors. Collapse same-name rows so the dead SSF row supersedes
+    # the stale HC tombstone instead of counting the character as alive.
+    characters = canonicalize_character_rows(characters)
     characters.sort(key=lambda c: (c.get("leagueSlug") or "", c.get("name") or "", c.get("level") or 0))
     return characters
 
@@ -611,7 +617,9 @@ def detect_events(account: str, label: str, prev: list[dict], now: list[dict], a
 
 def record_account_poll(store: ProgressStore, account: str, label: str, characters: list[dict], at: str) -> bool:
     """Diff and persist one account poll. Returns True if events/state changed."""
-    prev = store.get_state(account)
+    raw_prev = store.get_state(account)
+    prev = canonicalize_character_rows(raw_prev) if raw_prev is not None else None
+    state_needs_cleanup = raw_prev is not None and prev != raw_prev
     changed = False
     if prev is None:
         snapshot = compact_snapshot(characters, at)
@@ -660,7 +668,7 @@ def record_account_poll(store: ProgressStore, account: str, label: str, characte
         # can move without a level-up, and we do not want to commit for those).
         if events:
             changed = True
-        if characters != prev:
+        if characters != prev or state_needs_cleanup:
             store.set_state(account, characters, at)
 
     for character in characters:
