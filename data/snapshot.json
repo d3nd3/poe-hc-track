@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T21:00:01Z",
+    "generatedAt": "2026-12-20T21:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -638,7 +638,7 @@
       "ascendancy": null,
       "level": 37,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-20T20:58:48Z",
+      "lastSeen": "2026-12-20T21:26:57Z",
       "lastSeenNote": "Act 3, area 5",
       "currentArea": "Act 3, area 5",
       "act": 3,
@@ -854,7 +854,7 @@
       "wallClockHours": 100.193,
       "current": true,
       "account": "d3nd3#3053",
-      "profileUpdatedAt": "2026-12-20T10:47:01.758888Z",
+      "profileUpdatedAt": "2026-12-20T21:02:10.133663Z",
       "sheet": {
         "attributes": "32 / 7 / 93",
         "movementSpeed": "97%",
@@ -1335,14 +1335,14 @@
       "characters": [
         {
           "name": "from_the_grave_lulxd",
-          "level": 34,
+          "level": 37,
           "class": "Disciple of Varashta",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-20T10:47:01.758888Z",
-          "eligibility": "eligible",
+          "updated": "2026-12-20T21:02:10.133663Z",
+          "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
@@ -1360,7 +1360,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-20T10:47:01.81198Z",
-          "eligibility": "eligible",
+          "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
