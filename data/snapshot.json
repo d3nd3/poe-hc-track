@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T19:30:01Z",
+    "generatedAt": "2026-12-20T20:00:02Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -149,7 +149,7 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 27 Monk. 8 levels behind.",
+      "quip": "Level 27 Monk. 9 levels behind.",
       "notes": "Current character (last logged in): Level 27 Monk. 702 life · 181 ES · 281 mana · 171 armour · 37% / -19% / -40% / 0% resists. Roster of 6 indexed characters: 2 in HC SSF (Vaelthakir (27), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
       "history": [],
       "campaign": null,
@@ -636,29 +636,29 @@
       "status": "alive",
       "class": "Disciple of Varashta",
       "ascendancy": null,
-      "level": 35,
+      "level": 36,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-20T19:29:30Z",
-      "lastSeenNote": "Act 3, area 4",
-      "currentArea": "Act 3, area 4",
+      "lastSeen": "2026-12-20T19:55:11Z",
+      "lastSeenNote": "Act 3, area 3",
+      "currentArea": "Act 3, area 3",
       "act": 3,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 43.469,
+      "timeToLevelHours": 44.615,
       "levelsPerHour": 0.78,
       "rank": null,
       "xp": null,
       "build": [
         "Disciple of Varashta",
         "HC SSF",
-        "Level 35",
+        "Level 36",
         "Arc"
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 75,
-      "quip": "Level 35. 9 deaths this league.",
-      "notes": "Current character (last logged in): level 35 Disciple of Varashta. 674 life · 1431 ES · 593 mana · 276 armour · 50% / -19% / 58% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 4.",
+      "quip": "Level 36. 9 deaths this league.",
+      "notes": "Current character (last logged in): level 36 Disciple of Varashta. 674 life · 1431 ES · 593 mana · 276 armour · 50% / -19% / 58% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 3.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -799,12 +799,16 @@
         {
           "t": "2026-12-20T17:04:02Z",
           "level": 35
+        },
+        {
+          "t": "2026-12-20T19:55:11Z",
+          "level": 36
         }
       ],
       "campaign": {
         "act": 3,
-        "furthestArea": "Act 3, area 4",
-        "currentArea": "Act 3, area 4",
+        "furthestArea": "Act 3, area 3",
+        "currentArea": "Act 3, area 3",
         "checkpoints": [
           {
             "label": "Act 3",
@@ -824,12 +828,12 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": false
+            "current": true
           },
           {
             "label": "Area 4",
-            "done": true,
-            "current": true
+            "done": false,
+            "current": false
           },
           {
             "label": "Area 5",
@@ -843,7 +847,7 @@
           }
         ]
       },
-      "wallClockHours": 96.456,
+      "wallClockHours": 99.308,
       "current": true,
       "account": "d3nd3#3053",
       "profileUpdatedAt": "2026-12-20T10:47:01.758888Z",
@@ -2179,9 +2183,13 @@
             {
               "t": "2026-12-20T17:04:02Z",
               "level": 35
+            },
+            {
+              "t": "2026-12-20T19:55:11Z",
+              "level": 36
             }
           ],
-          "lastLevel": 35,
+          "lastLevel": 36,
           "status": "alive"
         }
       }
@@ -2300,25 +2308,25 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Disciple of Varashta",
-      "level": 35,
+      "level": 36,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 35."
+      "note": "Alive. Level 36."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-20T17:32:14Z",
+    "generatedAt": "2026-12-20T20:00:34Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 85,
     "medianLevel": 89,
-    "meanLevel": 89.8,
+    "meanLevel": 89.9,
     "bins": [
       {
         "level": 85,
-        "count": 510
+        "count": 503
       },
       {
         "level": 90,
@@ -2326,7 +2334,7 @@
       },
       {
         "level": 95,
-        "count": 106
+        "count": 113
       },
       {
         "level": 100,
@@ -2336,31 +2344,31 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 317
+        "count": 320
       },
       {
         "class": "Duelist",
-        "count": 163
+        "count": 161
       },
       {
         "class": "Witch",
-        "count": 143
+        "count": 144
       },
       {
         "class": "Sorceress",
-        "count": 119
+        "count": 115
       },
       {
         "class": "Monk",
-        "count": 99
+        "count": 102
       },
       {
         "class": "Shadow",
-        "count": 48
+        "count": 49
       },
       {
         "class": "Mercenary",
-        "count": 46
+        "count": 44
       },
       {
         "class": "Huntress",
@@ -2368,11 +2376,11 @@
       },
       {
         "class": "Ranger",
-        "count": 19
+        "count": 20
       },
       {
         "class": "Druid",
-        "count": 18
+        "count": 17
       },
       {
         "class": "Witchb",
