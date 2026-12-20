@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -172,23 +172,30 @@
       <section class="section" id="race" aria-labelledby="race-title">
       <div class="section-head">
         <div>
-          <p class="kicker">Progression</p>
-          <h2 id="race-title">Level Race</h2>
+          <p class="kicker">Progression &amp; pace</p>
+          <h2 id="race-title">The Level Race</h2>
         </div>
-        <p class="section-note">Recorded level-ups and deaths over league time.</p>
+        <p class="section-note">Your current run's full level climb against the rival's current level, plus every fallen attempt on one shared league-day timeline. Hover any point or bar for details.</p>
       </div>
-      <div class="panel chart-panel">
-        <div class="chart-legend" id="chart-legend"></div>
+      <div class="race-summary" id="race-summary" aria-label="Race summary"></div>
+      <div class="panel chart-panel race-panel">
+        <div class="race-toolbar">
+          <div class="chart-legend" id="chart-legend"></div>
+          <div class="race-tracker-chip" id="race-tracker-chip"></div>
+        </div>
         <div class="chart-scroll" id="chart-scroll">
-          <svg id="race-chart" viewBox="0 0 940 420" role="img" aria-labelledby="race-chart-title race-chart-desc">
-            <title id="race-chart-title">Level progression over league time</title>
-            <desc id="race-chart-desc">Level progression for your current local character with death markers, plus the rival's current level from the public poe.ninja profile.</desc>
-          </svg>
+          <div class="chart-stage" id="chart-stage">
+            <svg id="race-chart" viewBox="0 0 1000 575" role="img" aria-labelledby="race-chart-title race-chart-desc">
+              <title id="race-chart-title">Level progression over league time</title>
+              <desc id="race-chart-desc">Level progression for your current local character alongside your fallen league attempts, with the rival's current level shown as a reference line.</desc>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+          </div>
         </div>
         <p class="chart-scroll-hint" aria-hidden="true">Swipe to pan the timeline →</p>
-        <div class="chart-foot">
+        <div class="chart-foot race-foot">
           <div class="chart-callout" id="chart-callout"></div>
-          <div class="campaign-track" id="campaign-track" aria-label="Campaign checkpoints"></div>
+          <div class="race-highlights" id="race-highlights"></div>
         </div>
       </div>
     </section>
@@ -198,13 +205,23 @@
       <section class="section" id="graveyard" aria-labelledby="graveyard-title">
       <div class="section-head">
         <div>
-          <p class="kicker">Local deaths</p>
-          <h2 id="graveyard-title">Casualties</h2>
+          <p class="kicker">The ledger of the fallen</p>
+          <h2 id="graveyard-title">Casualties &amp; Rivalry</h2>
         </div>
-        <p class="section-note" id="graveyard-note">Your league deaths are confirmed in Client.txt. The rival's suspected deaths are inferred from HC→SSF migration on poe.ninja.</p>
+        <p class="section-note" id="graveyard-note">Your league deaths are confirmed in Client.txt. The rival's suspected deaths are inferred from HC→SSF migration on poe.ninja. More corpses is not the goal.</p>
       </div>
-      <div class="grave-summary" id="grave-summary"></div>
+      <div class="casualty-verdict panel" id="casualty-verdict"></div>
+      <div class="casualty-showdown" id="grave-summary"></div>
+      <div class="casualty-subhead">
+        <div>
+          <p class="kicker">Confirmed in Client.txt</p>
+          <h3>Your graveyard</h3>
+        </div>
+        <p class="casualty-subnote" id="grave-list-note">Newest first · hover a card's bar for context.</p>
+      </div>
       <div class="grave-list" id="grave-list"></div>
+      <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
+      <div class="panel still-standing" id="still-standing" aria-label="Still standing"></div>
       <div class="panel grave-note-panel">
         <svg class="grave-note-icon"><use href="#i-skull"></use></svg>
         <div>
@@ -212,7 +229,6 @@
           <p id="graveyard-alltime">Your confirmed deaths and the character count indexed by poe.ninja in this league.</p>
         </div>
       </div>
-      <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
     </section>
       <section class="section" id="oracle" aria-labelledby="oracle-title">
       <div class="section-head">
@@ -301,6 +317,18 @@
     </section>
 
     <section class="tab-panel" id="panel-data" data-panel="data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <section class="section" id="live-tracker" aria-labelledby="tracker-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">24/7 on a Raspberry Pi 4</p>
+          <h2 id="tracker-title">Live Progress Tracker</h2>
+        </div>
+        <p class="section-note" id="tracker-note">A Raspberry Pi 4 polls both poe.ninja profiles every few minutes. It records only meaningful change events — level-ups, ascensions, current-character switches, roster arrivals and suspected deaths — with a compact roster snapshot.</p>
+      </div>
+      <div class="panel tracker-panel" id="tracker-panel">
+        <div class="loading-cell">Loading progress tracker…</div>
+      </div>
+    </section>
       <section class="section" id="join" aria-labelledby="join-title">
       <div class="join-card">
         <div class="join-copy">
@@ -381,6 +409,6 @@
     <div class="noscript">This tracker needs JavaScript. The raw data is in <code>data/snapshot.json</code>.</div>
   </noscript>
 
-  <script src="assets/js/app.js?v=20261220-1" defer></script>
+  <script src="assets/js/app.js?v=20261220-2" defer></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 
   const state = {
     data: null,
+    progress: null,
     now: Date.now(),
     oracleTarget: "taste",
     oracleRoll: 0
@@ -103,9 +104,21 @@
     return res.json();
   }
 
+  async function fetchProgress() {
+    try {
+      const res = await fetch(`data/progress.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (err) {
+      return null;
+    }
+  }
+
   async function boot() {
     try {
-      state.data = await fetchData();
+      const [snapshot, progress] = await Promise.all([fetchData(), fetchProgress()]);
+      state.data = snapshot;
+      state.progress = progress;
     } catch (err) {
       showDataError(err);
       return;
@@ -124,6 +137,7 @@
     renderLadder();
     renderOracle();
     renderDataSourceCopy();
+    renderProgressTracker();
     setupOracleControls();
     setupGearControls();
     setupTabs();
@@ -139,11 +153,14 @@
   async function pollData() {
     if (!state.data || document.hidden) return;
     try {
-      const next = await fetchData();
+      const [next, nextProgress] = await Promise.all([fetchData(), fetchProgress()]);
       if (!next?.meta?.generatedAt) return;
-      if (next.meta.generatedAt === state.data.meta.generatedAt) return;
+      const snapshotChanged = next.meta.generatedAt !== state.data.meta.generatedAt;
+      const progressChanged = (nextProgress?.generatedAt || null) !== (state.progress?.generatedAt || null);
+      if (!snapshotChanged && !progressChanged) return;
 
       state.data = next;
+      state.progress = nextProgress || state.progress;
       state.now = Date.now();
       renderHeader();
       renderHero();
@@ -157,6 +174,7 @@
       renderLadder();
       renderOracle();
       renderDataSourceCopy();
+      renderProgressTracker();
       tick();
       flashUpdate();
     } catch (err) {
@@ -224,6 +242,107 @@
     set("join-taste-char", `${taste.name} · ${taste.class || "Unknown"} · Level ${taste.level ?? "?"}`);
     set("join-rival-source", rival.account || "4lfalfa#4706");
     set("join-taste-source", taste.account || "d3nd3#3053");
+  }
+
+  function progressSeriesForCurrent(accountKey, player) {
+    const progress = state.progress;
+    if (!progress || !player) return [];
+    const snapshots = (progress.snapshots || [])
+      .filter((snap) => snap.account === accountKey)
+      .slice()
+      .sort((a, b) => parse(a.at) - parse(b.at));
+    const points = [];
+    let lastLevel = null;
+    snapshots.forEach((snap) => {
+      const cur = snap.current;
+      if (!cur || cur.name !== player.name || cur.level == null) return;
+      if (lastLevel == null || cur.level !== lastLevel) {
+        points.push({ t: parse(snap.at), iso: snap.at, level: cur.level });
+        lastLevel = cur.level;
+      }
+    });
+    const current = progress.current?.[accountKey];
+    if (current && current.name === player.name && current.level != null) {
+      const fallbackAt = progress.tracker?.lastEventAt || progress.tracker?.lastCheckedAt || progress.generatedAt;
+      if (!points.length) {
+        points.push({ t: parse(fallbackAt), iso: fallbackAt, level: current.level });
+      } else if (current.level > lastLevel) {
+        points.push({ t: parse(fallbackAt), iso: fallbackAt, level: current.level });
+      }
+    }
+    return points;
+  }
+
+  function renderRaceTrackerChip() {
+    const chip = $("#race-tracker-chip");
+    if (!chip) return;
+    const progress = state.progress;
+    if (!progress?.tracker) {
+      chip.innerHTML = `<span class="online-dot is-off"></span> 24/7 Pi tracker · waiting for first export`;
+      return;
+    }
+    const changes = (progress.events || []).filter((event) => event.type !== "tracker_started").length;
+    chip.innerHTML = `<span class="online-dot"></span> Raspberry Pi tracker · started ${fmtUTC(progress.tracker.startedAt)} UTC · ${fmtNum(changes)} change event${changes === 1 ? "" : "s"}`;
+  }
+
+  function renderProgressTracker() {
+    renderRaceTrackerChip();
+    const panel = $("#tracker-panel");
+    if (!panel) return;
+    const progress = state.progress;
+    if (!progress?.tracker) {
+      panel.innerHTML = `<div class="skill-side-empty"><p>No progress log found yet. The Raspberry Pi 4 tracker publishes its first observation to <code>data/progress.json</code> automatically.</p></div>`;
+      return;
+    }
+    const tracker = progress.tracker;
+    const events = (progress.events || []).slice().reverse();
+    const changes = events.filter((event) => event.type !== "tracker_started");
+    const currentTaste = progress.current?.taste;
+    const currentRival = progress.current?.rival;
+    const eventTypeLabel = (type) => String(type || "event").replaceAll("_", " ");
+
+    panel.innerHTML = `
+      <div class="tracker-head">
+        <div class="tracker-live">
+          <span class="online-dot"></span>
+          <div>
+            <p class="kicker">Raspberry Pi 4 · always on</p>
+            <h3>${esc(currentTaste?.name || "Your current")} &amp; ${esc(currentRival?.name || "rival current")} under watch</h3>
+          </div>
+        </div>
+        <span class="build-badge is-public">${fmtNum(changes.length)} change event${changes.length === 1 ? "" : "s"} recorded</span>
+      </div>
+      <div class="tracker-stats">
+        <div><strong>${fmtUTC(tracker.startedAt)} UTC</strong><span>tracking since</span></div>
+        <div><strong>${tracker.pollIntervalMinutes || 5}m</strong><span>poll interval</span></div>
+        <div><strong>${fmtNum(tracker.pollCount || 0)}</strong><span>polls logged</span></div>
+        <div><strong>${fmtNum(tracker.eventCount ?? events.length)}</strong><span>events total</span></div>
+        <div><strong>${fmtNum(tracker.snapshotCount || 0)}</strong><span>compact snapshots</span></div>
+      </div>
+      <div class="tracker-grid">
+        <div class="tracker-feed">
+          <h4>Latest events</h4>
+          <div class="tracker-event-list">
+            ${events.slice(0, 10).map((event) => `
+              <article class="tracker-event type-${esc(event.type)}">
+                <div class="tracker-event-top">
+                  <span class="tracker-event-type">${esc(eventTypeLabel(event.type))}</span>
+                  <time>${fmtUTC(event.at)} UTC</time>
+                </div>
+                <p>${esc(event.summary)}</p>
+              </article>`).join("") || '<p class="skill-none">No events recorded yet.</p>'}
+          </div>
+        </div>
+        <div class="tracker-notes">
+          <h4>What gets saved</h4>
+          <ul>
+            <li><b>Every poll:</b> only the latest roster state per account in SQLite. No site write, no git commit, no growing history.</li>
+            <li><b>On a change:</b> one event plus one compact roster snapshot — triggered by a level-up, ascension, current-character switch, new roster character, or suspected death.</li>
+            <li><b>Never per poll:</b> Path of Building codes, item text, or icons. The desktop PC still handles the heavy full-sheet sync when the game is closed.</li>
+          </ul>
+          <p class="tracker-fine">Tracked profiles: ${Object.entries(tracker.accounts || {}).map(([key, slug]) => `${esc(key)} (${esc(slug)})`).join(" · ")}. Future rival level-ups observed by the Pi appear on the Level Race graph automatically.</p>
+        </div>
+      </div>`;
   }
 
   function renderHero() {
@@ -863,252 +982,436 @@
      Chart
   --------------------------------------------------------------- */
 
+  function racePoints(taste, meta) {
+    const raw = (taste.history || [])
+      .map((h) => ({ t: parse(h.t), iso: h.t, level: h.level }))
+      .filter((p) => Number.isFinite(p.t) && p.level != null)
+      .sort((a, b) => a.t - b.t);
+    const points = [];
+    raw.forEach((p) => {
+      if (points.length && points[points.length - 1].t === p.t) {
+        points[points.length - 1].level = p.level;
+      } else {
+        points.push(p);
+      }
+    });
+    const currentLevel = taste.level ?? (points.length ? points[points.length - 1].level : null);
+    const last = points[points.length - 1] || null;
+    if (currentLevel != null && (!last || last.level < currentLevel)) {
+      const fallback = taste.profileUpdatedAt || meta.generatedAt;
+      const t = Math.max(parse(fallback), last ? last.t : 0);
+      points.push({ t, iso: fallback, level: currentLevel, synthetic: true });
+    }
+    return { points, currentLevel };
+  }
+
+  function renderRaceSummary(taste, rival, graveyard, points, gaps, currentLevel) {
+    const summary = $("#race-summary");
+    if (!summary) return;
+    const lead = taste.level != null && rival.level != null ? taste.level - rival.level : null;
+    const leadLabel = lead == null ? "—" : lead === 0 ? "Tied" : lead > 0 ? `+${lead}` : `${lead}`;
+    const leadSub = lead == null
+      ? "rival level unknown"
+      : lead === 0
+        ? `tied with ${rival.name} (L${rival.level})`
+        : lead > 0
+          ? `levels ahead of ${rival.name} (L${rival.level})`
+          : `levels behind ${rival.name} (L${rival.level})`;
+    const activeClock = taste.timeToLevelHours != null ? fmtDuration(taste.timeToLevelHours) : "—";
+    const longestGap = gaps.slice().sort((a, b) => b.hours - a.hours)[0] || null;
+
+    summary.innerHTML = `
+      <article class="race-stat is-you">
+        <span class="race-stat-label">Current character</span>
+        <strong>L${currentLevel ?? "?"}</strong>
+        <small>${esc(taste.name)} · ${esc(taste.class || "Unknown")}</small>
+      </article>
+      <article class="race-stat is-lead">
+        <span class="race-stat-label">Head-to-head</span>
+        <strong>${esc(leadLabel)}</strong>
+        <small>${esc(leadSub)}</small>
+      </article>
+      <article class="race-stat">
+        <span class="race-stat-label">Active pace</span>
+        <strong>${taste.levelsPerHour != null ? taste.levelsPerHour.toFixed(2) : "—"}</strong>
+        <small>levels/h · ${activeClock} active</small>
+      </article>
+      <article class="race-stat">
+        <span class="race-stat-label">Longest break</span>
+        <strong>${longestGap ? `${Math.round(longestGap.hours)}h` : "—"}</strong>
+        <small>${longestGap ? `L${longestGap.from.level} → L${longestGap.to.level} pause` : "no recorded breaks"}</small>
+      </article>
+      <article class="race-stat">
+        <span class="race-stat-label">Fallen attempts</span>
+        <strong class="is-blood">${graveyard.leagueDeaths}</strong>
+        <small>${graveyard.leagueAttempts} attempts · ${fmtPct(graveyard.survivalRate)} survival</small>
+      </article>`;
+  }
+
   function renderChart(scrollMobile = false) {
     const svg = $("#race-chart");
     if (!svg) return;
     const { meta, graveyard } = state.data;
     const { rival, taste } = players();
     const t0 = parse(meta.leagueStart);
-    const t1 = parse(meta.generatedAt);
-    const maxH = (t1 - t0) / 3600000;
-    const lateHours = taste.createdAt ? Math.round((parse(taste.createdAt) - t0) / 3600000) : null;
+    const generatedMs = parse(meta.generatedAt);
+    const { points, currentLevel } = racePoints(taste, meta);
+    const rivalTracked = progressSeriesForCurrent("rival", rival);
+    const createdAt = taste.createdAt ? parse(taste.createdAt) : null;
+    const lateHours = createdAt ? Math.round((createdAt - t0) / 3600000) : null;
+
+    const gaps = [];
+    points.forEach((point, index) => {
+      if (!index) return;
+      const previous = points[index - 1];
+      const hours = (point.t - previous.t) / 3600000;
+      if (hours > 0.0001) gaps.push({ hours, from: previous, to: point });
+    });
     const levelClock = taste.timeToLevelHours != null ? fmtDuration(taste.timeToLevelHours) : "—";
     const wallClock = taste.wallClockHours != null ? fmtDuration(taste.wallClockHours) : null;
 
-    const W = 940;
-    const H = 420;
-    const m = { top: 32, right: 28, bottom: 58, left: 58 };
-    const plotW = W - m.left - m.right;
-    const plotH = H - m.top - m.bottom;
-    const tasteLevels = (taste.history || []).map((h) => h.level);
-    const yMax = Math.max(12, rival.level ?? 0, taste.level ?? 0, ...tasteLevels) + 1;
+    renderRaceSummary(taste, rival, graveyard, points, gaps, currentLevel);
+    renderRaceTrackerChip();
 
-    const x = (ms) => m.left + ((ms - t0) / (t1 - t0)) * plotW;
-    const y = (level) => m.top + (1 - (level - 1) / (yMax - 1)) * plotH;
+    const lastPoint = points[points.length - 1] || null;
+    const trackedLatest = rivalTracked.length ? rivalTracked[rivalTracked.length - 1].t : 0;
+    const t1 = Math.max(
+      generatedMs,
+      lastPoint ? lastPoint.t : generatedMs,
+      taste.profileUpdatedAt ? parse(taste.profileUpdatedAt) : generatedMs,
+      trackedLatest
+    );
+    const t1Safe = Math.max(t1, t0 + 3600000);
+    const maxH = (t1Safe - t0) / 3600000;
+
+    const graves = (graveyard.characters || [])
+      .slice()
+      .sort((a, b) => parse(a.createdAt) - parse(b.createdAt));
+    const attemptsRows = graves.map((g) => ({ ...g, current: false }));
+    if (createdAt) {
+      attemptsRows.push({
+        name: taste.name,
+        class: taste.class,
+        level: taste.level,
+        area: taste.currentArea || "unknown",
+        createdAt: taste.createdAt,
+        current: true
+      });
+    }
+    attemptsRows.sort((a, b) => parse(a.createdAt) - parse(b.createdAt));
+
+    const W = 1000;
+    const rowH = 14;
+    const H = Math.max(575, 575 + Math.max(0, attemptsRows.length - 10) * rowH);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const m = { left: 62, right: 152 };
+    const plotLeft = m.left;
+    const plotRight = W - m.right;
+    const levelTop = 44;
+    const levelBottom = 332;
+    const plotH = levelBottom - levelTop;
+    const laneTitleY = 372;
+    const laneTop = 386;
+    const laneBottom = laneTop + attemptsRows.length * rowH + 4;
+    const axisY = H - 24;
+
+    const maxSeen = Math.max(currentLevel || 1, rival.level || 0, ...points.map((p) => p.level));
+    const yMax = Math.max(30, Math.ceil((maxSeen + 3) / 5) * 5);
+    const x = (ms) => plotLeft + ((ms - t0) / (t1Safe - t0)) * (plotRight - plotLeft);
+    const y = (level) => levelBottom - ((level - 1) / (yMax - 1)) * plotH;
 
     const el = (tag, attrs = {}, text = null) => {
       const node = document.createElementNS(SVG_NS, tag);
-      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      Object.entries(attrs).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) node.setAttribute(key, value);
+      });
       if (text != null) node.textContent = text;
       return node;
     };
 
     svg.innerHTML = "";
-
-    const title = el("title", { id: "race-chart-title" }, "League timeline of levels and deaths");
-    const deadCount = state.data.graveyard.characters.length;
+    const title = el("title", { id: "race-chart-title" }, "Level progression and fallen attempts over league time");
     const desc = el("desc", { id: "race-chart-desc" },
-      `Local league attempts plotted over league time. ${deadCount} earlier characters died before ${taste.name} was created about ${lateHours} hours into the league; the current run reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. ${rival.name} (${rival.class || "current rival"}) is level ${rival.level ?? "?"} on poe.ninja; the rival's level-up history is not public.`);
+      `${taste.name} climbed from level 1 to level ${currentLevel ?? "?"} over league time. ${graveyard.leagueDeaths} earlier league characters died. ${rival.name} is currently level ${rival.level ?? "?"} according to poe.ninja; the rival's level-up history is not public, so the rival level is a horizontal reference line, not a timeline.`);
     svg.append(title, desc);
+
+    const defs = el("defs");
+    const gradient = el("linearGradient", { id: "runAreaGradient", x1: "0", y1: "0", x2: "0", y2: "1" });
+    gradient.append(el("stop", { offset: "0%", "stop-color": "#5fc8ff", "stop-opacity": "0.26" }));
+    gradient.append(el("stop", { offset: "100%", "stop-color": "#5fc8ff", "stop-opacity": "0" }));
+    defs.append(gradient);
+    svg.append(defs);
 
     const plot = el("g");
     svg.append(plot);
 
-    // horizontal grid + y labels
-    for (let lvl = 1; lvl <= yMax; lvl += 1) {
-      const yy = y(lvl);
-      plot.append(el("line", { x1: m.left, y1: yy, x2: W - m.right, y2: yy, class: "grid-line" }));
-      if (lvl === 1 || lvl % 2 === 1) {
-        plot.append(el("text", { x: m.left - 12, y: yy + 3.5, "text-anchor": "end", class: "axis-tick" }, lvl));
+    // Plot background bands: earlier attempts vs the current run.
+    if (createdAt) {
+      const createdX = Math.max(plotLeft, Math.min(plotRight, x(createdAt)));
+      if (createdX > plotLeft + 2) {
+        plot.append(el("rect", {
+          x: plotLeft, y: levelTop, width: createdX - plotLeft, height: plotH, class: "phase-band is-past"
+        }));
+        if (createdX - plotLeft > 130) {
+          const mid = plotLeft + (createdX - plotLeft) / 2;
+          plot.append(el("text", { x: mid, y: levelTop + 19, "text-anchor": "middle", class: "phase-label is-past" }, "EARLIER ATTEMPTS"));
+          plot.append(el("text", { x: mid, y: levelTop + 31, "text-anchor": "middle", class: "phase-sub" }, `${graves.length} deaths before this run`));
+        }
+      }
+      if (plotRight - createdX > 2) {
+        plot.append(el("rect", {
+          x: createdX, y: levelTop, width: plotRight - createdX, height: plotH, class: "phase-band is-current"
+        }));
+        plot.append(el("text", {
+          x: createdX + 10, y: levelTop + 19, class: "phase-label is-current"
+        }, `CURRENT RUN · created +${lateHours}h`));
       }
     }
 
-    // x ticks every 6h
-    const tickStep = 6;
-    for (let h = 0; h <= maxH; h += tickStep) {
+    // Y grid and ticks.
+    const yTicks = [1];
+    for (let lvl = 5; lvl <= yMax; lvl += 5) yTicks.push(lvl);
+    yTicks.forEach((lvl) => {
+      const yy = y(lvl);
+      plot.append(el("line", { x1: plotLeft, y1: yy, x2: plotRight, y2: yy, class: "race-grid" }));
+      plot.append(el("text", { x: plotLeft - 12, y: yy + 3.5, "text-anchor": "end", class: "race-tick" }, lvl));
+    });
+    plot.append(el("text", {
+      x: 17, y: levelTop + plotH / 2, "text-anchor": "middle", class: "race-axis-title",
+      transform: `rotate(-90 17 ${levelTop + plotH / 2})`
+    }, "CHARACTER LEVEL"));
+
+    // Day grid and ticks.
+    const dayStep = maxH > 15 * 24 ? 48 : 24;
+    for (let h = 0; h <= maxH + 0.01; h += dayStep) {
       const xx = x(t0 + h * 3600000);
-      plot.append(el("line", { x1: xx, y1: m.top, x2: xx, y2: H - m.bottom, class: "grid-line" }));
-      plot.append(el("text", { x: xx, y: H - m.bottom + 20, "text-anchor": "middle", class: "axis-tick" }, `+${h}h`));
+      if (xx > plotRight + 1) break;
+      plot.append(el("line", { x1: xx, y1: levelTop, x2: xx, y2: laneBottom + 5, class: "race-grid is-day" }));
+      plot.append(el("text", {
+        x: xx, y: axisY, "text-anchor": h === 0 ? "start" : "middle", class: "race-tick is-day"
+      }, `Day ${Math.floor(h / 24) + 1}`));
     }
-    const lastX = x(t1);
-    plot.append(el("text", { x: lastX, y: H - m.bottom + 20, "text-anchor": "end", class: "axis-tick is-snapshot" }, "snapshot"));
+    plot.append(el("text", {
+      x: plotRight, y: levelTop - 13, "text-anchor": "end", class: "now-label"
+    }, "SNAPSHOT"));
+    plot.append(el("line", { x1: plotRight, y1: levelTop, x2: plotRight, y2: laneBottom + 5, class: "now-line" }));
 
-    // axis labels
-    plot.append(el("text", { x: m.left + plotW / 2, y: H - 12, "text-anchor": "middle", class: "axis-title" }, "LEAGUE TIME SINCE START"));
-    const yLabel = el("text", { x: 16, y: m.top + plotH / 2, "text-anchor": "middle", class: "axis-title", transform: `rotate(-90 16 ${m.top + plotH / 2})` }, "LEVEL");
-    plot.append(yLabel);
-
-    // shaded pre-creation band
-    if (taste.createdAt) {
-      const createdX = x(parse(taste.createdAt));
-      plot.append(el("rect", { x: m.left, y: m.top, width: Math.max(0, createdX - m.left), height: plotH, class: "start-band" }));
-      plot.append(el("line", { x1: createdX, y1: m.top, x2: createdX, y2: H - m.bottom, class: "start-line" }));
-      plot.append(el("text", { x: createdX + 8, y: m.top + 16, class: "start-label" }, `${taste.name} created · +${lateHours}h`));
+    // Rival current-level reference line (not a timeline).
+    if (rival.level != null) {
+      const ry = y(rival.level);
+      plot.append(el("line", { x1: plotLeft, y1: ry, x2: plotRight, y2: ry, class: "rival-ref-line" }));
+    }
+    // Rival levels observed over time by the Pi progress tracker.
+    if (rivalTracked.length >= 2) {
+      const rpts = rivalTracked.map((p) => ({ ...p, x: x(p.t), y: y(p.level) }));
+      const d = rpts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      plot.append(el("path", { d, class: "rival-tracked-line" }));
+      rpts.forEach((p) => {
+        plot.append(el("circle", { cx: p.x, cy: p.y, r: 3.7, class: "rival-tracked-dot" }));
+        plot.append(el("circle", {
+          cx: p.x, cy: p.y, r: 9, class: "chart-hit",
+          "data-tip-title": `Pi tracker · ${rival.name} · L${p.level}`,
+          "data-tip-body": `Observed ${fmtUTC(new Date(p.t).toISOString())} UTC by the 24/7 progress tracker`
+        }));
+      });
     }
 
-    // dead attempts
-    const graves = (graveyard.characters || []).slice().reverse();
-    graves.forEach((g, i) => {
-      const start = parse(g.createdAt);
-      const end = parse(g.diedAt);
-      const x1 = x(start);
-      const x2 = x(end);
-      const yy = y(2) + (i - 1) * 10;
-      const opacity = Math.max(0.55, 0.95 - i * 0.14);
-      const group = el("g");
-      group.append(
-        el("line", {
-          x1, y1: yy, x2, y2: yy,
-          class: "death-bar",
-          opacity
-        }),
-        el("line", { x1: x2 - 3.2, y1: yy - 3.2, x2: x2 + 3.2, y2: yy + 3.2, class: "death-x", opacity }),
-        el("line", { x1: x2 - 3.2, y1: yy + 3.2, x2: x2 + 3.2, y2: yy - 3.2, class: "death-x", opacity })
-      );
-      const hit = el("circle", { cx: (x1 + x2) / 2, cy: yy, r: 10, fill: "transparent" });
-      const tip = el("title", {}, `${g.name} · ${g.class} · level ${g.level} · ${fmtDuration(g.lifespanMinutes / 60)} alive · died in ${g.area}`);
-      hit.append(tip);
-      group.append(hit);
-      plot.append(group);
+    // Current run area, line, break markers, dots, and hover targets.
+    const pts = points.map((p) => ({ ...p, x: x(p.t), y: y(p.level) }));
+    if (pts.length) {
+      const createdX = createdAt ? Math.max(plotLeft, Math.min(plotRight, x(createdAt))) : pts[0].x;
+      plot.append(el("line", { x1: createdX, y1: levelTop, x2: createdX, y2: levelBottom, class: "created-line" }));
+      const lineD = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)} ${levelBottom} L${pts[0].x.toFixed(1)} ${levelBottom} Z`;
+      plot.append(el("path", { d: areaD, class: "run-area", fill: "url(#runAreaGradient)" }));
+      plot.append(el("path", { d: lineD, class: "run-line-glow" }));
+      plot.append(el("path", { d: lineD, class: "run-line" }));
+
+      gaps.filter((g) => g.hours >= 6).forEach((gap) => {
+        const gx = x((gap.from.t + gap.to.t) / 2);
+        plot.append(el("line", { x1: gx, y1: levelTop, x2: gx, y2: levelBottom, class: "break-line" }));
+        plot.append(el("text", {
+          x: gx, y: levelTop + 46, "text-anchor": "middle", class: "break-label"
+        }, `${Math.round(gap.hours)}h break`));
+      });
+
+      pts.forEach((point, index) => {
+        const previous = index ? pts[index - 1] : null;
+        const gapHours = previous ? (point.t - previous.t) / 3600000 : null;
+        const isFirst = index === 0;
+        const isLast = index === pts.length - 1;
+        plot.append(el("circle", {
+          cx: point.x, cy: point.y, r: isFirst || isLast ? 4 : 2.4,
+          class: `run-dot${isLast ? " is-last" : ""}${point.synthetic ? " is-synthetic" : ""}`
+        }));
+        const tipTitle = `Level ${point.level} · ${fmtUTC(new Date(point.t).toISOString())} UTC`;
+        const tipBody = previous
+          ? `+1 level in ${fmtDuration(gapHours)}${point.synthetic ? " (latest poe.ninja level)" : ""}`
+          : `${taste.name} created · +${lateHours ?? "?"}h into league`;
+        plot.append(el("circle", {
+          cx: point.x, cy: point.y, r: 9, class: "chart-hit",
+          "data-tip-title": tipTitle, "data-tip-body": tipBody
+        }));
+      });
+
+      const last = pts[pts.length - 1];
+      if (levelBottom > last.y) {
+        // dotted tail to the snapshot edge
+        plot.append(el("line", {
+          x1: last.x, y1: last.y, x2: plotRight, y2: y(last.level), class: "run-tail"
+        }));
+      }
+    }
+
+    // Right-margin current-level labels with collision avoidance.
+    const nowX = plotRight;
+    const yYou = currentLevel != null ? y(currentLevel) : null;
+    const yRival = rival.level != null ? y(rival.level) : null;
+    if (yYou != null) {
+      plot.append(el("circle", { cx: nowX, cy: yYou, r: 5, class: "run-now-dot" }));
+    }
+    let youLabelY = yYou;
+    let rivalLabelY = yRival;
+    if (youLabelY != null && rivalLabelY != null && Math.abs(youLabelY - rivalLabelY) < 34) {
+      const mid = (youLabelY + rivalLabelY) / 2;
+      if (youLabelY <= rivalLabelY) {
+        youLabelY = mid - 17;
+        rivalLabelY = mid + 17;
+      } else {
+        youLabelY = mid + 17;
+        rivalLabelY = mid - 17;
+      }
+    }
+    const clampLabel = (value) => Math.max(levelTop + 8, Math.min(levelBottom - 4, value));
+    if (yYou != null) {
+      const labelY = clampLabel(youLabelY);
+      plot.append(el("line", { x1: nowX + 4, y1: yYou, x2: nowX + 11, y2: labelY, class: "right-leader is-you" }));
+      plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: "right-label is-you" }, `You · L${currentLevel}`));
+      plot.append(el("text", { x: nowX + 16, y: labelY + 11, class: "right-sub" }, taste.name));
+    }
+    if (yRival != null) {
+      const labelY = clampLabel(rivalLabelY);
+      plot.append(el("path", {
+        d: `M${nowX} ${yRival - 6} L${nowX + 6} ${yRival} L${nowX} ${yRival + 6} L${nowX - 6} ${yRival} Z`,
+        class: "rival-diamond"
+      }));
+      plot.append(el("line", { x1: nowX + 7, y1: yRival, x2: nowX + 11, y2: labelY, class: "right-leader is-rival" }));
+      plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: "right-label is-rival" }, `Rival · L${rival.level}`));
+      plot.append(el("text", { x: nowX + 16, y: labelY + 11, class: "right-sub" }, `${rival.name} · ${rival.class || "?"}`));
+    }
+
+    // Fallen-attempts lane: each row is one league character's lifespan.
+    const laneDividerY = laneTitleY - 12;
+    plot.append(el("line", { x1: plotLeft, y1: laneDividerY, x2: plotRight, y2: laneDividerY, class: "lane-divider" }));
+    plot.append(el("text", { x: plotLeft, y: laneTitleY, class: "lane-title" }, `FALLEN ATTEMPTS · ${graves.length} DEAD`));
+    plot.append(el("text", { x: plotRight, y: laneTitleY, "text-anchor": "end", class: "lane-sub" }, "bar = lifespan · ✕ = death · blue = current run"));
+    attemptsRows.forEach((row, index) => {
+      const yy = laneTop + index * rowH + rowH / 2;
+      if (index % 2 === 1) {
+        plot.append(el("rect", {
+          x: plotLeft, y: yy - rowH / 2, width: plotRight - plotLeft, height: rowH, class: "lane-row-band"
+        }));
+      }
+      const startMs = parse(row.createdAt);
+      const endMs = row.current ? t1Safe : parse(row.diedAt || row.createdAt);
+      const x1 = x(startMs);
+      const x2 = Math.max(x1 + 3, x(endMs));
+      plot.append(el("line", {
+        x1, y1: yy, x2, y2: yy, class: `attempt-bar ${row.current ? "is-current" : "is-dead"}`
+      }));
+      if (row.current) {
+        plot.append(el("circle", { cx: x2, cy: yy, r: 2.8, class: "attempt-current-dot" }));
+      } else {
+        plot.append(el("line", { x1: x2 - 3.2, y1: yy - 3.2, x2: x2 + 3.2, y2: yy + 3.2, class: "attempt-x" }));
+        plot.append(el("line", { x1: x2 - 3.2, y1: yy + 3.2, x2: x2 + 3.2, y2: yy - 3.2, class: "attempt-x" }));
+      }
+      const tipTitle = row.current
+        ? `${row.name} · ${row.class || "?"} · Lv ${row.level} · current run`
+        : `${row.name} · ${row.class || "?"} · Lv ${row.level} · fallen`;
+      const tipBody = row.current
+        ? `Still alive · created ${fmtUTC(row.createdAt)} UTC · currently ${row.area}`
+        : `Lived ${fmtMinutes(row.lifespanMinutes)} · died in ${row.area} · ${fmtUTC(row.diedAt)} UTC`;
+      plot.append(el("rect", {
+        x: Math.max(plotLeft, x1 - 4),
+        y: yy - 7,
+        width: Math.max(14, Math.min(plotRight, x2 + 6) - Math.max(plotLeft, x1 - 4)),
+        height: 14,
+        class: "chart-hit",
+        "data-tip-title": tipTitle,
+        "data-tip-body": tipBody
+      }));
     });
 
-    // bracket + label for the graveyard cluster
-    const firstGrave = graves.length ? parse(graves[graves.length - 1].createdAt) : null;
-    const lastGrave = graves.length ? parse(graves[0].diedAt) : null;
-    if (firstGrave && lastGrave) {
-      const gx1 = x(firstGrave) - 5;
-      const gx2 = x(lastGrave) + 8;
-      const gy = y(2) - 20;
-      plot.append(el("path", { d: `M${gx1} ${gy} v6 H${gx2} v-6`, fill: "none", class: "death-bracket" }));
-      plot.append(el("text", { x: (gx1 + gx2) / 2, y: gy - 6, "text-anchor": "middle", class: "death-count" }, `${graves.length} deaths`));
-    }
+    plot.append(el("text", {
+      x: plotLeft + (plotRight - plotLeft) / 2, y: H - 6, "text-anchor": "middle", class: "race-axis-title"
+    }, "LEAGUE DAY · UTC · STARTED 11 DEC 19:00 UTC"));
 
-    // rival current level: reference line only, not a timeline
-    if (rival.level != null) {
-      const ry = y(rival.level);
-      plot.append(el("line", { x1: m.left, y1: ry, x2: lastX, y2: ry, class: "rival-line" }));
-    }
-
-    // current run line
-    if (taste.history && taste.history.length) {
-      const points = taste.history.map((h) => ({ x: x(parse(h.t)), y: y(h.level), level: h.level, t: h.t }));
-      const last = points[points.length - 1];
-      const snapshotPoint = { x: lastX - 2, y: last.y };
-
-      let d = "";
-      const longGaps = [];
-      points.forEach((p, i) => {
-        if (i === 0) {
-          d += `M${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-          return;
-        }
-        const prev = points[i - 1];
-        const gapHours = (parse(p.t) - parse(prev.t)) / 3600000;
-        if (gapHours > 2) {
-          d += ` M${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-          longGaps.push({ from: prev, to: p, hours: gapHours });
-        } else {
-          d += ` L${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-        }
-      });
-      plot.append(el("path", { d, class: "line-glow" }));
-      plot.append(el("path", { d, class: "line-main" }));
-
-      longGaps.forEach((gap) => {
-        const gx = (gap.from.x + gap.to.x) / 2;
-        plot.append(
-          el("line", {
-            x1: gx,
-            y1: m.top,
-            x2: gx,
-            y2: H - m.bottom,
-            class: "gap-line"
-          })
-        );
-        plot.append(
-          el(
-            "text",
-            {
-              x: gx,
-              y: y(10),
-              "text-anchor": "middle",
-              class: "gap-label"
-            },
-            `${Math.round(gap.hours)}h gap`
-          )
-        );
-      });
-
-      // dotted tail to snapshot
-      plot.append(el("line", {
-        x1: last.x, y1: last.y, x2: snapshotPoint.x, y2: snapshotPoint.y,
-        class: "snapshot-tail"
-      }));
-
-      points.forEach((p) => {
-        const dot = el("circle", { cx: p.x, cy: p.y, r: 4, class: "level-dot" });
-        const tip = el("title", {}, `${fmtUTC(p.t)} UTC · level ${p.level}`);
-        dot.append(tip);
-        plot.append(dot);
-      });
-
-      // labels for first and last
-      plot.append(el("text", { x: points[0].x - 8, y: points[0].y - 8, class: "level-label is-created", "text-anchor": "end" }, "L1 · created"));
-      plot.append(el("text", { x: last.x - 6, y: last.y - 12, class: "taste-label", "text-anchor": "end" }, `L${last.level} · ${levelClock}`));
-
-      // small "no further levels" label near snapshot
-      plot.append(el("text", { x: snapshotPoint.x, y: snapshotPoint.y + 18, class: "level-label is-snapshot", "text-anchor": "end", opacity: ".8" }, "snapshot"));
-    }
-
-    // rival's current level: known, but without a level-up timeline
-    if (rival.level != null) {
-      const rx = lastX - 12;
-      const ry = y(rival.level);
-      const diamond = el("path", {
-        d: `M${rx} ${ry - 6} L${rx + 6} ${ry} L${rx} ${ry + 6} L${rx - 6} ${ry} Z`,
-        class: "rival-diamond"
-      });
-      diamond.append(el("title", {}, `${rival.name} · level ${rival.level} · current level from poe.ninja · no level-up history`));
-      plot.append(diamond);
-      plot.append(el("text", { x: rx - 10, y: ry - 7, class: "rival-label", "text-anchor": "end" }, `L${rival.level} · current`));
-    }
-
-    // gap between the last corpse and the current run
-    if (taste.createdAt && graves.length) {
-      const createdX = x(parse(taste.createdAt));
-      const lastDeathX = x(parse(graves[0].diedAt));
-      const gapHours = Math.round((parse(taste.createdAt) - parse(graves[0].diedAt)) / 3600000);
-      const gapX = (lastDeathX + createdX) / 2;
-      if (createdX - lastDeathX > 80) {
-        plot.append(el("text", { x: gapX, y: y(6), "text-anchor": "middle", class: "gap-title" }, `${gapHours}h gap`));
-        plot.append(el("text", { x: gapX, y: y(6) + 15, "text-anchor": "middle", class: "gap-subtitle" }, "no recorded events"));
-      }
-    }
-
-    // legend
+    // Legend.
     const legend = $("#chart-legend");
     if (legend) {
       legend.innerHTML = `
-        <span class="legend-item"><i class="legend-swatch is-taste"></i> ${esc(taste.name)}</span>
-        <span class="legend-item"><i class="legend-swatch is-deaths"></i> deaths</span>
-        <span class="legend-item"><i class="legend-swatch is-rival"></i> ${esc(rival.name)} · current level</span>`;
+        <span class="legend-item"><i class="legend-swatch is-taste"></i> ${esc(taste.name)} · level line</span>
+        <span class="legend-item"><i class="legend-swatch is-rival"></i> ${esc(rival.name)} · current level reference</span>
+        ${rivalTracked.length >= 2 ? `<span class="legend-item"><i class="legend-swatch is-rival-track"></i> ${esc(rival.name)} · Pi-observed levels</span>` : ""}
+        <span class="legend-item"><i class="legend-swatch is-deaths"></i> fallen attempts (${graves.length})</span>
+        <span class="legend-item"><i class="legend-swatch is-current-run"></i> current run</span>`;
     }
 
-    // callout
+    // Tooltip wiring.
+    const tooltip = $("#chart-tooltip");
+    const stage = $("#chart-stage");
+    if (tooltip) {
+      const show = (event) => {
+        const hit = event.target?.closest?.("[data-tip-title]");
+        if (!hit) {
+          tooltip.hidden = true;
+          return;
+        }
+        tooltip.innerHTML = `<strong>${esc(hit.dataset.tipTitle)}</strong><span>${esc(hit.dataset.tipBody)}</span>`;
+        tooltip.hidden = false;
+        const rect = (stage || svg).getBoundingClientRect();
+        const width = tooltip.offsetWidth || 220;
+        const height = tooltip.offsetHeight || 48;
+        tooltip.style.left = `${Math.min(rect.width - width - 8, Math.max(8, event.clientX - rect.left + 14))}px`;
+        tooltip.style.top = `${Math.max(8, event.clientY - rect.top - height - 10)}px`;
+      };
+      svg.onpointermove = show;
+      svg.onpointerdown = show;
+      svg.onpointerleave = () => { tooltip.hidden = true; };
+    }
+
+    // Callout and highlight tiles.
     const callout = $("#chart-callout");
     if (callout) {
-      callout.innerHTML = `<strong>Active time: ${levelClock} to level ${taste.level}.</strong> ${wallClock ? `Wall clock: ${wallClock} (gaps over 30 minutes are capped in the active estimate). ` : ""}Character created +${lateHours}h into the league. ${esc(rival.name)} is level ${rival.level ?? "?"}; only the rival's current level is public, not a level-up timeline.`;
+      callout.innerHTML = `<strong>How to read:</strong> the blue line is <b>${esc(taste.name)}</b>'s logged level climb (L1 → L${currentLevel ?? "?"}). The gold dotted line is <b>${esc(rival.name)}</b>'s current level (L${rival.level ?? "?"}) from poe.ninja — a reference line, since the rival's level-up history is not public. Below the plot, red bars are your fallen league attempts and the blue bar is the current run.`;
+    }
+    const highlights = $("#race-highlights");
+    if (highlights) {
+      const fastest = gaps.slice().sort((a, b) => a.hours - b.hours)[0] || null;
+      const cutoff = Math.max(t1Safe, state.now) - 24 * 3600000;
+      let refLevel = 1;
+      points.forEach((p) => { if (p.t <= cutoff) refLevel = p.level; });
+      const last24 = currentLevel != null ? Math.max(0, currentLevel - refLevel) : null;
+      const tiles = [
+        ["Run created", createdAt ? `${fmtUTC(taste.createdAt)} UTC` : "—", createdAt ? `+${lateHours}h into league` : ""],
+        ["Fastest level", fastest ? `L${fastest.from.level} → L${fastest.to.level}` : "—", fastest ? `in ${fmtDuration(fastest.hours)}` : ""],
+        ["Last 24 hours", last24 != null ? `+${last24} level${last24 === 1 ? "" : "s"}` : "—", "from logged level-ups"],
+        ["Active vs wall clock", levelClock, wallClock ? `${wallClock} wall clock · gaps capped at 30m` : ""]
+      ];
+      highlights.innerHTML = tiles.map(([label, value, sub]) => `
+        <div class="race-highlight">
+          <span>${esc(label)}</span>
+          <strong>${esc(value)}</strong>
+          <small>${esc(sub)}</small>
+        </div>`).join("");
     }
 
-    // start mobile readers at the live end of the timeline, where the current run line is
+    // Start mobile readers at the live end of the timeline.
     const scroller = $("#chart-scroll");
     if (scrollMobile && scroller && window.innerWidth < 780) {
       requestAnimationFrame(() => {
         scroller.scrollLeft = scroller.scrollWidth - scroller.clientWidth;
       });
-    }
-
-    // campaign track under chart
-    const track = $("#campaign-track");
-    if (track && taste.campaign) {
-      track.className = "campaign-track is-large";
-      track.innerHTML = taste.campaign.checkpoints.map((c) => {
-        const classes = ["campaign-node"];
-        if (c.done) classes.push("is-done");
-        if (c.current) classes.push("is-current");
-        if (c.unknown) classes.push("is-unknown");
-        return `<span class="${classes.join(" ")}">${esc(c.label)}</span>`;
-      }).join("");
     }
   }
 
@@ -1116,91 +1419,221 @@
      Graveyard
   --------------------------------------------------------------- */
 
+  function fmtAgo(iso) {
+    const hours = (state.now - parse(iso)) / 3600000;
+    if (!Number.isFinite(hours)) return "—";
+    if (hours < 1) return `${Math.max(1, Math.round(hours * 60))}m ago`;
+    return `${fmtDuration(hours)} ago`;
+  }
+
   function renderGraveyard() {
     const { graveyard } = state.data;
-    const summary = $("#grave-summary");
-    if (summary) {
-      summary.innerHTML = `
-        <div class="grave-summary-item"><span class="grave-summary-value">${graveyard.leagueAttempts}</span><span class="grave-summary-label">attempts</span></div>
-        <div class="grave-summary-item"><span class="grave-summary-value">${graveyard.leagueDeaths}</span><span class="grave-summary-label">deaths</span></div>
-        <div class="grave-summary-item"><span class="grave-summary-value">${fmtPct(graveyard.survivalRate)}</span><span class="grave-summary-label">survival rate</span></div>
-        <div class="grave-summary-item"><span class="grave-summary-value">${fmtMinutes(graveyard.averageLifeMinutes)}</span><span class="grave-summary-label">average life</span></div>`;
+    const { rival, taste } = players();
+    const meDeaths = graveyard.leagueDeaths ?? 0;
+    const meAttempts = graveyard.leagueAttempts ?? 0;
+    const meSurvival = graveyard.survivalRate ?? 0;
+    const rivalDeaths = rival.deaths ?? 0;
+    const rivalTracked = rival.attempts ?? (rival.characters || []).length;
+    const rivalSurvival = rivalTracked ? Math.max(0, 1 - rivalDeaths / rivalTracked) : 0;
+    const lead = taste.level != null && rival.level != null ? taste.level - rival.level : null;
+    const leadLine = lead == null
+      ? "the level race is still being counted"
+      : lead > 0
+        ? `you lead the level race by ${lead} level${lead === 1 ? "" : "s"}`
+        : lead < 0
+          ? `the rival leads the level race by ${-lead} level${-lead === 1 ? "" : "s"}`
+          : "the level race is dead even";
+
+    // Rivalry banter banner.
+    const verdict = $("#casualty-verdict");
+    if (verdict) {
+      const rivalBetterSurvival = rivalSurvival > meSurvival;
+      const yourName = taste.account || "you";
+      const yourVerb = taste.account ? "has" : "have";
+      const banter = `${rival.account || "The rival"} has ${rivalDeaths} suspected corpse${rivalDeaths === 1 ? "" : "s"} and a ${fmtPct(rivalSurvival)} survival rate; ${yourName} ${yourVerb} donated ${meDeaths} confirmed corpse${meDeaths === 1 ? "" : "s"} (${fmtPct(meSurvival)} survival). ${rivalBetterSurvival ? "The rival is winning the staying-alive contest" : "You are winning the staying-alive contest"} — but ${leadLine}.`;
+      verdict.innerHTML = `
+        <span class="verdict-icon"><svg><use href="#i-skull"></use></svg></span>
+        <div>
+          <p class="kicker">The rivalry ledger</p>
+          <p class="verdict-copy">${esc(banter)}</p>
+        </div>`;
     }
 
+    // Side-by-side ledger comparison.
+    const summary = $("#grave-summary");
+    if (summary) {
+      const lastDead = (graveyard.characters || [])
+        .slice()
+        .sort((a, b) => parse(b.diedAt) - parse(a.diedAt))[0];
+      const rivalAlive = (rival.characters || []).filter((c) => c.status === "alive").length;
+      const meter = (fraction, label) => `
+        <div class="casualty-meter" title="${fmtPct(fraction)} survival rate">
+          <span style="width:${Math.max(4, Math.round(fraction * 100))}%"></span>
+          <small>${esc(label)}</small>
+        </div>`;
+      summary.innerHTML = `
+        <article class="casualty-player is-you">
+          <div class="casualty-player-head">
+            <span class="score-role">You · ${esc(taste.account || "local account")}</span>
+            <span class="current-pill">★ ${esc(taste.name)} · L${taste.level ?? "?"}</span>
+          </div>
+          <h3><span class="casualty-big is-blood">${meDeaths}</span> confirmed deaths</h3>
+          <p class="casualty-player-sub">${esc(taste.class || "Unknown")} is the one still standing · ${fmtAgo(taste.lastSeen || graveyard.current?.createdAt)} last seen</p>
+          <div class="casualty-stats">
+            <div><strong>${meAttempts}</strong><span>attempts</span></div>
+            <div><strong>${fmtPct(meSurvival)}</strong><span>survival</span></div>
+            <div><strong>${fmtMinutes(graveyard.averageLifeMinutes)}</strong><span>avg fallen life</span></div>
+            <div><strong>${fmtMinutes(graveyard.longestLifeMinutes)}</strong><span>longest fallen run</span></div>
+          </div>
+          ${meter(meSurvival, `${fmtPct(meSurvival)} survival · average life ${fmtMinutes(graveyard.averageLifeMinutes)}`)}
+          <p class="casualty-quip">${lastDead ? `Latest donation: <b>${esc(lastDead.name)}</b> (L${lastDead.level} ${esc(lastDead.class)}) in ${esc(lastDead.area)}, ${esc(fmtAgo(lastDead.diedAt))}.` : "No confirmed deaths yet. Suspiciously tidy."}</p>
+        </article>
+        <article class="casualty-player is-rival">
+          <div class="casualty-player-head">
+            <span class="score-role">Rival · ${esc(rival.account || "rival account")}</span>
+            <span class="current-pill">★ ${esc(rival.name)} · L${rival.level ?? "?"}</span>
+          </div>
+          <h3><span class="casualty-big is-gold">${rivalDeaths}</span> suspected deaths</h3>
+          <p class="casualty-player-sub">${esc(rival.class || "Unknown")} is the current rival character · ${rivalAlive} still in HC SSF</p>
+          <div class="casualty-stats">
+            <div><strong>${rivalTracked}</strong><span>characters tracked</span></div>
+            <div><strong>${fmtPct(rivalSurvival)}</strong><span>survival</span></div>
+            <div><strong>${rivalDeaths}</strong><span>in SSF Conquerors</span></div>
+            <div><strong>L${rival.level ?? "?"}</strong><span>current level</span></div>
+          </div>
+          ${meter(rivalSurvival, `${fmtPct(rivalSurvival)} survival · ${rivalTracked - rivalDeaths} still in HC SSF`)}
+          <p class="casualty-quip">Suspected deaths sit in <b>SSF Conquerors</b>, where hardcore characters go when they die. Cause of death: not exposed by poe.ninja.</p>
+        </article>`;
+    }
+
+    // Local confirmed deaths, newest first.
     const list = $("#grave-list");
-    if (!list) return;
-
-    const dead = graveyard.characters.map((g) => `
-      <article class="grave-card">
-        <div class="grave-top">
-          <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
-          <span class="grave-tag">Deceased</span>
-        </div>
-        <h3 class="grave-name">${esc(g.name)}</h3>
-        <p class="grave-meta">${esc(g.class)} · Level ${g.level}</p>
-        <div class="grave-life"><strong>${fmtMinutes(g.lifespanMinutes)}</strong><span>lifespan</span></div>
-        <p class="grave-area">Died in <b>${esc(g.area)}</b></p>
-        <p class="grave-cause">${esc(g.cause)}</p>
-      </article>`).join("");
-
-    const cur = graveyard.current;
-    const curAge = cur.createdAt ? (state.now - parse(cur.createdAt)) / 3600000 : null;
-    const currentCard = `
-      <article class="grave-card is-current">
-        <div class="grave-top">
-          <span class="grave-icon"><svg><use href="#i-eye"></use></svg></span>
-          <span class="grave-tag">Alive</span>
-        </div>
-        <h3 class="grave-name">${esc(cur.name)}</h3>
-        <p class="grave-meta">${esc(cur.class)} · Level ${cur.level}</p>
-        <div class="grave-life"><strong data-age-since="${esc(cur.createdAt)}">—</strong><span>wall clock</span></div>
-        <p class="grave-area">Currently in <b>${esc(getPlayer("taste")?.currentArea || "unknown")}</b></p>
-        <p class="grave-cause">Status: ${cur.status === "alive" ? "alive" : "deceased"}.</p>
-      </article>`;
-
-    list.innerHTML = dead + currentCard;
+    if (list) {
+      const longest = Math.max(1, graveyard.longestLifeMinutes || 1);
+      const dead = (graveyard.characters || [])
+        .slice()
+        .sort((a, b) => parse(b.diedAt) - parse(a.diedAt));
+      list.innerHTML = dead.map((g) => {
+        const accent = classAccent({ class: g.class });
+        const share = Math.max(5, Math.min(100, Math.round((g.lifespanMinutes / longest) * 100)));
+        const cause = g.cause && !/not recorded/i.test(g.cause)
+          ? g.cause
+          : "Cause not recorded by Client.txt";
+        return `
+          <article class="grave-card" style="--class-accent:${accent}">
+            <div class="grave-top">
+              <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
+              <span class="grave-tag">Confirmed</span>
+              <span class="grave-level">Lv ${g.level}</span>
+            </div>
+            <h3 class="grave-name">${esc(g.name)}</h3>
+            <p class="grave-meta">${esc(g.class)} · Level ${g.level}</p>
+            <div class="grave-life-row">
+              <div class="grave-life"><strong>${fmtMinutes(g.lifespanMinutes)}</strong><span>lifespan</span></div>
+              <div class="grave-when"><strong>${fmtUTC(g.diedAt)} UTC</strong><span>${esc(fmtAgo(g.diedAt))}</span></div>
+            </div>
+            <div class="grave-life-bar" title="${share}% of your longest fallen run"><span style="width:${share}%"></span></div>
+            <p class="grave-area">Fell in <b>${esc(g.area)}</b></p>
+            <p class="grave-cause">${esc(cause)}</p>
+          </article>`;
+      }).join("");
+      const note = $("#grave-list-note");
+      if (note) {
+        note.textContent = `Newest first · ${dead.length} confirmed · bar = lifespan vs longest fallen run (${fmtMinutes(graveyard.longestLifeMinutes)})`;
+      }
+    }
 
     const allTime = $("#graveyard-alltime");
     if (allTime) allTime.textContent = graveyard.allTimeNote;
 
+    // Rival's suspected ledger.
     const rivalEl = $("#rival-grave");
     if (rivalEl) {
-      const rival = getPlayer("drevakthar");
       const characters = rival.characters || [];
       const hc = characters.filter((c) => c.hc);
       const ssf = characters.filter((c) => !c.hc);
-      const label = (c) => `<b>${esc(c.name)}</b>${c.current ? " ★" : ""} (${c.level})`;
-      const ssfLine = ssf.length
-        ? `${ssf.map(label).join(", ")} ${ssf.length === 1 ? "sits" : "sit"} in SSF Conquerors — the league where dead hardcore characters go.`
-        : "No SSF characters are visible, so there are no suspected deaths yet.";
+      const dead = ssf.slice().sort((a, b) => (b.level || 0) - (a.level || 0));
+      const label = (c) => `<b>${esc(c.name)}</b>${c.current ? " ★" : ""} (L${c.level ?? "?"}${c.class ? ` ${esc(c.class)}` : ""})`;
       const hcLine = hc.length
-        ? `${hc.map(label).join(", ")} ${hc.length === 1 ? "is" : "are"} in HC SSF; ★ ${esc(rival.name)} is the current (last logged-in) character.`
+        ? `${hc.map(label).join(", ")} are still in HC SSF; ★ ${esc(rival.name)} (${esc(rival.class || "current")}) is the current (last logged-in) character.`
         : "No hardcore character is currently visible.";
-      const sheetLine = rival.class && rival.class !== "Unknown"
-        ? `The current ${esc(rival.name)} (${esc(rival.class)}) sheet and gear are public; the cause of the suspected deaths is not recorded.`
-        : "poe.ninja has not fetched this account's current class or gear yet, so the cause of the suspected deaths remains a mystery.";
       const profileLink = rival.profileUrl
-        ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">
-             <svg><use href="#i-link"></use></svg> poe.ninja
-           </a>`
+        ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>`
         : "";
+      const deadCards = dead.map((c) => {
+        const accent = classAccent({ class: c.class });
+        return `
+          <article class="grave-card rival-card" style="--class-accent:${accent}">
+            <div class="grave-top">
+              <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
+              <span class="grave-tag is-suspected">Suspected</span>
+              <span class="grave-level">Lv ${c.level ?? "?"}</span>
+            </div>
+            <h3 class="grave-name">${esc(c.name)}</h3>
+            <p class="grave-meta">${esc(c.class || "Class not fetched")} · Level ${c.level ?? "?"}</p>
+            <div class="grave-rival-fact"><span>League</span><strong>SSF Conquerors</strong></div>
+            <p class="grave-area">No longer in HC SSF — sitting in <b>SSF Conquerors</b>.</p>
+            <p class="grave-cause">Inferred hardcore death: the parent league is where dead HC characters land.</p>
+          </article>`;
+      }).join("");
 
       rivalEl.innerHTML = `
         <div class="rival-grave-head">
           <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
           <div>
-            <p class="kicker">The other account</p>
-            <h3 id="rival-grave-title">${esc(rival.account || "Rival")}'s suspected ledger</h3>
+            <p class="kicker">The rival's ledger</p>
+            <h3 id="rival-grave-title">${esc(rival.account || "Rival")} · suspected deaths</h3>
           </div>
           ${profileLink}
         </div>
-        <div class="rival-grave-grid">
-          <div><strong>${rival.attempts}</strong><span>characters visible</span></div>
-          <div><strong>${rival.deaths}</strong><span>suspected deaths</span></div>
-          <div><strong>${rival.level}</strong><span>current level</span></div>
+        <div class="rival-grave-layout">
+          <div class="rival-grave-summary">
+            <div class="rival-grave-grid">
+              <div><strong>${rivalTracked}</strong><span>characters tracked</span></div>
+              <div><strong>${rivalDeaths}</strong><span>suspected deaths</span></div>
+              <div><strong>${fmtPct(rivalSurvival)}</strong><span>survival rate</span></div>
+              <div><strong>L${rival.level ?? "?"}</strong><span>current level</span></div>
+            </div>
+            <p class="rival-grave-note">${hcLine}</p>
+            <p class="rival-grave-fine">League-cycle view only. The rival's all-time character count before this league is not exposed by poe.ninja; dead HC characters migrate to SSF Conquerors, which is why these deaths are inferred rather than confirmed.</p>
+          </div>
+          <div class="rival-dead-grid">
+            ${deadCards || `<div class="skill-side-empty"><p>No suspected deaths — suspiciously tidy.</p></div>`}
+          </div>
+        </div>`;
+    }
+
+    // Everybody still breathing.
+    const standingEl = $("#still-standing");
+    if (standingEl) {
+      const standingSide = (p, role) => {
+        const alive = (p.characters || []).filter((c) => c.status === "alive");
+        return `
+          <div class="standing-side">
+            <div class="standing-head">
+              <div><p class="kicker">${esc(role)}</p><h3>${esc(p.account || "")}</h3></div>
+              <span class="standing-count">${alive.length} alive</span>
+            </div>
+            <div class="standing-chips">
+              ${alive.map((c) => `
+                <article class="standing-chip${c.current ? " is-current" : ""}">
+                  <div class="standing-chip-top">
+                    <span class="standing-level">Lv ${c.level ?? "?"}</span>
+                    ${c.current ? '<span class="roster-badge is-current">★ Current</span>' : '<span class="roster-badge is-alive">HC SSF</span>'}
+                  </div>
+                  <h4>${esc(c.name)}</h4>
+                  <p>${esc(c.class || "Class not fetched")}</p>
+                </article>`).join("") || '<p class="skill-none">Nobody alive.</p>'}
+            </div>
+          </div>`;
+      };
+      standingEl.innerHTML = `
+        <div class="standing-title">
+          <span class="grave-icon"><svg><use href="#i-eye"></use></svg></span>
+          <div><p class="kicker">Still breathing</p><h3>Still standing</h3></div>
+          <p class="standing-note">The last-logged-in character on each account is highlighted in gold; everyone else is waiting on the bench.</p>
         </div>
-        <p class="rival-grave-note">${ssfLine} ${hcLine} ${sheetLine}</p>
-        <p class="rival-grave-fine">League-cycle view only. The all-time character count before this league is not exposed by poe.ninja.</p>`;
+        <div class="standing-grid">${standingSide(rival, "The rival")}${standingSide(taste, "You")}</div>`;
     }
   }
 

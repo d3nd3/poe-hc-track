@@ -206,6 +206,60 @@ JSON without the character sheet and model.
 The rendering code picks up any of those fields automatically. If a field is
 missing, the UI shows a deliberate blank rather than a fake number.
 
+## 24/7 Raspberry Pi progress tracker
+
+The lightweight 24/7 poller runs on `pi4` (Raspberry Pi 4, Debian aarch64) in
+`/home/pi/poe-hc-track`, driven by cron every five minutes through
+`scripts/pi_track.sh`. It uses only Python's standard library and the public
+poe.ninja profile JSON; the heavier full-sheet/model scrape stays on the
+desktop PC when the game is closed.
+
+How it stores history without exploding in size:
+
+1. **Every poll:** fetch both profiles, diff the normalized rosters, and keep
+   only the latest state per account in SQLite
+   (`/home/pi/poe-tracker/progress.sqlite3`). Unchanged polls write nothing to
+   the website and make no git commit.
+2. **Only on a meaningful change:** append one event row and one compact
+   roster snapshot (character name, level, class, league, current flag — about
+   1–2 KB). Event types are `level_up`, `ascended`, `current_changed`,
+   `character_seen`, `character_removed`, `death_suspected`,
+   `level_correction`, and `tracker_started`.
+3. **Never per poll:** Path of Building exports, item mods, icons, or full
+   gear snapshots. The compact snapshots make level-up-triggered history cheap
+   while still letting the race graph plot future rival level-ups observed
+   over time.
+4. When new events exist, the Pi exports `data/progress.json` and commits/pushes
+   just that file. The website reads it for the Pi tracker chip, the events
+   feed in the Data tab, and future tracked points on the race graph.
+
+Manual run on the Pi:
+
+```bash
+ssh pi4
+/home/pi/poe-hc-track/scripts/pi_track.sh
+tail -40 /home/pi/poe-tracker/tracker.log
+```
+
+Cron line installed for `pi`:
+
+```cron
+*/5 * * * * /home/pi/poe-hc-track/scripts/pi_track.sh
+```
+
+On a fresh Pi:
+
+```bash
+ssh pi4
+git clone git@github.com:d3nd3/poe-hc-track.git ~/poe-hc-track
+crontab -e   # add the */5 line above
+```
+
+The DB stays outside the repo and is bootstrapped automatically from an
+existing `data/progress.json` on first run, so no initial observation is
+duplicated. An event roughly every level-up or roster change means well under
+a megabyte of site JSON per league; the SQLite file stays similarly tiny.
+
 ## The poe.ninja connection
 
 **Connected.** The local account is verified and has access to poe.ninja at
@@ -228,10 +282,13 @@ assets/css/style.css          the whole look
 assets/js/app.js              data loading, tabs, charts, clocks
 assets/img/*.webp             class portraits from the official PoE2 site
 data/snapshot.json            the single source of truth
+data/progress.json            event-sourced 24/7 Pi tracker export
 scripts/parse_client_log.py   local log extractor
 scripts/refresh_ladder.py     ladder snapshot refresher
 scripts/refresh_snapshot.py   combined local + ninja + ladder updater
 scripts/scrape_ninja.mjs      headless poe.ninja character-list scraper
+scripts/track_progress.py     lightweight 24/7 progress poller + SQLite event log
+scripts/pi_track.sh           Pi cron wrapper (flock, log, git push on change)
 scripts/autoupdate.sh         cron wrapper (lock, log, push)
 package.json                  Playwright dependency for the scraper
 .github/workflows/pages.yml   GitHub Pages deployment
