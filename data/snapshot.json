@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T01:30:01Z",
+    "generatedAt": "2026-12-20T11:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for Drevakthar and a_question_of_taste.",
@@ -31,8 +31,8 @@
       "lastSeenNote": "poe.ninja profile; character sheet not fetched",
       "currentArea": null,
       "act": null,
-      "deaths": 6,
-      "attempts": 9,
+      "deaths": 7,
+      "attempts": 11,
       "timeToLevelHours": null,
       "levelsPerHour": null,
       "rank": null,
@@ -43,6 +43,16 @@
         "Level 33"
       ],
       "characters": [
+        {
+          "name": "Vaelthakir",
+          "level": 27,
+          "hc": true
+        },
+        {
+          "name": "In Builds section",
+          "level": 27,
+          "hc": false
+        },
         {
           "name": "Drevazhen",
           "level": 33,
@@ -94,7 +104,7 @@
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 70,
       "quip": "Level 33 Martial. 4 levels ahead.",
-      "notes": "poe.ninja sheet: Level 33 Martial. 747 life · 43 ES · 493 armour · 7% / 17% / 23% / 0% resists. The profile shows 9 league characters. HC SSF: Drevazhen (33), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (33), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
+      "notes": "poe.ninja sheet: Level 33 Martial. 747 life · 43 ES · 493 armour · 7% / 17% / 23% / 0% resists. The profile shows 11 league characters. HC SSF: Vaelthakir (27), Drevazhen (33), Drevakhai (2), Drevakthar (30). SSF Conquerors: In Builds section (27), In Builds section (33), In Builds section (30), Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3). In Hardcore, dead characters move to the parent SSF league, so the SSF characters are suspected deaths.",
       "history": [],
       "campaign": null,
       "sheet": {
@@ -615,7 +625,7 @@
       "ascendancy": null,
       "level": 29,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-20T01:07:30Z",
+      "lastSeen": "2026-12-20T10:38:23Z",
       "lastSeenNote": "G3 town",
       "currentArea": "G3 town",
       "act": 1,
@@ -918,30 +928,30 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-19T23:30:21Z",
+    "generatedAt": "2026-12-20T11:00:17Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 84,
-    "medianLevel": 88,
-    "meanLevel": 89.0,
+    "medianLevel": 89,
+    "meanLevel": 89.5,
     "bins": [
       {
         "level": 80,
-        "count": 109
+        "count": 20
       },
       {
         "level": 85,
-        "count": 476
+        "count": 526
       },
       {
         "level": 90,
-        "count": 333
+        "count": 362
       },
       {
         "level": 95,
-        "count": 81
+        "count": 91
       },
       {
         "level": 100,
@@ -951,43 +961,43 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 328
+        "count": 322
       },
       {
         "class": "Duelist",
-        "count": 169
+        "count": 166
       },
       {
         "class": "Witch",
-        "count": 142
+        "count": 141
       },
       {
         "class": "Sorceress",
-        "count": 118
+        "count": 122
       },
       {
         "class": "Monk",
-        "count": 93
+        "count": 94
       },
       {
         "class": "Shadow",
-        "count": 45
+        "count": 47
       },
       {
         "class": "Mercenary",
-        "count": 43
+        "count": 45
       },
       {
         "class": "Huntress",
-        "count": 27
+        "count": 28
       },
       {
         "class": "Ranger",
-        "count": 18
+        "count": 17
       },
       {
         "class": "Druid",
-        "count": 16
+        "count": 17
       },
       {
         "class": "Witchb",
