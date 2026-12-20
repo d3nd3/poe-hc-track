@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-20T19:00:01Z",
+    "generatedAt": "2026-12-20T19:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -638,9 +638,9 @@
       "ascendancy": null,
       "level": 35,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-20T17:04:02Z",
-      "lastSeenNote": "Act 3, area 3",
-      "currentArea": "Act 3, area 3",
+      "lastSeen": "2026-12-20T19:29:30Z",
+      "lastSeenNote": "Act 3, area 4",
+      "currentArea": "Act 3, area 4",
       "act": 3,
       "deaths": 9,
       "attempts": 11,
@@ -658,7 +658,7 @@
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 75,
       "quip": "Level 35. 9 deaths this league.",
-      "notes": "Current character (last logged in): level 35 Disciple of Varashta. 674 life · 1431 ES · 593 mana · 276 armour · 50% / -19% / 58% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 3.",
+      "notes": "Current character (last logged in): level 35 Disciple of Varashta. 674 life · 1431 ES · 593 mana · 276 armour · 50% / -19% / 58% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 4.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -803,8 +803,8 @@
       ],
       "campaign": {
         "act": 3,
-        "furthestArea": "Act 3, area 3",
-        "currentArea": "Act 3, area 3",
+        "furthestArea": "Act 3, area 4",
+        "currentArea": "Act 3, area 4",
         "checkpoints": [
           {
             "label": "Act 3",
@@ -824,12 +824,12 @@
           {
             "label": "Area 3",
             "done": true,
-            "current": true
+            "current": false
           },
           {
             "label": "Area 4",
-            "done": false,
-            "current": false
+            "done": true,
+            "current": true
           },
           {
             "label": "Area 5",
