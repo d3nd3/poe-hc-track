@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Wraeclast Deathwatch — HC SSF Conquerors of Wraeclast</title>
-  <meta name="description" content="A HC SSF tracker for two Path of Exile 2 characters in the Conquerors of Wraeclast league: levels, deaths, builds, skill groups, and equipped items.">
+  <meta name="description" content="A HC SSF tracker for two Path of Exile 2 accounts in the Conquerors of Wraeclast league: current characters, deaths, builds, skill groups, and equipped items.">
   <meta name="theme-color" content="#0b0907">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0907'/%3E%3Cpath d='M18 14h28v5H18zm4 5h20l-4 10 6 8v13H20V37l6-8z' fill='%23c9a227'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%230b0907'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261213-7">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
         <strong>VS</strong>
       </div>
       <article class="score-person" id="score-taste">
-        <div class="score-person-loading">Reading your character…</div>
+        <div class="score-person-loading">Reading your current character…</div>
       </article>
     </div>
     <div class="hero-stats" id="hero-stats" aria-label="League snapshot">
@@ -91,29 +91,42 @@
 
   <main id="main" class="wrap tab-shell">
     <section class="tab-panel is-active" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <section class="section" id="roster" aria-labelledby="roster-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Account rosters</p>
+          <h2 id="roster-title">Who's logged in</h2>
+        </div>
+        <p class="section-note" id="roster-note">The current character — the one each account last logged into on poe.ninja — is the default everywhere on this page. Dead characters stay in the ledger.</p>
+      </div>
+      <div class="roster-grid" id="roster-grid">
+        <div class="panel loading-cell">Reading account rosters…</div>
+      </div>
+    </section>
+
       <section class="section" id="tape" aria-labelledby="tape-title">
       <div class="section-head">
         <div>
-          <p class="kicker">Snapshot comparison</p>
+          <p class="kicker">Current characters · snapshot comparison</p>
           <h2 id="tape-title">Head to Head</h2>
         </div>
-        <p class="section-note">Confirmed local log events and public poe.ninja data. Inferred values are marked with a footnote.</p>
+        <p class="section-note" id="tape-note-head">Both public poe.ninja profiles are live. Each side shows the account's current (last logged-in) character; confirmed local deaths and suspected rival deaths are marked with a footnote.</p>
       </div>
       <div class="panel table-panel">
         <table class="tape-table">
-          <caption class="sr-only">Character comparison between Drevakthar and a_question_of_taste</caption>
+          <caption class="sr-only">Current character comparison between the rival account and your account</caption>
           <thead>
             <tr>
               <th scope="col">Measure</th>
-              <th scope="col" class="col-rival">Drevakthar</th>
-              <th scope="col" class="col-you">a_question_of_taste</th>
+              <th scope="col" class="col-rival" id="tape-rival-head">Drevakthar</th>
+              <th scope="col" class="col-you" id="tape-you-head">You</th>
             </tr>
           </thead>
           <tbody id="tape-body">
             <tr><td colspan="3" class="loading-cell">Loading comparison…</td></tr>
           </tbody>
         </table>
-        <p class="tape-footnote"><b>*</b> Drevakthar's two deaths are inferred: his level 3 characters now sit in SSF Conquerors, where hardcore characters go when they die. a_question_of_taste's three are confirmed in the client log.</p>
+        <p class="tape-footnote" id="tape-footnote"><b>*</b> Loading death ledger…</p>
       </div>
     </section>
     </section>
@@ -125,7 +138,7 @@
           <p class="kicker">Character sheets</p>
           <h2 id="builds-title">Skills &amp; Build</h2>
         </div>
-        <p class="section-note">Drevakthar's public poe.ninja sheet and grouped gem setups. a_question_of_taste has a class, a level, and no public sheet yet.</p>
+        <p class="section-note" id="builds-note">Current characters' public poe.ninja sheets and grouped gem setups for both accounts. The current (last logged-in) character is shown by default.</p>
       </div>
       <div class="panel skills-panel">
         <div class="skills-panel-head">
@@ -147,7 +160,7 @@
           <p class="kicker">Equipment</p>
           <h2 id="gear-title">Equipped Inventory</h2>
         </div>
-        <p class="section-note">Drevakthar's equipped items from the poe.ninja character model. The local client log does not record a_question_of_taste's equipment.</p>
+        <p class="section-note" id="gear-note">Equipped items and flasks for both current characters, pulled from each public poe.ninja character model.</p>
       </div>
       <div class="gear-layout" id="gear-grid">
         <div class="panel loading-cell">Loading inventory…</div>
@@ -169,7 +182,7 @@
         <div class="chart-scroll" id="chart-scroll">
           <svg id="race-chart" viewBox="0 0 940 420" role="img" aria-labelledby="race-chart-title race-chart-desc">
             <title id="race-chart-title">Level progression over league time</title>
-            <desc id="race-chart-desc">Level progression for a_question_of_taste with death markers, plus Drevakthar's current level from his public profile.</desc>
+            <desc id="race-chart-desc">Level progression for your current local character with death markers, plus the rival's current level from the public poe.ninja profile.</desc>
           </svg>
         </div>
         <p class="chart-scroll-hint" aria-hidden="true">Swipe to pan the timeline →</p>
@@ -188,15 +201,15 @@
           <p class="kicker">Local deaths</p>
           <h2 id="graveyard-title">Casualties</h2>
         </div>
-        <p class="section-note">Local characters recovered from Client.txt. Drevakthar's suspected deaths are inferred from HC→SSF migration.</p>
+        <p class="section-note" id="graveyard-note">Your league deaths are confirmed in Client.txt. The rival's suspected deaths are inferred from HC→SSF migration on poe.ninja.</p>
       </div>
       <div class="grave-summary" id="grave-summary"></div>
       <div class="grave-list" id="grave-list"></div>
       <div class="panel grave-note-panel">
         <svg class="grave-note-icon"><use href="#i-skull"></use></svg>
         <div>
-          <h3>All-time character count</h3>
-          <p id="graveyard-alltime">All-time character count since PoE2 release is unknown until the account is connected to poe.ninja.</p>
+          <h3>Account ledger</h3>
+          <p id="graveyard-alltime">Your confirmed deaths and the character count indexed by poe.ninja in this league.</p>
         </div>
       </div>
       <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
@@ -215,11 +228,11 @@
             <span class="oracle-sigil"><svg><use href="#i-eye"></use></svg></span>
             <div>
               <p class="oracle-label">Projection for</p>
-              <h3 id="oracle-subject">a_question_of_taste</h3>
+              <h3 id="oracle-subject">Current character</h3>
             </div>
             <div class="oracle-toggle" role="group" aria-label="Choose a character to project">
-              <button type="button" data-oracle-target="taste" class="is-active">Taste</button>
-              <button type="button" data-oracle-target="drevakthar">Drevakthar</button>
+              <button type="button" data-oracle-target="taste" class="is-active">You</button>
+              <button type="button" data-oracle-target="drevakthar">Rival</button>
             </div>
           </div>
           <dl class="oracle-facts">
@@ -293,11 +306,11 @@
         <div class="join-copy">
           <p class="kicker">Data &amp; connect</p>
           <h2 id="join-title">Data sources &amp; connection</h2>
-          <p>Drevakthar's public poe.ninja sheet supplies class, stats, skill groups, and equipped items. The local client log supplies a_question_of_taste's levels, areas, and deaths. The Sorceress sheet and inventory will appear when the account can be connected.</p>
+          <p>Both accounts are connected on poe.ninja now. Each profile supplies the account's current (last logged-in) character, roster, class, stats, skill groups, equipped items, flasks, and Path of Building export. The local Client.txt still supplies your level history, areas, confirmed deaths, and graveyard.</p>
           <ol class="join-steps">
-            <li><strong>Drevakthar:</strong> poe.ninja sheet and character model fetched. Refresh on poe.ninja when gear changes.</li>
-            <li><strong>You:</strong> connect poe.ninja after support restores the account. The client log covers levels and areas meanwhile.</li>
-            <li><strong>Both:</strong> public <code>/poe2/profile/…</code> links are enough; the local tracker refreshes every 30 minutes.</li>
+            <li><strong>Rival · <span id="join-rival-account">4lfalfa#4706</span>:</strong> public poe.ninja profile <code>4lfalfa-4706</code>. Current character: <span id="join-rival-char">—</span>.</li>
+            <li><strong>You · <span id="join-taste-account">d3nd3#3053</span>:</strong> verified poe.ninja profile <code>d3nd3-3053</code>, merged with Client.txt. Current character: <span id="join-taste-char">—</span>.</li>
+            <li><strong>Default:</strong> each side shows poe.ninja's <code>isCurrent</code> (★) character — the one last logged into — ahead of higher-level bench characters. The tracker refreshes every 30 minutes.</li>
           </ol>
           <p class="join-fine">Read-only OAuth, 90 days, revocable. No password is shared.</p>
         </div>
@@ -305,8 +318,8 @@
           <div class="scry-lines" aria-hidden="true"></div>
           <p class="join-aside-label">Sources</p>
           <ul class="connected-list">
-            <li><span class="dot dot-alive"></span> a_question_of_taste <small>local log</small></li>
-            <li><span class="dot dot-alive"></span> Drevakthar <small>poe.ninja · fetched</small></li>
+            <li><span class="dot dot-alive"></span> <span id="join-rival-source">4lfalfa#4706</span> <small>poe.ninja · live</small></li>
+            <li><span class="dot dot-alive"></span> <span id="join-taste-source">d3nd3#3053</span> <small>poe.ninja + Client.txt</small></li>
           </ul>
           <div class="join-actions">
             <a class="btn btn-primary" href="https://poe.ninja/poe2" target="_blank" rel="noopener noreferrer">
@@ -315,7 +328,7 @@
             </a>
             <a class="btn btn-ghost" href="#builds">Open skills &amp; build</a>
           </div>
-          <p class="join-tiny">The missing sheet and inventory belong to a_question_of_taste. The tracker will pick them up once a public profile exists.</p>
+          <p class="join-tiny">Current characters are chosen by poe.ninja's ★ / <code>isCurrent</code> flag, not by highest level. Both gear panels and gem groups now fill from their public character models.</p>
         </div>
       </div>
     </section>
@@ -328,12 +341,12 @@
       </div>
       <div class="method-grid">
         <div class="panel method-card">
-          <h3>a_question_of_taste</h3>
-          <p>Level-ups, area changes, and deaths parsed from the local <code>Client.txt</code>. The active clock is estimated from event gaps capped at 30 minutes; wall-clock time includes downtime.</p>
+          <h3>You · d3nd3#3053</h3>
+          <p>The verified public poe.ninja profile <code>d3nd3-3053</code> supplies the current (last logged-in) character, roster, class, stats, skill groups, equipped items, flasks, and Path of Building code. Local <code>Client.txt</code> adds level-ups (including ascendancy labels), areas, confirmed deaths, and the graveyard. The active clock is estimated from event gaps capped at 30 minutes.</p>
         </div>
         <div class="panel method-card">
-          <h3>Drevakthar</h3>
-          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply class, stats, skill groups, equipped items, flasks, and the Path of Building code. The two level 3 characters in SSF Conquerors are counted as suspected HC deaths. Level-up history is not exposed.</p>
+          <h3>Rival · 4lfalfa#4706</h3>
+          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply the current character (poe.ninja <code>isCurrent</code> ★, not highest level), roster, classes, stats, skill groups, equipped items, flasks, and Path of Building code. Characters sitting in SSF Conquerors are counted as suspected HC deaths. Level-up history is not exposed.</p>
         </div>
         <div class="panel method-card">
           <h3>The ladder</h3>
@@ -354,7 +367,7 @@
         <span class="brand-mark"><svg><use href="#i-skull"></use></svg></span>
         <div>
           <strong>The Wraeclast Deathwatch</strong>
-          <p>HC SSF Conquerors of Wraeclast tracker.</p>
+          <p>HC SSF Conquerors of Wraeclast tracker · current characters &amp; death ledger.</p>
         </div>
       </div>
       <div class="footer-meta">
@@ -368,6 +381,6 @@
     <div class="noscript">This tracker needs JavaScript. The raw data is in <code>data/snapshot.json</code>.</div>
   </noscript>
 
-  <script src="assets/js/app.js?v=20261213-7" defer></script>
+  <script src="assets/js/app.js?v=20261220-1" defer></script>
 </body>
 </html>

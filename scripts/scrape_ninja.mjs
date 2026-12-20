@@ -35,7 +35,11 @@ const parseCharacterPage = (text) => {
     return match ? Number(match[0]) : null;
   };
 
-  const header = text.match(/Level\s+(\d+)\s+([A-Za-z]+)/);
+  // poe.ninja shows the ascendancy here once the character has one, e.g.
+  // "Level 34 Disciple of Varashta" or "Level 42 Titan". Capture the whole
+  // line instead of only the first word (which used to truncate "Martial
+  // Artist" to "Martial" and "Disciple of Varashta" to "Disciple").
+  const header = text.match(/Level\s+(\d+)\s+([^\n]+)/);
   const lastFetchedText = text.match(/LAST FETCHED\n([^\n]+)/)?.[1]?.trim() || null;
 
   const skillsBlock =
@@ -60,7 +64,7 @@ const parseCharacterPage = (text) => {
 
   return {
     level: header ? Number(header[1]) : null,
-    class: header ? header[2] : null,
+    class: header ? header[2].trim() : null,
     ascendancy: null,
     lastFetchedText,
     sheet: {
@@ -133,7 +137,8 @@ const compactGear = (model) => {
     Helm: "Helmet",
     BodyArmour: "Body Armour",
     Ring: "Ring 1",
-    Ring2: "Ring 2"
+    Ring2: "Ring 2",
+    Weapon2: "Weapon Swap"
   };
   const order = {
     Helm: 0,
@@ -141,11 +146,12 @@ const compactGear = (model) => {
     BodyArmour: 2,
     Weapon: 3,
     Offhand: 4,
-    Gloves: 5,
-    Belt: 6,
-    Ring: 7,
-    Ring2: 8,
-    Boots: 9
+    Weapon2: 5,
+    Gloves: 6,
+    Belt: 7,
+    Ring: 8,
+    Ring2: 9,
+    Boots: 10
   };
   const flaskLabels = { 0: "Life Flask", 1: "Mana Flask", 2: "Charm" };
 
@@ -229,19 +235,53 @@ const launch = async () => {
   return { browser, page };
 };
 
+const normalizeHref = (href) => {
+  try {
+    return decodeURIComponent(new URL(href, "https://poe.ninja").pathname).toLowerCase();
+  } catch {
+    return String(href || "").toLowerCase();
+  }
+};
+
+const cleanClass = (value) =>
+  String(value || "")
+    .replace(/\s+/g, " ")
+    .trim() || null;
+
 const main = async () => {
   let { browser, page } = await launch();
   try {
+    // The profile table is rendered from this API. Capturing the JSON gives
+    // us poe.ninja's own `isCurrent` flag (the character the account last
+    // logged into) instead of guessing by highest level.
+    let profileCharacters = null;
+    page.on("response", async (response) => {
+      if (!/\/poe2\/api\/profile\/characters\/[^/]+\/\d+/.test(response.url())) return;
+      try {
+        const payload = await response.json();
+        if (Array.isArray(payload)) profileCharacters = payload;
+      } catch {
+        /* fall back to the DOM table below */
+      }
+    });
+
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
 
     // Give the profile table and the cookie banner time to settle.
-    await page.waitForTimeout(10000);
+    await page.waitForTimeout(8000);
 
     const consent = page.getByText("Continue with Recommended Cookies", { exact: true });
     if (await consent.count()) {
       await consent.first().click().catch(() => {});
       await page.waitForTimeout(1200);
     }
+
+    for (let attempt = 0; attempt < 16; attempt += 1) {
+      const hasLinks = await page.locator('a[href*="/character/"]').count();
+      if (profileCharacters || hasLinks) break;
+      await page.waitForTimeout(500);
+    }
+    await page.waitForTimeout(500);
 
     const title = await page.title();
     if (/just a moment|attention required/i.test(title)) {
@@ -255,42 +295,86 @@ const main = async () => {
         const href = anchor.getAttribute("href") || "";
         const row = anchor.closest("tr");
         const cells = row ? Array.from(row.querySelectorAll("td")) : [];
+        const classImg = row?.querySelector("img[title], img[alt]");
         return {
           name: (anchor.textContent || "").trim(),
           href,
           levelText: cells[1]?.innerText?.trim() || "",
-          rowText: row?.innerText?.trim() || ""
+          rowText: row?.innerText?.trim() || "",
+          classTitle: classImg?.getAttribute("title") || classImg?.getAttribute("alt") || null,
+          classIcon: classImg?.getAttribute("src") || null,
+          current: Boolean(row?.innerText?.includes("★"))
         };
       })
     );
 
-    const seen = new Set();
+    const urlParts = new URL(url).pathname.split("/").filter(Boolean);
+    let accountSlug = urlParts[2] || null;
     const characters = [];
-    let accountSlug = null;
 
-    for (const row of rows) {
-      if (!row.href || seen.has(row.href)) continue;
-      seen.add(row.href);
-
-      const parts = row.href.split("/").filter(Boolean);
-      // /poe2/profile/<account>/<leagueSlug>/character/<name>
-      const account = parts[2] || "";
-      const leagueSlug = parts[3] || "";
-      if (account && !accountSlug) accountSlug = account;
-      const levelMatch = row.levelText.match(/\d+/);
-      const level = levelMatch ? Number(levelMatch[0]) : null;
-      const isHc = /hcssf/i.test(leagueSlug);
-
-      characters.push({
-        name: row.name,
-        level,
-        leagueSlug,
-        league: isHc
-          ? "HC SSF Conquerors of Wraeclast"
-          : "SSF Conquerors of Wraeclast",
-        hc: isHc,
-        href: new URL(row.href, "https://poe.ninja").href
-      });
+    if (Array.isArray(profileCharacters) && profileCharacters.length) {
+      const rowsByHref = new Map(
+        rows.filter((row) => row.href).map((row) => [normalizeHref(row.href), row])
+      );
+      for (const item of profileCharacters) {
+        if (!item?.name) continue;
+        const leagueSlug = item.leagueUrl || "";
+        const league =
+          item.league ||
+          (/hcssf/i.test(leagueSlug)
+            ? "HC SSF Conquerors of Wraeclast"
+            : "SSF Conquerors of Wraeclast");
+        const href = `https://poe.ninja/poe2/profile/${accountSlug || "unknown"}/${leagueSlug}/character/${encodeURIComponent(item.name)}`;
+        const row = rowsByHref.get(normalizeHref(href)) || null;
+        const fallbackHc = /HC SSF/i.test(league) || /hcssf/i.test(leagueSlug);
+        characters.push({
+          name: item.name,
+          level: item.level ?? null,
+          class: cleanClass(item.className || row?.classTitle || null),
+          hc: typeof item.hc === "boolean" ? item.hc : fallbackHc,
+          current: typeof item.isCurrent === "boolean" ? item.isCurrent : Boolean(row?.current),
+          league,
+          leagueSlug,
+          updated: item.updated || null,
+          eligibility: item.eligibility?.type || null,
+          skills: (item.skills || []).map((skill) => skill?.name).filter(Boolean),
+          classIcon: row?.classIcon || null,
+          href
+        });
+      }
+    } else {
+      // DOM fallback for when the profile API response is not captured.
+      const seen = new Set();
+      for (const row of rows) {
+        if (!row.href || seen.has(row.href)) continue;
+        seen.add(row.href);
+        const parts = row.href.split("/").filter(Boolean);
+        // /poe2/profile/<account>/<leagueSlug>/character/<name>
+        const account = parts[2] || "";
+        const leagueSlug = parts[3] || "";
+        if (account && !accountSlug) accountSlug = account;
+        if (parts[4] !== "character") continue;
+        if (!row.name || /^in builds section$/i.test(row.name)) continue;
+        const levelMatch = row.levelText.match(/\d+/);
+        const level = levelMatch ? Number(levelMatch[0]) : null;
+        const isHc = /hcssf/i.test(leagueSlug);
+        characters.push({
+          name: row.name,
+          level,
+          class: cleanClass(row.classTitle),
+          hc: isHc,
+          current: row.current || /★/.test(row.rowText),
+          league: isHc
+            ? "HC SSF Conquerors of Wraeclast"
+            : "SSF Conquerors of Wraeclast",
+          leagueSlug,
+          updated: null,
+          eligibility: null,
+          skills: [],
+          classIcon: row.classIcon,
+          href: new URL(row.href, "https://poe.ninja").href
+        });
+      }
     }
 
     if (!characters.length) {
@@ -299,23 +383,29 @@ const main = async () => {
       return;
     }
 
+    // Current character = the one the account last logged into (poe.ninja's
+    // star / `isCurrent`). Highest level is only a fallback for old profiles.
+    const currentCharacter = characters.find((item) => item.current) || null;
     const hc = characters.filter((item) => item.hc);
-    const ssf = characters.filter((item) => !item.hc);
-    const activeCharacter = (hc.length ? hc : ssf).sort(
-      (left, right) => (right.level || 0) - (left.level || 0)
-    )[0];
+    const fallbackList = (hc.length ? hc : characters).slice();
+    const activeCharacter =
+      currentCharacter ||
+      fallbackList.sort((left, right) => (right.level || 0) - (left.level || 0))[0] ||
+      characters[0];
 
     let active = {
       ...activeCharacter,
-      class: null,
+      class: activeCharacter.class || null,
       ascendancy: null,
       lastFetchedText: null,
       sheetFetchedAt: null,
-      sheet: null
+      sheet: null,
+      gear: null,
+      skillGroups: null
     };
 
-    // The profile table only knows name/level. The character sheet has the
-    // class, skills, and defensive stats. Fetch it only after the list.
+    // The profile API lists characters; the character model has the actual
+    // sheet, gem groups, and equipped items. Fetch it only after the list.
     if (!listOnly && activeCharacter?.href) {
       try {
         // Cloudflare challenges a same-page jump from the profile table, but
@@ -340,25 +430,39 @@ const main = async () => {
           waitUntil: "domcontentloaded",
           timeout: 60000
         });
-        await page.waitForTimeout(10000);
-        const characterText = await page.innerText("body");
-        if (!/not been fetched/i.test(characterText)) {
+        await page.waitForTimeout(7000);
+        const characterConsent = page.getByText("Continue with Recommended Cookies", {
+          exact: true
+        });
+        if (await characterConsent.count()) {
+          await characterConsent.first().click().catch(() => {});
+          await page.waitForTimeout(1000);
+        }
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          if (model) break;
+          await page.waitForTimeout(500);
+        }
+
+        const characterText = await page.innerText("body").catch(() => "");
+        if (characterText && !/not been fetched|has not been fetched/i.test(characterText)) {
           const parsed = parseCharacterPage(characterText);
           const minutes = relativeMinutes(parsed.lastFetchedText);
           active = {
             ...active,
             ...parsed,
-            level: parsed.level ?? model?.level ?? active.level,
-            class: parsed.class ?? model?.class ?? null,
+            level: activeCharacter.level ?? parsed.level ?? model?.level ?? active.level,
+            class: activeCharacter.class || parsed.class || model?.className || null,
             sheetFetchedAt:
               minutes === null
-                ? null
+                ? activeCharacter.updated || null
                 : new Date(Date.now() - minutes * 60000).toISOString()
           };
+          if (activeCharacter.class) active.class = activeCharacter.class;
         }
         if (model) {
           active.gear = compactGear(model);
-          active.gearFetchedAt = model.updatedUtc || model.lastCheckedUtc || null;
+          active.gearFetchedAt =
+            model.updatedUtc || model.lastCheckedUtc || activeCharacter.updated || null;
           active.skillGroups = compactSkills(model);
         }
       } catch (error) {

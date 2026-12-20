@@ -4,16 +4,21 @@
 
 **Live site:** <https://d3nd3.github.io/poe-hc-track/>
 
-A static, GitHub Pages–friendly comparison site for two Hardcore SSF characters in
+A static, GitHub Pages–friendly comparison site for two Hardcore SSF accounts in
 Path of Exile 2's **Conquerors of Wraeclast** league:
 
-- **Drevakthar** — the rival. Public poe.ninja profile:
+- **Drevakthar / 4lfalfa#4706** — the rival. Public poe.ninja profile:
   <https://poe.ninja/poe2/profile/4lfalfa-4706>
-- **a_question_of_taste** — the local exile. Recovered from the PoE2 client log.
+- **d3nd3#3053** — the local account, verified and connected on poe.ninja:
+  <https://poe.ninja/poe2/profile/d3nd3-3053>. Its local run history, areas, and
+  confirmed deaths are recovered from the PoE2 client log.
 
-The site compares level, campaign pace, deaths, attempts, and current area in
-horizontal tabs, and shows Drevakthar's public equipment and skill groups. It is
-a fan project, not affiliated with Grinding Gear Games.
+Each side defaults to the account's **current character** — poe.ninja's
+`isCurrent` ★ row, i.e. the character last logged into — ahead of higher-level
+bench characters. The site compares current character level, deaths, attempts,
+current area, builds, gem groups, and equipment, and keeps a full roster and
+casualty ledger in horizontal tabs. It is a fan project, not affiliated with
+Grinding Gear Games.
 
 ## Run it locally
 
@@ -32,19 +37,18 @@ Opening `index.html` directly with `file://` will block the `fetch()` of
 
 | Data | Source | Status |
 | --- | --- | --- |
-| a_question_of_taste's level-ups, areas, deaths | local `Client.txt` | confirmed |
-| The three dead league-start characters | local `Client.txt` | confirmed |
-| Drevakthar's level 12 and three league characters | his public poe.ninja profile | confirmed |
-| Drevakthar's two suspected deaths | two level 3 characters in SSF Conquerors, the parent league for dead HC characters | **inferred** |
-| Drevakthar's class, stats, and skills | his public poe.ninja character sheet | confirmed |
-| Drevakthar's equipped items, flasks, and PoB code | the character model fetched by his poe.ninja sheet | confirmed |
-| Drevakthar's level-up history | not exposed by poe.ninja | unknown |
-| All-time character count since PoE2 release | not available from a public profile without a full account index | unknown |
+| Current character for both accounts (`isCurrent` ★) | public poe.ninja profiles `4lfalfa-4706` and `d3nd3-3053` | confirmed |
+| Both accounts' rosters, classes, stats, gem groups, equipped items, flasks, and PoB codes | public poe.ninja character models (current character fetched in full) | confirmed |
+| Local account level-ups (including ascendancy labels), areas, confirmed deaths, and graveyard | local `Client.txt` | confirmed |
+| Local account living characters in the current league | verified poe.ninja profile `d3nd3-3053` | confirmed |
+| Rival suspected deaths | rival characters sitting in SSF Conquerors, the parent league for dead HC characters | **inferred** |
+| Level-up history for the rival | not exposed by poe.ninja | unknown |
+| All-time character count before this league | not exposed by poe.ninja | unknown |
 | Ladder snapshot | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
 
-The footnote under Head to Head says this too. Drevakthar's class and
-stats are from his public poe.ninja sheet. The site deliberately does not invent
-his level-up timeline.
+The site deliberately does not invent the rival's level-up timeline, and it
+treats an account's current character as poe.ninja's last-logged-in star rather
+than simply the highest-level character on the roster.
 
 ## Deploy
 
@@ -70,13 +74,17 @@ The tracker is refreshed by a local cron job:
 
 What it does on each run:
 
-1. Reads `Client.txt` and updates a_question_of_taste's level, area, active
-   clock, and the graveyard.
+1. Reads `Client.txt` and updates the local account's level, area, active
+   clock, confirmed deaths, and graveyard. Level lines with ascendancy labels
+   such as `(Titan)` or `(Disciple of Varashta)` are parsed too.
 2. Refreshes the public HC SSF ladder if the existing snapshot is more than two
    hours old.
-3. Refreshes Drevakthar's poe.ninja character list while the game is active,
-   and fetches the full character sheet, equipped inventory, and Path of
-   Building code when the game is closed.
+3. Refreshes both public poe.ninja profiles (`4lfalfa-4706` and `d3nd3-3053`).
+   While the game is active it only refreshes the lightweight profile JSON
+   lists (roster, classes, levels, and `isCurrent` ★); when the game is closed
+   it also fetches the current characters' full sheets, equipped inventories,
+   gem groups, and Path of Building codes. The current character is always the
+   one poe.ninja marks `isCurrent`, not the highest-level roster entry.
 4. Commits and pushes `data/snapshot.json` if anything meaningful changed.
    That push triggers the GitHub Pages workflow.
 
@@ -85,9 +93,10 @@ Safety rails:
 - The poe.ninja browser is **headless-only**. It does not open a window. This
   matters when the player is in a hardcore fight.
 - While a `PathOfExile*.exe` process is running, the tracker only refreshes the
-  poe.ninja **profile list** — a short headless check with no window, no GPU,
-  and `nice 19` — to keep his level and character count current. The full
-  character-sheet scrape waits until the game is closed.
+  poe.ninja **profile list** for both accounts — a headless check with no
+  window and no GPU — to keep rosters, classes, levels, and the current
+  (`isCurrent` ★) character fresh. The full character-sheet and model scrape
+  waits until the game is closed.
 - As a second safety net, if `Client.txt` was written in the last 10 minutes,
   it also stays in list-only mode. The log is the game's heartbeat.
 - The refresh runs at `nice 10`, and the headless browser also runs with
@@ -158,41 +167,58 @@ default log path is the Steam/Proton path used on this machine:
 Override it with `--log /path/to/Client.txt`. The timestamps in the log are
 local time; on this machine they match UTC, which is what the site uses.
 
-### Drevakthar
+### poe.ninja profiles
 
-His public sheet is fetched: level 12 Warrior, mace skills, 391 life, 481 armour,
-26% block, and a full equipped inventory. The scraper reads the profile list
-first, then opens the active HC character in a **fresh headless browser** — a
-same-page jump from the profile table triggers Cloudflare's challenge. While
-the character page loads, it also captures the poe.ninja `/model/` response,
-which contains the exact items, flasks, mods, and Path of Building export.
+Both profiles are scraped with the same headless script. It first captures the
+profile's character API JSON, which carries poe.ninja's `className`, roster,
+`updated` timestamp, and `isCurrent` ★ flag. The default shown character is the
+one marked current (the account's last logged-in character); highest level is
+only a fallback for old payloads. It then opens that current character in a
+**fresh headless browser** — a same-page jump from the profile table triggers
+Cloudflare's challenge. While the character page loads, it also captures the
+poe.ninja `/model/` response, which contains the exact items, flasks, mods, gem
+groups, and Path of Building export.
 
-If the sheet goes stale, Drevakthar can log into poe.ninja and hit **Refresh
-character**; the auto-sync picks it up when PoE2 is closed.
+The local `d3nd3-3053` profile is merged with `Client.txt`; the local log still
+supplies level history, areas, confirmed deaths, and the graveyard. If a sheet
+goes stale, refresh it on poe.ninja; the auto-sync picks it up when PoE2 is
+closed. When the current character changes, old sheet/gear details are cleared
+so another character's items are never shown.
 
 The updater writes `class`, `sheet`, `sheetFetchedAt`, `gear`, `gearFetchedAt`,
-`build`, `characters`, and `notes`. To import a saved scrape without launching a
-browser:
+`skillGroups`, `profileUpdatedAt`, `build`, `characters` (the full roster with
+`current`, `status`, and `confirmed` flags), and `notes`. To import saved
+scrapes without launching a browser:
 
 ```bash
-node scripts/scrape_ninja.mjs > /tmp/ninja.json
-python3 scripts/refresh_snapshot.py --skip-local --skip-ladder --ninja-json /tmp/ninja.json
+# Rival scrape (4lfalfa-4706) and verified local-profile scrape (d3nd3-3053)
+node scripts/scrape_ninja.mjs https://poe.ninja/poe2/profile/4lfalfa-4706 > /tmp/ninja-rival.json
+node scripts/scrape_ninja.mjs https://poe.ninja/poe2/profile/d3nd3-3053 > /tmp/ninja-taste.json
+python3 scripts/refresh_snapshot.py \
+  --ninja-json /tmp/ninja-rival.json \
+  --taste-ninja-json /tmp/ninja-taste.json
 ```
+
+Use `--taste-ninja-url` / `--ninja-url` to point either side at another profile,
+and `--list-only` on the scraper for the lightweight roster/current-character
+JSON without the character sheet and model.
 
 The rendering code picks up any of those fields automatically. If a field is
 missing, the UI shows a deliberate blank rather than a fake number.
 
-## The poe.ninja question
+## The poe.ninja connection
 
-**Yes, connect it when support fixes the account.** The approval is read-only,
-lasts 90 days, and can be revoked at any time. No password is shared. It makes
-the account's PoE2 characters indexable at any level, which is the only
-practical way to get the all-time character count and the class/gear layer.
+**Connected.** The local account is verified and has access to poe.ninja at
+<https://poe.ninja/poe2/profile/d3nd3-3053>. Read-only OAuth lasts 90 days and
+can be revoked at any time; no password is shared.
 
-For now, the local client log covers a_question_of_taste's levels and areas, and
-Drevakthar's profile covers his class, stats, skill groups, gear, and visible
-character list. The remaining gap is the Sorceress sheet and equipped inventory,
-pending the account support fix.
+Both accounts now supply their current character (`isCurrent` ★), roster,
+class, stats, gem groups, equipped items, flasks, and Path of Building code.
+The local `Client.txt` remains the source for your level-up history, areas,
+confirmed league deaths, and graveyard, and the two sources are merged by the
+auto-sync. When the current character changes, stale sheet/gear details from
+the previous character are cleared until the next full (game-closed) model
+fetch fills the new current character.
 
 ## Files
 

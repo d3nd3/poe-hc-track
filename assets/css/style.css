@@ -3116,3 +3116,201 @@ p { margin: 0; }
   .skills-panel-head { flex-direction: column; gap: 4px; }
   .skill-group-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ------------------------------------------------------------------
+   Current-character roster, tags, equal gear columns (2026-12-20)
+------------------------------------------------------------------ */
+
+.score-person-tags {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.current-pill {
+  padding: 4px 7px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 2px;
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.roster-panel {
+  min-width: 0;
+  padding: 20px;
+}
+
+.roster-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.roster-title { min-width: 0; }
+.roster-title .kicker { margin-bottom: 4px; }
+.roster-title .kicker a { letter-spacing: 0.04em; text-transform: none; }
+.roster-title h3 {
+  color: var(--bone);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.roster-current-line {
+  margin-top: 5px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  line-height: 1.5;
+}
+.roster-current-line b { color: var(--gold-bright); font-weight: 600; }
+
+.roster-counts {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+.roster-counts span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 56px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-soft);
+  background: rgba(0, 0, 0, 0.18);
+}
+.roster-counts b {
+  color: var(--bone);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1;
+}
+.roster-counts small {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.42rem;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.roster-counts .is-dead b { color: var(--blood-bright); }
+
+.roster-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.roster-card {
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--line-soft);
+  background: rgba(0, 0, 0, 0.18);
+}
+.roster-card.is-current {
+  border-color: rgba(201, 162, 39, 0.55);
+  background: linear-gradient(160deg, rgba(201, 162, 39, 0.1), rgba(0, 0, 0, 0.18));
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+.roster-card.is-dead { border-left: 2px solid rgba(168, 52, 42, 0.55); }
+.roster-card.is-dead:not(.is-current) .roster-card-name { color: var(--muted); }
+
+.roster-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.roster-card-level {
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.roster-badge {
+  min-width: 0;
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.4rem;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-align: right;
+  text-transform: uppercase;
+}
+.roster-badge.is-current { color: var(--gold-bright); background: rgba(201, 162, 39, 0.08); }
+.roster-badge.is-alive { color: var(--alive); background: rgba(134, 169, 107, 0.05); }
+.roster-badge.is-dead { color: var(--blood-bright); background: rgba(168, 52, 42, 0.06); }
+
+.roster-card-name {
+  margin: 7px 0 0;
+  color: var(--bone);
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.roster-card-class {
+  margin-top: 2px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.roster-card-meta {
+  margin-top: 5px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.gear-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gear-panel { min-width: 0; }
+.gear-empty-panel { position: static; }
+
+@media (max-width: 1120px) {
+  .gear-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .roster-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .roster-panel { padding: 15px; }
+  .roster-head { flex-direction: column; gap: 10px; }
+  .roster-counts { flex-wrap: wrap; }
+  .roster-counts span { flex: 1 1 auto; align-items: flex-start; min-width: 0; }
+  .roster-counts small { text-align: left; }
+  .roster-cards { grid-template-columns: 1fr; }
+  .score-person-tags { justify-content: flex-start; gap: 3px; }
+  .current-pill { padding: 3px 5px; font-size: 0.4rem; letter-spacing: 0.05em; }
+}

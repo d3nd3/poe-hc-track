@@ -2,8 +2,10 @@
 """One-shot refresh for data/snapshot.json.
 
 What it updates:
-  * the local character (a_question_of_taste) and graveyard, from Client.txt
-  * Drevakthar's public character list, from poe.ninja (skipped while PoE2 runs)
+  * the local account's level history, areas, confirmed deaths, and graveyard,
+    from Client.txt (merged with the verified d3nd3-3053 poe.ninja profile)
+  * both public poe.ninja profiles (rival 4lfalfa-4706, local d3nd3-3053),
+    defaulting each account to poe.ninja's isCurrent (last logged-in) character
   * the HC SSF ladder snapshot, from the public PoE2 ladder endpoint
 
 It only writes when something meaningful changed. With --push it commits and
@@ -11,13 +13,16 @@ pushes data/snapshot.json, which triggers the GitHub Pages deploy.
 
 Safety:
   * the poe.ninja scraper is headless-only
-  * while PathOfExile*.exe is running, the browser scrape is skipped entirely
-    so the tracker does not steal frames during a hardcore fight
+  * while PathOfExile*.exe is running, only the lightweight profile list is
+    refreshed (headless, no GPU); the full character-sheet/model scrape waits
+    until the game is closed so the tracker does not steal frames during a
+    hardcore fight
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import re
@@ -35,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SNAPSHOT = ROOT / "data" / "snapshot.json"
 DEFAULT_LOG = logparse.DEFAULT_LOG
 DEFAULT_NINJA_URL = "https://poe.ninja/poe2/profile/4lfalfa-4706"
+DEFAULT_TASTE_NINJA_URL = "https://poe.ninja/poe2/profile/d3nd3-3053"
 INTERVAL_MINUTES = 30
 
 AREA_INFO = {
@@ -293,12 +299,44 @@ def campaign_for(character: dict) -> dict | None:
 
 
 def guess_portrait(class_name: str) -> str:
+    """Best local class portrait for a base class or ascendancy name.
+
+    poe.ninja reports the ascendancy as `className` once a character has
+    ascended ("Titan", "Disciple of Varashta", ...). Keep those mapped back
+    to the base-class art used by the site.
+    """
+    name = (class_name or "").strip()
     mapping = {
         "Sorceress": "assets/img/sorceress.webp",
+        "Disciple of Varashta": "assets/img/sorceress.webp",
+        "Stormweaver": "assets/img/sorceress.webp",
+        "Chronomancer": "assets/img/sorceress.webp",
         "Monk": "assets/img/monk.webp",
+        "Invoker": "assets/img/monk.webp",
+        "Martial Artist": "assets/img/monk.webp",
+        "Acolyte of Chayula": "assets/img/monk.webp",
         "Warrior": "assets/img/warrior.webp",
+        "Titan": "assets/img/warrior.webp",
+        "Warbringer": "assets/img/warrior.webp",
     }
-    return mapping.get(class_name, "assets/img/unknown.webp")
+    if name in mapping:
+        return mapping[name]
+    lower = name.lower()
+    if any(token in lower for token in ("sorceress", "varashta", "stormweaver", "chronomancer")):
+        return "assets/img/sorceress.webp"
+    if any(token in lower for token in ("monk", "invoker", "martial", "chayula")):
+        return "assets/img/monk.webp"
+    if any(token in lower for token in ("warrior", "titan", "warbringer")):
+        return "assets/img/warrior.webp"
+    return "assets/img/unknown.webp"
+
+
+def danger_score(deaths: int | None, attempts: int | None) -> int:
+    """A simple, transparent 0-95 doom read from the account's death rate."""
+    if deaths is None or not attempts:
+        return 0
+    ratio = deaths / attempts if attempts else 0
+    return max(0, min(95, round(18 + 48 * ratio + 2 * min(deaths, 12))))
 
 
 def relative_quip(rival: dict, taste_level: int | None) -> str:
@@ -344,7 +382,13 @@ def active_hours(character: dict, through: datetime) -> float:
     return total
 
 
-def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> bool:
+def update_local(
+    snapshot: dict,
+    raw: dict,
+    now: datetime,
+    verbose: bool,
+    preferred_name: str | None = None,
+) -> bool:
     meta = snapshot["meta"]
     league_start = parse_dt(meta["leagueStart"])
     characters = build_characters(raw, league_start)
@@ -360,10 +404,22 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
         raise SystemExit("snapshot is missing the taste player")
 
     active = max(characters, key=lambda c: c["last_event_at"])
-    current = next((c for c in characters if c["name"] == taste["name"]), None)
+    current = None
 
-    # If the active character is a different, newer character, switch to it.
-    if current is None or (active["name"] != taste["name"] and active["created_at"] >= (current["created_at"] if current else datetime.min)):
+    # Once poe.ninja is connected its isCurrent flag is authoritative: it is
+    # the character the account actually last logged into, even if another
+    # character is higher level or shares recent global area events.
+    if preferred_name:
+        current = next((c for c in characters if c["name"] == preferred_name), None)
+    if current is None:
+        current = next((c for c in characters if c["name"] == taste["name"]), None)
+
+    # Fallback without a poe.ninja profile: switch to a newer active character.
+    if current is None or (
+        not preferred_name
+        and active["name"] != taste["name"]
+        and active["created_at"] >= (current["created_at"] if current else datetime.min)
+    ):
         current = active
 
     if current is None:
@@ -510,20 +566,16 @@ def update_local(snapshot: dict, raw: dict, now: datetime, verbose: bool) -> boo
     return changed
 
 
-def update_rival(
-    snapshot: dict,
+def fetch_ninja_payload(
     url: str,
-    now: datetime,
+    ninja_json: Path | None,
     skip_if_playing: bool,
-    verbose: bool,
     log_path: Path,
-    ninja_json: Path | None = None,
-    allow_list_while_playing: bool = True,
-) -> bool:
-    rival = next((p for p in snapshot["players"] if p["id"] == "drevakthar"), None)
-    if rival is None:
-        raise SystemExit("snapshot is missing the drevakthar player")
-
+    allow_list_while_playing: bool,
+    verbose: bool,
+    label: str,
+) -> dict | None:
+    """Fetch one poe.ninja profile scrape, honouring the in-game safety rails."""
     list_only = False
     if skip_if_playing and ninja_json is None:
         playing = is_game_running() or log_recently_active(log_path)
@@ -532,20 +584,20 @@ def update_rival(
                 list_only = True
                 if verbose:
                     print(
-                        "PoE2 active; refreshing the poe.ninja profile list only "
+                        f"PoE2 active; refreshing the {label} poe.ninja profile list only "
                         "(headless, no character sheet)."
                     )
             else:
                 if verbose:
-                    print("PoE2 active; skipping the poe.ninja browser entirely.")
-                return False
+                    print(f"PoE2 active; skipping the {label} poe.ninja browser entirely.")
+                return None
 
     if ninja_json is not None:
         try:
             payload = json.loads(Path(ninja_json).read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
-            print(f"Could not read --ninja-json: {exc}", file=sys.stderr)
-            return False
+            print(f"Could not read {ninja_json}: {exc}", file=sys.stderr)
+            return None
     else:
         command = ["node", str(ROOT / "scripts/scrape_ninja.mjs"), url]
         if list_only:
@@ -560,179 +612,404 @@ def update_rival(
                 env={**os.environ, "HOME": str(Path.home())},
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
-            print(f"poe.ninja scrape failed: {exc}", file=sys.stderr)
-            return False
+            print(f"{label} poe.ninja scrape failed: {exc}", file=sys.stderr)
+            return None
 
         if result.returncode != 0:
             print(
-                f"poe.ninja scrape returned {result.returncode}: "
+                f"{label} poe.ninja scrape returned {result.returncode}: "
                 f"{result.stderr.strip()[:300]}",
                 file=sys.stderr,
             )
-            return False
+            return None
 
         try:
             payload = json.loads(result.stdout)
         except (ValueError, TypeError):
-            print("poe.ninja scrape returned invalid JSON.", file=sys.stderr)
-            return False
+            print(f"{label} poe.ninja scrape returned invalid JSON.", file=sys.stderr)
+            return None
 
-    characters = payload.get("characters") or []
-    if not characters:
-        return False
+    if not (payload.get("characters") or []):
+        return None
+    return payload
 
-    hc = [item for item in characters if item.get("hc")]
-    ssf = [item for item in characters if not item.get("hc")]
-    active_list = max(hc or ssf, key=lambda item: item.get("level") or 0)
-    active_payload = payload.get("active") or {}
 
-    old = {
-        key: rival.get(key)
-        for key in (
-            "name",
-            "level",
-            "class",
-            "sheet",
-            "sheetFetchedAt",
-            "gear",
-            "gearFetchedAt",
-            "skillGroups",
-            "deaths",
-            "attempts",
-            "status",
-            "characters",
-            "notes",
+def _resolve_active(payload: dict) -> tuple[dict, dict]:
+    """Return (selected roster item, active detail payload).
+
+    Current = poe.ninja's isCurrent star (last logged-in character). Highest
+    level is only a fallback for older profile payloads. If an older payload's
+    `active` block belongs to a different character, discard its sheet/gear
+    rather than showing the wrong character's items.
+    """
+    characters = [item for item in (payload.get("characters") or []) if item.get("name")]
+    raw_active = dict(payload.get("active") or {})
+    selected = next((item for item in characters if item.get("current")), None)
+
+    def same_character(item: dict) -> bool:
+        return bool(
+            item
+            and raw_active.get("name")
+            and item.get("name") == raw_active.get("name")
+            and (
+                not raw_active.get("leagueSlug")
+                or not item.get("leagueSlug")
+                or raw_active.get("leagueSlug") == item.get("leagueSlug")
+            )
         )
-    }
 
-    rival["name"] = active_payload.get("name") or active_list.get("name") or rival["name"]
-    rival["level"] = active_payload.get("level") or active_list.get("level")
-    if active_payload.get("class"):
-        rival["class"] = active_payload["class"]
-    elif not rival.get("class"):
-        rival["class"] = "Unknown"
-    if active_payload.get("ascendancy") is not None:
-        rival["ascendancy"] = active_payload["ascendancy"]
+    if selected is None:
+        selected = next((item for item in characters if same_character(item)), None)
+    if selected is None:
+        hc = [item for item in characters if item.get("hc")]
+        pool = hc or characters
+        selected = sorted(pool, key=lambda item: item.get("level") or 0, reverse=True)[0] if pool else {}
+    if not selected:
+        return {}, raw_active
+
+    if same_character(selected):
+        merged = {**selected, **raw_active}
+    else:
+        merged = {
+            **selected,
+            "sheet": None,
+            "sheetFetchedAt": None,
+            "gear": None,
+            "gearFetchedAt": None,
+            "skillGroups": None,
+        }
+    merged["current"] = bool(selected.get("current", raw_active.get("current")))
+    return selected, merged
+
+
+def _sheet_summary(sheet: dict) -> str:
+    bits = []
+    if sheet.get("life") is not None:
+        bits.append(f"{sheet['life']} life")
+    if sheet.get("energyShield") is not None:
+        bits.append(f"{sheet['energyShield']} ES")
+    if sheet.get("mana") is not None:
+        bits.append(f"{sheet['mana']} mana")
+    if sheet.get("armour") is not None:
+        bits.append(f"{sheet['armour']} armour")
+    if sheet.get("block"):
+        bits.append(f"{sheet['block']} block")
+    if sheet.get("resistances"):
+        bits.append(f"{sheet['resistances']} resists")
+    return " · ".join(bits)
+
+
+def _roster_entry(item: dict, status: str | None = None) -> dict:
+    hc = bool(item.get("hc"))
+    league = item.get("league") or (
+        "HC SSF Conquerors of Wraeclast" if hc else "SSF Conquerors of Wraeclast"
+    )
+    entry = {
+        "name": item.get("name"),
+        "level": item.get("level"),
+        "class": item.get("class") or item.get("className") or None,
+        "hc": hc,
+        "current": bool(item.get("current")),
+        "league": league,
+        "leagueSlug": item.get("leagueSlug") or "",
+        "updated": item.get("updated"),
+        "eligibility": item.get("eligibility"),
+        "status": status or ("alive" if hc else "dead"),
+        "confirmed": False,
+    }
+    if item.get("skills"):
+        entry["skills"] = list(item.get("skills") or [])
+    return entry
+
+
+def _roster_sort_key(character: dict) -> tuple:
+    return (
+        0 if character.get("current") else 1,
+        0 if character.get("status") == "alive" else 1,
+        -(character.get("level") or 0),
+        character.get("name") or "",
+    )
+
+
+def _mark_selected_current(entries: list[dict], selected: dict) -> None:
+    current_name = selected.get("name")
+    current_slug = selected.get("leagueSlug")
+    for entry in entries:
+        entry["current"] = bool(
+            current_name
+            and entry.get("name") == current_name
+            and (not current_slug or not entry.get("leagueSlug") or entry.get("leagueSlug") == current_slug)
+        )
+
+
+def _apply_profile_details(player: dict, previous_name: str | None, active_payload: dict) -> None:
+    """Apply detail fields, clearing stale details when the character changes."""
+    if previous_name != active_payload.get("name"):
+        for key in ("sheet", "sheetFetchedAt", "gear", "gearFetchedAt", "skillGroups"):
+            player[key] = None
 
     new_sheet = active_payload.get("sheet")
     if new_sheet:
-        if new_sheet != rival.get("sheet"):
-            rival["sheet"] = new_sheet
-            rival["sheetFetchedAt"] = active_payload.get("sheetFetchedAt")
-        elif not rival.get("sheetFetchedAt"):
-            rival["sheetFetchedAt"] = active_payload.get("sheetFetchedAt")
+        player["sheet"] = new_sheet
+        player["sheetFetchedAt"] = (
+            active_payload.get("sheetFetchedAt") or player.get("sheetFetchedAt")
+        )
 
     new_gear = active_payload.get("gear")
     if new_gear:
-        if new_gear != rival.get("gear"):
-            rival["gear"] = new_gear
-            rival["gearFetchedAt"] = (
-                active_payload.get("gearFetchedAt") or new_gear.get("updatedAt")
-            )
-        elif not rival.get("gearFetchedAt"):
-            rival["gearFetchedAt"] = (
-                active_payload.get("gearFetchedAt") or new_gear.get("updatedAt")
-            )
+        player["gear"] = new_gear
+        player["gearFetchedAt"] = (
+            active_payload.get("gearFetchedAt")
+            or (new_gear or {}).get("updatedAt")
+            or player.get("gearFetchedAt")
+        )
 
-    new_skill_groups = active_payload.get("skillGroups")
-    if new_skill_groups:
-        rival["skillGroups"] = new_skill_groups
+    if active_payload.get("skillGroups") is not None:
+        player["skillGroups"] = active_payload["skillGroups"]
 
-    rival["attempts"] = len(characters)
-    rival["deaths"] = len(ssf)
-    rival["status"] = "alive" if hc else "unknown"
+
+def apply_rival_profile(
+    snapshot: dict,
+    payload: dict,
+    url: str,
+    verbose: bool,
+) -> bool:
+    rival = next((p for p in snapshot["players"] if p["id"] == "drevakthar"), None)
+    if rival is None:
+        raise SystemExit("snapshot is missing the drevakthar player")
+    characters = [item for item in (payload.get("characters") or []) if item.get("name")]
+    if not characters:
+        return False
+
+    old = copy.deepcopy(rival)
+    selected, active_payload = _resolve_active(payload)
+    if not active_payload:
+        return False
+
+    old_name = rival.get("name")
+    rival["name"] = active_payload.get("name") or selected.get("name") or rival.get("name")
+    level = active_payload.get("level")
+    if level is not None:
+        rival["level"] = level
+    elif selected.get("level") is not None:
+        rival["level"] = selected["level"]
+    rival["class"] = active_payload.get("class") or selected.get("class") or rival.get("class") or "Unknown"
+    rival["ascendancy"] = None
+    rival["current"] = True
+    rival["status"] = "alive" if (active_payload.get("hc") or selected.get("hc")) else "unknown"
     rival["profileUrl"] = payload.get("url") or url
+    rival["account"] = rival.get("account") or "4lfalfa#4706"
+    rival["profileUpdatedAt"] = active_payload.get("updated") or rival.get("profileUpdatedAt")
+    _apply_profile_details(rival, old_name, active_payload)
+
+    hc = [item for item in characters if item.get("hc")]
+    dead = [item for item in characters if not item.get("hc")]
+    rival["attempts"] = len(characters)
+    rival["deaths"] = len(dead)
     rival["portrait"] = guess_portrait(rival.get("class") or "Unknown")
-    rival["danger"] = min(70, 25 + rival["deaths"] * 8)
+    rival["danger"] = danger_score(rival["deaths"], rival["attempts"])
 
-    sheet = rival.get("sheet") or {}
-    skills = sheet.get("skills") or []
-    level_skills = [item["name"] for item in skills if item.get("level")]
-
+    main_skill = next(iter(selected.get("skills") or []), None)
+    if not main_skill and rival.get("skillGroups"):
+        main_skill = (rival["skillGroups"][0] or {}).get("main")
     build = []
     if rival.get("class") and rival["class"] != "Unknown":
         build.append(rival["class"])
     build.extend(["HC SSF", f"Level {rival['level']}" if rival.get("level") else "Level ?"])
-    for preferred in ("Boneshatter", "Earthquake", "Rolling Slam", "Mace Strike"):
-        if preferred in level_skills:
-            build.append(preferred)
-            break
+    if main_skill:
+        build.append(main_skill)
     rival["build"] = build
 
-    rival["characters"] = []
-    for item in characters:
-        character = {
-            "name": item["name"],
-            "level": item["level"],
-            "hc": bool(item.get("hc")),
-        }
-        if item["name"] == rival["name"] and rival.get("class"):
-            character["class"] = rival["class"]
-        rival["characters"].append(character)
+    entries = [_roster_entry(item) for item in characters]
+    _mark_selected_current(entries, selected)
+    entries.sort(key=_roster_sort_key)
+    rival["characters"] = entries
 
-    taste_level = next((p.get("level") for p in snapshot["players"] if p["id"] == "taste"), None)
-    rival["quip"] = relative_quip(rival, taste_level)
-
-    ssf_names = ", ".join(
-        f"{item['name']} ({item['level']})" for item in ssf if item.get("name")
-    ) or "none"
-    hc_names = ", ".join(
-        f"{item['name']} ({item['level']})" for item in hc if item.get("name")
-    ) or "none"
-
-    sheet_bits = []
-    if sheet.get("life") is not None:
-        sheet_bits.append(f"{sheet['life']} life")
-    if sheet.get("energyShield") is not None:
-        sheet_bits.append(f"{sheet['energyShield']} ES")
-    if sheet.get("armour") is not None:
-        sheet_bits.append(f"{sheet['armour']} armour")
-    if sheet.get("block"):
-        sheet_bits.append(f"{sheet['block']} block")
-    if sheet.get("resistances"):
-        sheet_bits.append(f"{sheet['resistances']} resists")
-    sheet_line = " · ".join(sheet_bits)
-
+    alive_names = ", ".join(f"{item['name']} ({item['level']})" for item in hc) or "none"
+    dead_names = ", ".join(f"{item['name']} ({item['level']})" for item in dead) or "none"
+    sheet_line = _sheet_summary(rival.get("sheet") or {})
     class_line = (
         f"Level {rival['level']} {rival['class']}"
         if rival.get("class") and rival["class"] != "Unknown"
         else f"Level {rival['level']} (class not fetched)"
     )
-
-    notes = f"poe.ninja sheet: {class_line}."
+    notes = f"Current character (last logged in): {class_line}."
     if sheet_line:
         notes += f" {sheet_line}."
     notes += (
-        f" The profile shows {len(characters)} league characters. HC SSF: {hc_names}. "
-        f"SSF Conquerors: {ssf_names}. In Hardcore, dead characters move to the parent "
-        f"SSF league, so the SSF characters are suspected deaths."
+        f" Roster of {len(characters)} indexed characters: {len(hc)} in HC SSF ({alive_names}); "
+        f"{len(dead)} in SSF Conquerors ({dead_names}) — suspected hardcore deaths."
     )
     rival["notes"] = notes
+    taste_level = next(
+        (p.get("level") for p in snapshot["players"] if p["id"] == "taste"),
+        None,
+    )
+    rival["quip"] = relative_quip(rival, taste_level)
 
-    new = {
-        key: rival.get(key)
-        for key in (
-            "name",
-            "level",
-            "class",
-            "sheet",
-            "sheetFetchedAt",
-            "gear",
-            "gearFetchedAt",
-            "skillGroups",
-            "deaths",
-            "attempts",
-            "status",
-            "characters",
-            "notes",
-        )
-    }
     if verbose:
         print(
-            f"Rival: {rival['name']} level {rival['level']} {rival.get('class', '')} · "
-            f"{rival['deaths']} suspected deaths"
+            f"Rival: {rival['name']} level {rival['level']} {rival.get('class', '')} "
+            f"(current) · {rival['deaths']} suspected deaths / {rival['attempts']} characters"
         )
-    return new != old
+    return old != rival
+
+
+def apply_taste_profile(
+    snapshot: dict,
+    payload: dict,
+    url: str,
+    now: datetime,
+    verbose: bool,
+) -> bool:
+    taste = next((p for p in snapshot["players"] if p["id"] == "taste"), None)
+    if taste is None:
+        raise SystemExit("snapshot is missing the taste player")
+    characters = [item for item in (payload.get("characters") or []) if item.get("name")]
+    if not characters:
+        return False
+
+    old = copy.deepcopy(taste)
+    graveyard = snapshot.setdefault("graveyard", {})
+    old_graveyard = copy.deepcopy(graveyard)
+    selected, active_payload = _resolve_active(payload)
+    if not active_payload:
+        return False
+
+    old_name = taste.get("name")
+    current_name = active_payload.get("name") or selected.get("name") or old_name
+    taste["name"] = current_name
+    level = active_payload.get("level")
+    if level is None:
+        level = selected.get("level")
+    if level is not None:
+        # Client.txt often has a fresher level-up than the last poe.ninja
+        # profile snapshot. Never regress the local character's level when
+        # both sources describe the same character.
+        if old_name == current_name and taste.get("level") is not None:
+            taste["level"] = max(taste["level"], level)
+        else:
+            taste["level"] = level
+    if active_payload.get("class"):
+        taste["class"] = active_payload["class"]
+    taste["ascendancy"] = None
+    taste["current"] = True
+    taste["profileUrl"] = payload.get("url") or url
+    taste["account"] = taste.get("account") or "d3nd3#3053"
+    taste["profileUpdatedAt"] = active_payload.get("updated") or taste.get("profileUpdatedAt")
+
+    if active_payload.get("hc"):
+        taste["status"] = "alive"
+    elif old_name != current_name or taste.get("status") != "alive":
+        taste["status"] = "dead"
+    _apply_profile_details(taste, old_name, active_payload)
+    taste["portrait"] = guess_portrait(taste.get("class") or "")
+
+    # Roster = live/current characters indexed by poe.ninja + confirmed dead
+    # league attempts recovered from Client.txt.
+    entries = []
+    for item in characters:
+        entry = _roster_entry(item)
+        if not item.get("hc"):
+            entry["status"] = "dead"
+        entries.append(entry)
+    _mark_selected_current(entries, selected)
+
+    dead_records = list(graveyard.get("characters", []))
+    for record in dead_records:
+        duplicate = any(
+            entry.get("status") == "dead"
+            and entry.get("name") == record.get("name")
+            and entry.get("level") == record.get("level")
+            for entry in entries
+        )
+        if duplicate:
+            continue
+        entries.append(
+            {
+                "name": record.get("name"),
+                "level": record.get("level"),
+                "class": record.get("class"),
+                "hc": False,
+                "current": False,
+                "league": "SSF Conquerors of Wraeclast",
+                "leagueSlug": "",
+                "updated": record.get("diedAt"),
+                "eligibility": None,
+                "status": "dead",
+                "confirmed": True,
+                "diedAt": record.get("diedAt"),
+                "area": record.get("area"),
+                "lifespanMinutes": record.get("lifespanMinutes"),
+            }
+        )
+    entries.sort(key=_roster_sort_key)
+    taste["characters"] = entries
+
+    deaths = graveyard.get("leagueDeaths")
+    attempts = graveyard.get("leagueAttempts")
+    if deaths is None:
+        deaths = sum(1 for entry in entries if entry.get("status") == "dead")
+    if attempts is None:
+        attempts = len(entries)
+    taste["deaths"] = deaths
+    taste["attempts"] = attempts
+    taste["danger"] = danger_score(deaths, attempts)
+
+    main_skill = next(iter(selected.get("skills") or []), None)
+    if not main_skill and taste.get("skillGroups"):
+        main_skill = (taste["skillGroups"][0] or {}).get("main")
+    build = []
+    if taste.get("class"):
+        build.append(taste["class"])
+    build.extend(["HC SSF", f"Level {taste['level']}" if taste.get("level") else "Level ?"])
+    if main_skill:
+        build.append(main_skill)
+    taste["build"] = build
+
+    if taste.get("status") == "alive":
+        taste["quip"] = f"Level {taste['level']}. {deaths} deaths this league."
+    else:
+        taste["quip"] = f"Level {taste['level']}. Deceased."
+
+    sheet_line = _sheet_summary(taste.get("sheet") or {})
+    notes = f"Current character (last logged in): level {taste['level']} {taste.get('class') or 'Unknown'}."
+    if sheet_line:
+        notes += f" {sheet_line}."
+    alive_count = sum(1 for entry in entries if entry.get("status") == "alive")
+    notes += (
+        f" Account ledger: {deaths} deaths across {attempts} league attempts confirmed in Client.txt; "
+        f"{alive_count} living character(s) indexed by poe.ninja."
+    )
+    if taste.get("currentArea"):
+        notes += f" Last seen in {taste['currentArea']}."
+    taste["notes"] = notes
+
+    created = taste.get("createdAt") or (graveyard.get("current") or {}).get("createdAt")
+    graveyard["current"] = {
+        "name": current_name,
+        "class": taste.get("class"),
+        "level": taste.get("level"),
+        "createdAt": created,
+        "status": taste.get("status"),
+        "note": (
+            f"Deceased at level {taste.get('level')}."
+            if taste.get("status") == "dead"
+            else f"Alive. Level {taste.get('level')}."
+        ),
+    }
+    graveyard["allTimeNote"] = (
+        f"{deaths} league deaths across {attempts} attempts are confirmed in Client.txt. "
+        f"poe.ninja currently indexes {len(characters)} living character(s) on this account; "
+        "the all-time character count before this league is not public."
+    )
+
+    if verbose:
+        print(
+            f"Local profile: {taste['name']} level {taste['level']} {taste.get('class', '')} "
+            f"(current) · {deaths} deaths / {attempts} attempts"
+        )
+    return old != taste or old_graveyard != graveyard
 
 
 def update_ladder(
@@ -788,7 +1065,17 @@ def main() -> int:
     parser.add_argument(
         "--ninja-json",
         type=Path,
-        help="use a saved scrape_ninja.mjs JSON instead of launching the browser",
+        help="use a saved scrape_ninja.mjs JSON for the rival instead of launching the browser",
+    )
+    parser.add_argument(
+        "--taste-ninja-url",
+        default=DEFAULT_TASTE_NINJA_URL,
+        help="poe.ninja profile URL for the local account",
+    )
+    parser.add_argument(
+        "--taste-ninja-json",
+        type=Path,
+        help="use a saved scrape_ninja.mjs JSON for the local account instead of launching the browser",
     )
     parser.add_argument("--skip-local", action="store_true")
     parser.add_argument("--skip-ninja", action="store_true")
@@ -818,27 +1105,74 @@ def main() -> int:
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     changed = False
 
+    # Fetch both poe.ninja profiles first. The local profile's isCurrent flag
+    # tells the log parser which local character is actually current, and the
+    # two profile calls share the same playing/list-only safety decision.
+    rival_payload = None
+    taste_payload = None
+    if not args.skip_ninja:
+        allow_list = not args.no_list_while_playing
+        rival_payload = fetch_ninja_payload(
+            args.ninja_url,
+            args.ninja_json,
+            skip_if_playing=not args.scrape_while_playing,
+            log_path=args.log,
+            allow_list_while_playing=allow_list,
+            verbose=args.verbose,
+            label="rival",
+        )
+        taste_payload = fetch_ninja_payload(
+            args.taste_ninja_url,
+            args.taste_ninja_json,
+            skip_if_playing=not args.scrape_while_playing,
+            log_path=args.log,
+            allow_list_while_playing=allow_list,
+            verbose=args.verbose,
+            label="local",
+        )
+
     if not args.skip_local:
         if not args.log.exists():
             print(f"Log not found: {args.log}", file=sys.stderr)
         else:
             raw = logparse.read_events(args.log)
-            changed = update_local(snapshot, raw, now, args.verbose) or changed
+            preferred_name = None
+            if taste_payload:
+                _, active_payload = _resolve_active(taste_payload)
+                preferred_name = active_payload.get("name")
+            changed = (
+                update_local(
+                    snapshot,
+                    raw,
+                    now,
+                    args.verbose,
+                    preferred_name=preferred_name,
+                )
+                or changed
+            )
 
     if not args.skip_ninja:
-        changed = (
-            update_rival(
-                snapshot,
-                args.ninja_url,
-                now,
-                skip_if_playing=not args.scrape_while_playing,
-                verbose=args.verbose,
-                log_path=args.log,
-                ninja_json=args.ninja_json,
-                allow_list_while_playing=not args.no_list_while_playing,
+        if taste_payload:
+            changed = (
+                apply_taste_profile(
+                    snapshot,
+                    taste_payload,
+                    args.taste_ninja_url,
+                    now,
+                    args.verbose,
+                )
+                or changed
             )
-            or changed
-        )
+        if rival_payload:
+            changed = (
+                apply_rival_profile(
+                    snapshot,
+                    rival_payload,
+                    args.ninja_url,
+                    args.verbose,
+                )
+                or changed
+            )
 
     if not args.skip_ladder:
         league = snapshot.get("meta", {}).get("league")
@@ -858,6 +1192,22 @@ def main() -> int:
         meta["autoSync"] = {"enabled": True, "intervalMinutes": INTERVAL_MINUTES}
         changed = True
 
+    desired_meta = {
+        "tagline": "HC SSF tracker for Drevakthar and d3nd3.",
+        "subtitle": "Current characters, deaths, builds, skill groups, and equipment for two Hardcore SSF accounts.",
+        "sourceNote": (
+            "Current characters for both accounts — including class, stats, skill groups, equipped items, "
+            "and the last-logged-in character flag — come from their public poe.ninja profiles "
+            "(4lfalfa-4706 and d3nd3-3053). The local Client.txt supplies the d3nd3 account's level history, "
+            "areas, confirmed league deaths, and graveyard. Ladder numbers are a snapshot of the public PoE2 "
+            "ladder (top 1000)."
+        ),
+    }
+    for key, value in desired_meta.items():
+        if meta.get(key) != value:
+            meta[key] = value
+            changed = True
+
     if not changed:
         if args.verbose:
             print("No changes.")
@@ -865,7 +1215,7 @@ def main() -> int:
 
     meta["generatedAt"] = iso_z(now)
     meta["generatedBy"] = (
-        "Local PoE2 Client.txt + poe.ninja profile + official ladder snapshot (auto-sync)"
+        "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)"
     )
 
     if args.dry_run:

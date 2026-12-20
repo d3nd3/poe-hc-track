@@ -114,6 +114,7 @@
     state.now = Date.now();
     renderHeader();
     renderHero();
+    renderRoster();
     renderTape();
     renderBuilds();
     renderSkillGroups();
@@ -122,6 +123,7 @@
     renderGraveyard();
     renderLadder();
     renderOracle();
+    renderDataSourceCopy();
     setupOracleControls();
     setupGearControls();
     setupTabs();
@@ -145,6 +147,7 @@
       state.now = Date.now();
       renderHeader();
       renderHero();
+      renderRoster();
       renderTape();
       renderBuilds();
       renderSkillGroups();
@@ -153,6 +156,7 @@
       renderGraveyard();
       renderLadder();
       renderOracle();
+      renderDataSourceCopy();
       tick();
       flashUpdate();
     } catch (err) {
@@ -208,19 +212,35 @@
     document.title = `${meta.siteName} — ${meta.league}`;
   }
 
+  function renderDataSourceCopy() {
+    const { rival, taste } = players();
+    const set = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    set("join-rival-account", rival.account || "4lfalfa#4706");
+    set("join-taste-account", taste.account || "d3nd3#3053");
+    set("join-rival-char", `${rival.name} · ${rival.class || "Unknown"} · Level ${rival.level ?? "?"}`);
+    set("join-taste-char", `${taste.name} · ${taste.class || "Unknown"} · Level ${taste.level ?? "?"}`);
+    set("join-rival-source", rival.account || "4lfalfa#4706");
+    set("join-taste-source", taste.account || "d3nd3#3053");
+  }
+
   function renderHero() {
     const { ladder, graveyard } = state.data;
     const { rival, taste } = players();
     const scouted = state.data.players.filter((p) => p.level != null).length;
     const totalDeaths = state.data.players.reduce((sum, p) => sum + (p.deaths || 0), 0);
+    const rivalLabel = rival.account || "the rival";
+    const tasteLabel = taste.account || "you";
     const deathsEl = $("#stat-deaths");
     deathsEl.textContent = totalDeaths;
-    deathsEl.title = `${graveyard.leagueDeaths} confirmed on a_question_of_taste; ${rival.deaths} suspected on Drevakthar`;
+    deathsEl.title = `${graveyard.leagueDeaths} confirmed on ${tasteLabel}; ${rival.deaths} suspected on ${rivalLabel}`;
     $("#stat-survivors").textContent = state.data.players.filter((p) => p.status === "alive").length;
     $("#stat-gap").textContent = taste.level != null ? ladder.topLevel - taste.level : "—";
     $("#stat-scouted").textContent = `${scouted} / ${state.data.players.length}`;
     const footnote = $("#hero-footnote");
-    if (footnote) footnote.textContent = `${graveyard.leagueDeaths} confirmed on a_question_of_taste · ${rival.deaths} suspected on Drevakthar`;
+    if (footnote) footnote.textContent = `${graveyard.leagueDeaths} confirmed deaths on ${tasteLabel} · ${rival.deaths} suspected on ${rivalLabel} · current characters shown`;
 
     const rivalCard = $("#score-rival");
     const tasteCard = $("#score-taste");
@@ -234,8 +254,8 @@
         gap.textContent = diff === 0
           ? "Level"
           : diff > 0
-            ? `Drevakthar +${diff}`
-            : `Taste +${Math.abs(diff)}`;
+            ? `Rival +${diff}`
+            : `You +${Math.abs(diff)}`;
       } else {
         gap.textContent = "—";
       }
@@ -255,14 +275,17 @@
 
     return `
       <div class="score-person-head">
-        <span class="score-role">${p.id === "drevakthar" ? "Rival" : "You"}</span>
-        <span class="status-pill ${statusClass(p.status)}">${statusLabel(p.status)}</span>
+        <span class="score-role">${p.id === "drevakthar" ? "Rival" : "You"}${p.account ? ` · ${esc(p.account)}` : ""}</span>
+        <span class="score-person-tags">
+          ${p.current ? '<span class="current-pill" title="Last logged-in character on poe.ninja">★ Current</span>' : ""}
+          <span class="status-pill ${statusClass(p.status)}">${statusLabel(p.status)}</span>
+        </span>
       </div>
       <div class="score-person-main">
         <div class="score-portrait"><img src="${esc(p.portrait)}" alt="" width="48" height="48" loading="lazy"></div>
         <div>
           <h2>${esc(p.name)}</h2>
-          <p>${esc(p.class)} · Level ${p.level ?? "?"}</p>
+          <p>${esc(p.class)} · Level ${p.level ?? "?"} · current character</p>
         </div>
       </div>
       <div class="score-person-metrics">
@@ -415,42 +438,137 @@
   }
 
   /* ---------------------------------------------------------------
+     Account rosters (current = last logged-in character)
+  --------------------------------------------------------------- */
+
+  function renderRoster() {
+    const grid = $("#roster-grid");
+    if (!grid) return;
+    const { rival, taste } = players();
+    grid.innerHTML = rosterPanelMarkup(rival, "The rival") + rosterPanelMarkup(taste, "You");
+    const note = $("#roster-note");
+    if (note) {
+      note.textContent = "Current = the character each account last logged into on poe.ninja (the ★ row). It is the default everywhere on this page; dead characters stay in the ledger.";
+    }
+  }
+
+  function rosterPanelMarkup(p, role) {
+    const chars = (p.characters || []).slice();
+    const alive = chars.filter((c) => c.status === "alive").length;
+    const dead = chars.filter((c) => c.status !== "alive").length;
+    const account = p.account || p.owner || role;
+    const deathLabel = p.id === "drevakthar" ? "suspected deaths" : "confirmed deaths";
+    const cards = chars.length
+      ? chars.map(rosterCardMarkup).join("")
+      : `<div class="skill-side-empty"><p>No roster indexed yet.</p></div>`;
+    const profileLink = p.profileUrl
+      ? `<a href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer">poe.ninja</a>`
+      : "no profile link";
+
+    return `
+      <article class="panel roster-panel">
+        <div class="roster-head">
+          <div class="roster-title">
+            <p class="kicker">${esc(role)} · ${profileLink}</p>
+            <h3>${esc(account)}</h3>
+            <p class="roster-current-line">Current: <b>${esc(p.name)}</b> · ${esc(p.class || "Unknown")} · Level ${p.level ?? "?"}</p>
+          </div>
+          <div class="roster-counts">
+            <span><b>${chars.length}</b><small>tracked</small></span>
+            <span><b>${alive}</b><small>alive</small></span>
+            <span class="${dead ? "is-dead" : ""}"><b>${dead}</b><small>${esc(deathLabel)}</small></span>
+          </div>
+        </div>
+        <div class="roster-cards">${cards}</div>
+      </article>`;
+  }
+
+  function rosterCardMarkup(c) {
+    const isCurrent = Boolean(c.current);
+    const isDead = c.status !== "alive";
+    const classes = ["roster-card", isCurrent ? "is-current" : "", isDead ? "is-dead" : ""]
+      .filter(Boolean)
+      .join(" ");
+    let badge;
+    if (isCurrent) {
+      badge = `<span class="roster-badge is-current">★ Current · last login</span>`;
+    } else if (isDead) {
+      badge = `<span class="roster-badge is-dead">${c.confirmed ? "Deceased" : "SSF · suspected death"}</span>`;
+    } else {
+      badge = `<span class="roster-badge is-alive">HC SSF · alive</span>`;
+    }
+    const meta = isDead
+      ? `${c.area ? `Died in ${esc(c.area)}` : "SSF Conquerors ledger"} · ${c.confirmed ? "confirmed in Client.txt" : "inferred from HC→SSF"}`
+      : isCurrent
+        ? "Last logged-in · shown across the site"
+        : "Indexed in HC SSF · not current";
+
+    return `
+      <article class="${classes}"${isCurrent ? ' aria-current="true"' : ""}>
+        <div class="roster-card-top">
+          <span class="roster-card-level">Lv ${c.level ?? "?"}</span>
+          ${badge}
+        </div>
+        <h4 class="roster-card-name">${esc(c.name)}</h4>
+        <p class="roster-card-class">${esc(c.class || "Class not fetched")}</p>
+        <p class="roster-card-meta">${meta}</p>
+      </article>`;
+  }
+
+  /* ---------------------------------------------------------------
      Tape
   --------------------------------------------------------------- */
 
+  function mainSkillLabel(p) {
+    const grouped = (p.skillGroups || []).find((group) => group && group.main);
+    if (grouped) return grouped.main;
+    const sheetSkill = (p.sheet?.skills || []).find((skill) => skill && skill.level);
+    return sheetSkill ? sheetSkill.name : "";
+  }
+
+  function buildLabel(p) {
+    return [p.class, mainSkillLabel(p)].filter(Boolean).join(" · ") || "—";
+  }
+
   function renderTape() {
     const { rival, taste } = players();
-    const { ladder } = state.data;
+    const { ladder, graveyard } = state.data;
 
     const survival = (p) => (p.deaths != null && p.attempts) ? `${Math.round((1 - p.deaths / p.attempts) * 100)}%` : "—";
     const rivalAhead = rival.level != null && taste.level != null && rival.level > taste.level;
     const tasteAhead = rival.level != null && taste.level != null && taste.level > rival.level;
     const rivalDiesLess = rival.deaths != null && taste.deaths != null && rival.deaths < taste.deaths;
-    const tasteFaster = rival.levelsPerHour == null && taste.levelsPerHour != null;
+    const tasteDiesLess = rival.deaths != null && taste.deaths != null && taste.deaths < rival.deaths;
 
+    const rivalHead = $("#tape-rival-head");
+    const tasteHead = $("#tape-you-head");
+    if (rivalHead) rivalHead.textContent = `Rival · ${rival.name}`;
+    if (tasteHead) tasteHead.textContent = `You · ${taste.name}`;
 
-    const rivalBuildLabel = rival.class === "Unknown"
-      ? "—"
-      : `${rival.class}${(rival.sheet?.skills || []).some((skill) => skill.name === "Boneshatter") ? " · Boneshatter" : ""}`;
-    const tasteBuildLabel = taste.class === "Sorceress" ? "Sorceress · not public" : (taste.class || "—");
     const gearLabel = (p) => p.gear
       ? `${p.gear.items?.length || 0} items · ${p.gear.flasks?.length || 0} flasks`
       : "Not public";
+    const profileUpdated = (p) => {
+      const stamp = p.profileUpdatedAt || p.sheetFetchedAt;
+      return stamp ? `${fmtUTC(stamp)} UTC` : "—";
+    };
 
     const rows = [
+      ["Account", rival.account || "—", taste.account || "—", false, false],
+      ["Current character", rival.current ? "★ Last logged in" : rival.name || "—", taste.current ? "★ Last logged in" : taste.name || "—", false, false],
       ["Class", rival.class || "—", taste.class || "—", false, false],
-      ["Build", rivalBuildLabel, tasteBuildLabel, false, false],
+      ["Build", buildLabel(rival), buildLabel(taste), false, false],
       ["Inventory", gearLabel(rival), gearLabel(taste), false, false],
       ["Level", rival.level != null ? `${rival.level}` : "—", taste.level != null ? `${taste.level}` : "—", rivalAhead, tasteAhead],
-      ["League deaths", rival.deaths != null ? `${rival.deaths}` : "—", taste.deaths != null ? `${taste.deaths}` : "—", rivalDiesLess, false],
-      ["Survival rate", survival(rival), survival(taste), rivalDiesLess, false],
-      ["League attempts", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", rivalDiesLess, false],
+      ["League deaths", rival.deaths != null ? `${rival.deaths}` : "—", taste.deaths != null ? `${taste.deaths}` : "—", rivalDiesLess, tasteDiesLess],
+      ["Survival rate", survival(rival), survival(taste), rivalDiesLess, tasteDiesLess],
+      ["League attempts", rival.attempts != null ? `${rival.attempts}` : "—", taste.attempts != null ? `${taste.attempts}` : "—", false, false],
       ["Active clock", rival.timeToLevelHours != null ? fmtDuration(rival.timeToLevelHours) : "—", taste.timeToLevelHours != null ? fmtDuration(taste.timeToLevelHours) : "—", false, false],
-      ["Levels / hour", rival.levelsPerHour != null ? rival.levelsPerHour.toFixed(2) : "—", taste.levelsPerHour != null ? taste.levelsPerHour.toFixed(2) : "—", false, tasteFaster],
+      ["Levels / hour", rival.levelsPerHour != null ? rival.levelsPerHour.toFixed(2) : "—", taste.levelsPerHour != null ? taste.levelsPerHour.toFixed(2) : "—", false, false],
       ["Furthest area", "—", taste.campaign ? taste.campaign.furthestArea : "—", false, false],
       ["Ladder rank", "—", taste.rank != null ? `#${fmtNum(taste.rank)}` : "Not in top 1,000", false, false],
-      ["Last seen", rival.lastSeen ? `${fmtUTC(rival.lastSeen)} UTC` : "—", taste.lastSeen ? `${fmtUTC(taste.lastSeen)} UTC` : "—", false, false],
-      ["Public profile", rival.profileUrl ? "Linked" : "Not linked", taste.profileUrl ? "Linked" : "Pending support", false, false]
+      ["Profile updated", profileUpdated(rival), profileUpdated(taste), false, false],
+      ["Public profile", rival.profileUrl ? "Linked · poe.ninja" : "Not linked", taste.profileUrl ? "Linked · poe.ninja" : "Not linked", false, false]
     ];
 
     const body = $("#tape-body");
@@ -462,6 +580,11 @@
         <td class="col-rival ${a === "—" ? "is-empty" : ""} ${winClass(aWin)}">${esc(a)}</td>
         <td class="col-you ${b === "—" ? "is-empty" : ""} ${winClass(bWin)}">${esc(b)}</td>
       </tr>`).join("");
+
+    const footnote = $("#tape-footnote");
+    if (footnote) {
+      footnote.innerHTML = `<b>*</b> ${esc(rival.account || "The rival account")} has ${rival.deaths ?? "—"} suspected deaths: those characters sit in SSF Conquerors, where hardcore characters go when they die. ${esc(taste.account || "Your account")} has ${graveyard.leagueDeaths} confirmed deaths across ${graveyard.leagueAttempts} league attempts in Client.txt.`;
+    }
 
     const note = $("#tape-note");
     if (note) note.textContent = `Snapshot ${fmtUTC(state.data.meta.generatedAt)} UTC · ladder top ${ladder.topLevel}`;
@@ -478,14 +601,18 @@
     grid.innerHTML = buildCardMarkup(rival) + buildCardMarkup(taste);
   }
 
+  function classAccent(p) {
+    const text = `${p.class || ""} ${p.portrait || ""}`.toLowerCase();
+    if (/sorc|varashta|stormweaver|chronomancer/.test(text)) return "#7a8fd0";
+    if (/warrior|titan|warbringer/.test(text)) return "#c86b4a";
+    if (/monk|invoker|martial|chayula/.test(text)) return "#7fbf9a";
+    return "var(--gold)";
+  }
+
   function buildCardMarkup(p) {
     const sheet = p.sheet || null;
     const isRival = p.id === "drevakthar";
-    const accent = p.class === "Warrior"
-      ? "#c86b4a"
-      : p.class === "Sorceress"
-        ? "#7a8fd0"
-        : "var(--gold)";
+    const accent = classAccent(p);
 
     const stats = sheet
       ? [
@@ -525,8 +652,8 @@
            ${p.profileUrl ? `<a href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>` : ""}
          </div>`
       : `<div class="build-foot">
-           <span>No public sheet. The client log has levels and areas only.</span>
-           <a href="#data">How to fix</a>
+           <span>No public sheet fetched for this character yet.</span>
+           ${p.profileUrl ? `<a href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>` : ""}
          </div>`;
 
     return `
@@ -536,11 +663,11 @@
             <img src="${esc(p.portrait)}" alt="" width="64" height="64" loading="lazy">
           </div>
           <div class="build-id">
-            <p class="build-eyebrow">${isRival ? "The rival" : "You"}</p>
+            <p class="build-eyebrow">${isRival ? "The rival" : "You"} · current${p.current ? " · ★" : ""}</p>
             <h3>${esc(p.name)}</h3>
             <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
           </div>
-          <span class="build-badge ${sheet ? "is-public" : "is-local"}">${sheet ? "Public sheet" : "Local log only"}</span>
+          <span class="build-badge ${sheet ? "is-public" : "is-local"}">${sheet ? "★ Current · public sheet" : "No sheet fetched"}</span>
         </div>
         <div class="build-stat-grid">${statMarkup}</div>
         ${resistLine}
@@ -566,8 +693,7 @@
       const groups = player.skillGroups || [];
       if (!groups.length) {
         return `<div class="skill-side-empty">
-          <p>No public gem data. The client log does not record skills.</p>
-          ${player.id === "taste" ? '<a class="text-link" href="#data">How to connect</a>' : ""}
+          <p>No public gem data fetched for this character yet. This is updated from the current character's poe.ninja model.</p>
         </div>`;
       }
       return `<div class="skill-group-grid">
@@ -588,11 +714,11 @@
 
     grid.innerHTML = `
       <div class="skill-side">
-        <h4 class="skill-side-title">Drevakthar <span>Level ${rival.level ?? "?"} ${esc(rival.class || "")}</span></h4>
+        <h4 class="skill-side-title">Rival · ${esc(rival.name)} <span>Level ${rival.level ?? "?"} ${esc(rival.class || "")} · ★ current</span></h4>
         ${groupCards(rival)}
       </div>
       <div class="skill-side">
-        <h4 class="skill-side-title">a_question_of_taste <span>Level ${taste.level ?? "?"} ${esc(taste.class || "")}</span></h4>
+        <h4 class="skill-side-title">You · ${esc(taste.name)} <span>Level ${taste.level ?? "?"} ${esc(taste.class || "")} · ★ current</span></h4>
         ${groupCards(taste)}
       </div>`;
   }
@@ -605,7 +731,7 @@
     const grid = $("#gear-grid");
     if (!grid) return;
     const { rival, taste } = players();
-    grid.innerHTML = gearPanelMarkup(rival) + gearPlaceholderMarkup(taste);
+    grid.innerHTML = gearPanelMarkup(rival) + gearPanelMarkup(taste);
   }
 
   function gearPanelMarkup(p) {
@@ -615,13 +741,13 @@
         <article class="gear-panel gear-empty-panel">
           <div class="gear-empty-head">
             <div>
-              <p class="kicker">${p.id === "drevakthar" ? "The rival" : "You"}</p>
+              <p class="kicker">${p.id === "drevakthar" ? "The rival · current" : "You · current"}</p>
               <h3>${esc(p.name)}</h3>
               <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
             </div>
-            <span class="build-badge is-local">No inventory</span>
+            <span class="build-badge is-local">No inventory fetched</span>
           </div>
-          <p class="gear-empty-copy">No public character model has been fetched for this side yet.</p>
+          <p class="gear-empty-copy">No public character model has been fetched for this current character yet. It fills automatically on the next full (game-closed) poe.ninja sync.</p>
         </article>`;
     }
 
@@ -632,9 +758,9 @@
       <article class="gear-panel">
         <div class="gear-panel-head">
           <div>
-            <p class="kicker">The rival's kit</p>
+            <p class="kicker">${p.id === "drevakthar" ? "The rival's current kit" : "Your current character's kit"} · ★</p>
             <h3>${esc(p.name)}</h3>
-            <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
+            <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}${p.account ? ` · ${esc(p.account)}` : ""}</p>
           </div>
           <span class="build-badge is-public">${items.length} items · ${flasks.length} flasks</span>
         </div>
@@ -647,7 +773,7 @@
         <div class="gear-footer">
           <span>Model updated ${fmtUTC(gear.updatedAt)} UTC</span>
           <div class="gear-actions">
-            ${gear.pob ? `<button type="button" class="btn btn-ghost is-small" id="copy-pob">Copy PoB code</button>` : ""}
+            ${gear.pob ? `<button type="button" class="btn btn-ghost is-small js-copy-pob" data-copy-pob="${esc(p.id)}">Copy PoB code</button>` : ""}
             ${p.profileUrl ? `<a class="gear-link" href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"></use></svg> poe.ninja</a>` : ""}
           </div>
         </div>
@@ -656,6 +782,7 @@
 
   function gearItemMarkup(item, isFlask) {
     const rarity = (item.rarity || "normal").toLowerCase().replace(/[^a-z]/g, "");
+    const slot = item.slot === "Weapon2" ? "Weapon Swap" : item.slot;
     const mods = [
       ...(item.implicit || []).map((mod) => ({ mod, kind: "is-implicit" })),
       ...(item.mods || []).map((mod) => ({ mod, kind: "" })),
@@ -669,7 +796,7 @@
         </div>
         <div class="gear-item-body">
           <div class="gear-item-top">
-            <span class="gear-slot">${esc(item.slot)}</span>
+            <span class="gear-slot">${esc(slot)}</span>
             ${item.ilvl != null ? `<span class="gear-ilvl">ilvl ${item.ilvl}</span>` : ""}
           </div>
           <h4>${esc(item.name)}</h4>
@@ -689,26 +816,26 @@
             <img src="${esc(p.portrait)}" alt="" width="56" height="56" loading="lazy">
           </div>
           <div>
-            <p class="kicker">Your side</p>
+            <p class="kicker">Current character</p>
             <h3>${esc(p.name)}</h3>
             <p class="build-class">${esc(p.class)} · Level ${p.level ?? "?"}</p>
           </div>
-          <span class="build-badge is-local">No public sheet</span>
+          <span class="build-badge is-local">No public sheet fetched</span>
         </div>
-        <p class="gear-empty-copy">The client log records levels, areas, and deaths. It does not record what you're wearing. Connect poe.ninja after support fixes the account and this panel fills with the actual equipped inventory.</p>
+        <p class="gear-empty-copy">No public character model has been fetched for this current character yet. The client log records levels, areas, and deaths, not gear; the next full poe.ninja sync fills this panel.</p>
         <div class="gear-empty-slots">
           ${slots.map((slot) => `<span><b>${esc(slot)}</b><i>?</i></span>`).join("")}
         </div>
-        <a class="btn btn-ghost is-small" href="#data">How to connect</a>
+        ${p.profileUrl ? `<a class="btn btn-ghost is-small" href="${esc(p.profileUrl)}" target="_blank" rel="noopener noreferrer">Open poe.ninja profile</a>` : ""}
       </article>`;
   }
 
   function setupGearControls() {
     document.addEventListener("click", async (event) => {
-      const button = event.target.closest("#copy-pob");
+      const button = event.target.closest("[data-copy-pob]");
       if (!button) return;
-      const rival = getPlayer("drevakthar");
-      const code = rival?.gear?.pob;
+      const player = getPlayer(button.dataset.copyPob);
+      const code = player?.gear?.pob;
       if (!code) return;
 
       const original = button.textContent;
@@ -771,7 +898,7 @@
     const title = el("title", { id: "race-chart-title" }, "League timeline of levels and deaths");
     const deadCount = state.data.graveyard.characters.length;
     const desc = el("desc", { id: "race-chart-desc" },
-      `Local league attempts plotted over league time. ${deadCount} earlier characters died before a_question_of_taste was created about ${lateHours} hours into the league; the current run reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. Drevakthar is level ${rival.level ?? "?"} on his public profile; his level-up history is not public.`);
+      `Local league attempts plotted over league time. ${deadCount} earlier characters died before ${taste.name} was created about ${lateHours} hours into the league; the current run reached level ${taste.level} after ${levelClock} of active play${wallClock ? ` (${wallClock} of wall clock)` : ""}. ${rival.name} (${rival.class || "current rival"}) is level ${rival.level ?? "?"} on poe.ninja; the rival's level-up history is not public.`);
     svg.append(title, desc);
 
     const plot = el("g");
@@ -806,7 +933,7 @@
       const createdX = x(parse(taste.createdAt));
       plot.append(el("rect", { x: m.left, y: m.top, width: Math.max(0, createdX - m.left), height: plotH, class: "start-band" }));
       plot.append(el("line", { x1: createdX, y1: m.top, x2: createdX, y2: H - m.bottom, class: "start-line" }));
-      plot.append(el("text", { x: createdX + 8, y: m.top + 16, class: "start-label" }, `a_question_of_taste created · +${lateHours}h`));
+      plot.append(el("text", { x: createdX + 8, y: m.top + 16, class: "start-label" }, `${taste.name} created · +${lateHours}h`));
     }
 
     // dead attempts
@@ -931,7 +1058,7 @@
         d: `M${rx} ${ry - 6} L${rx + 6} ${ry} L${rx} ${ry + 6} L${rx - 6} ${ry} Z`,
         class: "rival-diamond"
       });
-      diamond.append(el("title", {}, `Drevakthar · level ${rival.level} · current level from poe.ninja · no level-up history`));
+      diamond.append(el("title", {}, `${rival.name} · level ${rival.level} · current level from poe.ninja · no level-up history`));
       plot.append(diamond);
       plot.append(el("text", { x: rx - 10, y: ry - 7, class: "rival-label", "text-anchor": "end" }, `L${rival.level} · current`));
     }
@@ -952,15 +1079,15 @@
     const legend = $("#chart-legend");
     if (legend) {
       legend.innerHTML = `
-        <span class="legend-item"><i class="legend-swatch is-taste"></i> a_question_of_taste</span>
+        <span class="legend-item"><i class="legend-swatch is-taste"></i> ${esc(taste.name)}</span>
         <span class="legend-item"><i class="legend-swatch is-deaths"></i> deaths</span>
-        <span class="legend-item"><i class="legend-swatch is-rival"></i> Drevakthar · current level</span>`;
+        <span class="legend-item"><i class="legend-swatch is-rival"></i> ${esc(rival.name)} · current level</span>`;
     }
 
     // callout
     const callout = $("#chart-callout");
     if (callout) {
-      callout.innerHTML = `<strong>Active time: ${levelClock} to level ${taste.level}.</strong> ${wallClock ? `Wall clock: ${wallClock} (gaps over 30 minutes are capped in the active estimate). ` : ""}Character created +${lateHours}h into the league. ${esc(rival.name)} is level ${rival.level ?? "?"}; only his current level is public, not his level-up timeline.`;
+      callout.innerHTML = `<strong>Active time: ${levelClock} to level ${taste.level}.</strong> ${wallClock ? `Wall clock: ${wallClock} (gaps over 30 minutes are capped in the active estimate). ` : ""}Character created +${lateHours}h into the league. ${esc(rival.name)} is level ${rival.level ?? "?"}; only the rival's current level is public, not a level-up timeline.`;
     }
 
     // start mobile readers at the live end of the timeline, where the current run line is
@@ -1042,16 +1169,16 @@
       const characters = rival.characters || [];
       const hc = characters.filter((c) => c.hc);
       const ssf = characters.filter((c) => !c.hc);
-      const label = (c) => `<b>${esc(c.name)}</b> (${c.level})`;
+      const label = (c) => `<b>${esc(c.name)}</b>${c.current ? " ★" : ""} (${c.level})`;
       const ssfLine = ssf.length
-        ? `${ssf.map(label).join(" and ")} ${ssf.length === 1 ? "sits" : "sit"} in SSF Conquerors — the league where dead hardcore characters go.`
+        ? `${ssf.map(label).join(", ")} ${ssf.length === 1 ? "sits" : "sit"} in SSF Conquerors — the league where dead hardcore characters go.`
         : "No SSF characters are visible, so there are no suspected deaths yet.";
       const hcLine = hc.length
-        ? `${hc.map(label).join(" and ")} ${hc.length === 1 ? "is" : "are"} still in HC SSF.`
+        ? `${hc.map(label).join(", ")} ${hc.length === 1 ? "is" : "are"} in HC SSF; ★ ${esc(rival.name)} is the current (last logged-in) character.`
         : "No hardcore character is currently visible.";
       const sheetLine = rival.class && rival.class !== "Unknown"
-        ? `His ${rival.class} sheet and gear are public; the cause of the suspected deaths is not recorded.`
-        : "poe.ninja has not fetched his class or gear yet, so the cause of the suspected deaths remains a mystery.";
+        ? `The current ${esc(rival.name)} (${esc(rival.class)}) sheet and gear are public; the cause of the suspected deaths is not recorded.`
+        : "poe.ninja has not fetched this account's current class or gear yet, so the cause of the suspected deaths remains a mystery.";
       const profileLink = rival.profileUrl
         ? `<a class="rival-grave-link" href="${esc(rival.profileUrl)}" target="_blank" rel="noopener noreferrer">
              <svg><use href="#i-link"></use></svg> poe.ninja
@@ -1063,17 +1190,17 @@
           <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
           <div>
             <p class="kicker">The other account</p>
-            <h3 id="rival-grave-title">Drevakthar's suspected ledger</h3>
+            <h3 id="rival-grave-title">${esc(rival.account || "Rival")}'s suspected ledger</h3>
           </div>
           ${profileLink}
         </div>
         <div class="rival-grave-grid">
           <div><strong>${rival.attempts}</strong><span>characters visible</span></div>
           <div><strong>${rival.deaths}</strong><span>suspected deaths</span></div>
-          <div><strong>${rival.level}</strong><span>active level</span></div>
+          <div><strong>${rival.level}</strong><span>current level</span></div>
         </div>
         <p class="rival-grave-note">${ssfLine} ${hcLine} ${sheetLine}</p>
-        <p class="rival-grave-fine">League-cycle view only. The all-time character count is hidden until the account is fully indexed.</p>`;
+        <p class="rival-grave-fine">League-cycle view only. The all-time character count before this league is not exposed by poe.ninja.</p>`;
     }
   }
 
@@ -1115,7 +1242,11 @@
 
     const copy = $("#ladder-copy");
     if (copy) {
-      copy.innerHTML = `The visible ladder starts at <strong>level ${ladder.cutoffLevel}</strong>. a_question_of_taste is <strong>${ladder.cutoffLevel - you} levels below the cutoff</strong> and <strong>${ladder.topLevel - you} below the leader</strong> (level ${ladder.topLevel}).`;
+      const youClass = esc(taste.class || "Unknown");
+      const youLevel = you != null ? `, level ${you}` : "";
+      const belowCutoff = you != null ? ladder.cutoffLevel - you : "—";
+      const belowLeader = you != null ? ladder.topLevel - you : "—";
+      copy.innerHTML = `The visible ladder starts at <strong>level ${ladder.cutoffLevel}</strong>. Your current character <strong>${esc(taste.name)}</strong> (${youClass}${youLevel}) is <strong>${belowCutoff} levels below the cutoff</strong> and <strong>${belowLeader} below the leader</strong> (level ${ladder.topLevel}).`;
     }
 
     const classBars = $("#class-bars");

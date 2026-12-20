@@ -28,7 +28,9 @@ DEFAULT_LOG = Path.home() / (
 LEVEL_RE = re.compile(
     r"^(?P<ts>\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}).*?"
     r": (?P<name>[A-Za-z0-9_]+) "
-    r"\((?P<class>Monk|Sorceress|Ranger|Warrior|Witch|Mercenary|Huntress|Druid|Duelist|Shadow)\) "
+    # After ascending, the client logs the ascendancy name instead of the base
+    # class: "(Titan)", "(Disciple of Varashta)", etc. Capture any label.
+    r"\((?P<class>[^()\r\n]+)\) "
     r"is now level (?P<level>\d+)\s*$"
 )
 
