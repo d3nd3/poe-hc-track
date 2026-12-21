@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T17:20:02Z",
+  "generatedAt": "2026-12-21T18:05:01Z",
   "tracker": {
     "version": 1,
     "startedAt": "2026-12-20T11:34:14Z",
-    "lastCheckedAt": "2026-12-21T17:20:02Z",
-    "lastChangeAt": "2026-12-21T17:20:02Z",
-    "lastEventAt": "2026-12-21T17:20:02Z",
-    "pollCount": 361,
+    "lastCheckedAt": "2026-12-21T18:05:01Z",
+    "lastChangeAt": "2026-12-21T18:05:01Z",
+    "lastEventAt": "2026-12-21T18:05:01Z",
+    "pollCount": 370,
     "pollIntervalMinutes": 5,
     "accounts": {
       "rival": "4lfalfa-4706",
       "taste": "d3nd3-3053"
     },
-    "eventCount": 6,
-    "snapshotCount": 5
+    "eventCount": 7,
+    "snapshotCount": 6
   },
   "current": {
     "rival": {
@@ -31,13 +31,13 @@
     "taste": {
       "key": "conquerorsofwraeclasthcssf:from_the_grave_lulxd",
       "name": "from_the_grave_lulxd",
-      "level": 41,
+      "level": 44,
       "class": "Disciple of Varashta",
       "current": true,
       "hc": true,
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
-      "updated": "2026-12-21T07:28:15.621857Z"
+      "updated": "2026-12-21T18:04:06.389823Z"
     }
   },
   "accounts": {
@@ -144,18 +144,18 @@
       {
         "key": "conquerorsofwraeclasthcssf:from_the_grave_lulxd",
         "name": "from_the_grave_lulxd",
-        "level": 41,
+        "level": 44,
         "class": "Disciple of Varashta",
         "current": true,
         "hc": true,
         "league": "HC SSF Conquerors of Wraeclast",
         "leagueSlug": "conquerorsofwraeclasthcssf",
-        "updated": "2026-12-21T07:28:15.621857Z",
+        "updated": "2026-12-21T18:04:06.389823Z",
         "eligibility": "listed",
         "skills": [
-          "Frost Bomb",
           "Arc",
-          "Orb of Storms"
+          "Orb of Storms",
+          "Frost Bomb"
         ]
       },
       {
@@ -189,7 +189,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 4,
       "lastLevel": 4,
       "lastClass": "Monk",
@@ -206,7 +206,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -223,7 +223,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 31,
       "lastLevel": 31,
       "lastClass": "Warbringer",
@@ -240,7 +240,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 33,
       "lastLevel": 33,
       "lastClass": "Martial Artist",
@@ -257,7 +257,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -274,7 +274,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 27,
       "lastLevel": 38,
       "lastClass": "Martial Artist",
@@ -286,18 +286,18 @@
       "account": "taste",
       "key": "conquerorsofwraeclasthcssf:from_the_grave_lulxd",
       "name": "from_the_grave_lulxd",
-      "level": 41,
+      "level": 44,
       "class": "Disciple of Varashta",
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 34,
-      "lastLevel": 41,
+      "lastLevel": 44,
       "lastClass": "Disciple of Varashta",
       "status": "alive",
       "currentSeen": true,
-      "updated": "2026-12-21T07:28:15.621857Z"
+      "updated": "2026-12-21T18:04:06.389823Z"
     },
     {
       "account": "taste",
@@ -308,7 +308,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-21T17:20:02Z",
+      "lastSeen": "2026-12-21T18:05:01Z",
       "firstLevel": 42,
       "lastLevel": 42,
       "lastClass": "Titan",
@@ -395,6 +395,19 @@
       "class": "Martial Artist",
       "summary": "Vaelthakir reached level 38 (Martial Artist)",
       "snapshotId": 5
+    },
+    {
+      "id": 7,
+      "at": "2026-12-21T18:05:01Z",
+      "account": "taste",
+      "type": "level_up",
+      "character": "from_the_grave_lulxd",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 44,
+      "previousLevel": 41,
+      "class": "Disciple of Varashta",
+      "summary": "from_the_grave_lulxd reached level 44 (Disciple of Varashta)",
+      "snapshotId": 6
     }
   ],
   "snapshots": [
@@ -687,6 +700,43 @@
           "league": "SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclastssf",
           "hc": false,
+          "current": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "at": "2026-12-21T18:05:01Z",
+      "account": "taste",
+      "trigger": "level_up",
+      "current": {
+        "key": "conquerorsofwraeclasthcssf:from_the_grave_lulxd",
+        "name": "from_the_grave_lulxd",
+        "level": 44,
+        "class": "Disciple of Varashta",
+        "current": true,
+        "hc": true,
+        "league": "HC SSF Conquerors of Wraeclast",
+        "leagueSlug": "conquerorsofwraeclasthcssf",
+        "updated": "2026-12-21T18:04:06.389823Z"
+      },
+      "characters": [
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": true
+        },
+        {
+          "name": "im_hc_haha_no_die",
+          "level": 42,
+          "class": "Titan",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
           "current": false
         }
       ]
