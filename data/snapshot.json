@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T02:30:02Z",
+    "generatedAt": "2026-12-21T03:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -302,7 +302,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-21T01:30:59.100Z",
+      "sheetFetchedAt": "2026-12-21T01:00:59.939Z",
       "gear": {
         "updatedAt": "2026-12-21T01:14:10.020055Z",
         "items": [
@@ -1053,7 +1053,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-20T21:31:56.149Z",
+      "sheetFetchedAt": "2026-12-20T21:01:59.096Z",
       "gear": {
         "updatedAt": "2026-12-20T21:02:10.133663Z",
         "items": [
@@ -2442,26 +2442,26 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-21T01:00:34Z",
+    "generatedAt": "2026-12-21T03:02:00Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 85,
+    "cutoffLevel": 86,
     "medianLevel": 90,
-    "meanLevel": 90.2,
+    "meanLevel": 90.3,
     "bins": [
       {
         "level": 85,
-        "count": 480
+        "count": 467
       },
       {
         "level": 90,
-        "count": 403
+        "count": 412
       },
       {
         "level": 95,
-        "count": 116
+        "count": 120
       },
       {
         "level": 100,
@@ -2471,7 +2471,7 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 320
+        "count": 322
       },
       {
         "class": "Duelist",
@@ -2479,11 +2479,11 @@
       },
       {
         "class": "Witch",
-        "count": 147
+        "count": 148
       },
       {
         "class": "Sorceress",
-        "count": 115
+        "count": 112
       },
       {
         "class": "Monk",
@@ -2495,11 +2495,11 @@
       },
       {
         "class": "Mercenary",
-        "count": 41
+        "count": 40
       },
       {
         "class": "Huntress",
-        "count": 27
+        "count": 28
       },
       {
         "class": "Ranger",
