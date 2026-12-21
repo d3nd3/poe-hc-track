@@ -26,6 +26,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -36,7 +37,11 @@ from profile_status import canonicalize_character_rows
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_EXPORT = ROOT / "data" / "progress.json"
 DEFAULT_DB = Path.home() / ".local" / "state" / "poe-hc-track" / "progress.sqlite3"
-NINJA_API = "https://poe.ninja/poe2/api/profile/characters/{slug}/3"
+# poe.ninja serves the profile JSON with `Cache-Control: public, max-age=86400`;
+# a fixed path version (previously `/3`) stays a Cloudflare cache HIT for hours
+# and collapses multiple level-ups into one later snapshot. Put a fresh Unix
+# timestamp in the path on every poll so each request misses the CDN cache.
+NINJA_API = "https://poe.ninja/poe2/api/profile/characters/{slug}/{version}"
 DEFAULT_ACCOUNTS = {
     "rival": {"slug": "4lfalfa-4706", "label": "4lfalfa"},
     "taste": {"slug": "d3nd3-3053", "label": "d3nd3"},
@@ -64,12 +69,15 @@ def iso_z(value: datetime) -> str:
 
 
 def fetch_profile(slug: str, timeout: float = 20.0) -> list[dict]:
-    url = NINJA_API.format(slug=slug)
+    # Cache-busting path version (Unix seconds fits poe.ninja's integer route).
+    url = NINJA_API.format(slug=slug, version=int(time.time()))
     request = urllib.request.Request(
         url,
         headers={
             "User-Agent": "poe-hc-track-progress/1.0 (+https://d3nd3.github.io/poe-hc-track/)",
             "Accept": "application/json",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:

@@ -222,6 +222,16 @@ The lightweight 24/7 poller runs on `pi4` (Raspberry Pi 4, Debian aarch64) in
 poe.ninja profile JSON; the heavier full-sheet/model scrape stays on the
 desktop PC when the game is closed.
 
+Each poll puts a fresh Unix-seconds value in the poe.ninja path
+(`/poe2/api/profile/characters/<slug>/<version>`) and sends `Cache-Control:
+no-cache`. poe.ninja serves this JSON with `Cache-Control: public,
+max-age=86400`, so the old fixed `/3` path was answered from Cloudflare's
+cache for hours and several level-ups were collapsed into one later snapshot.
+Cache-busted requests miss that edge cache and pick up the current poe.ninja
+profile state as soon as poe.ninja publishes it. (poe.ninja only exposes the
+current level, not an event stream, so polling still samples its published
+roster; d3nd3's exact per-level history comes from Client.txt.)
+
 How it stores history without exploding in size:
 
 1. **Every poll:** fetch both profiles, diff the normalized rosters, and keep
