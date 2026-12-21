@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T20:00:01Z",
+    "generatedAt": "2026-12-21T20:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -704,7 +704,7 @@
       "lastSeenNote": "Act 3, area 8",
       "currentArea": "Act 3, area 8",
       "act": 3,
-      "deaths": 10,
+      "deaths": 11,
       "attempts": 12,
       "timeToLevelHours": 52.454,
       "levelsPerHour": 0.82,
@@ -718,9 +718,9 @@
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
-      "danger": 78,
-      "quip": "Level 44. 10 deaths this league.",
-      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 672 life · 1792 ES · 576 mana · 240 armour · 62% / -7% / 67% / 0% resists. Account ledger: 10 deaths across 12 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 8.",
+      "danger": 84,
+      "quip": "Level 44. 11 deaths this league.",
+      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 672 life · 1792 ES · 576 mana · 240 armour · 62% / -7% / 67% / 0% resists. Account ledger: 11 deaths across 12 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 8.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -1525,6 +1525,22 @@
           "diedAt": "2026-12-13T21:03:15Z",
           "area": "Act 1, area 12",
           "lifespanMinutes": 1435
+        },
+        {
+          "name": "mad_sorc_jr_jr_Jr",
+          "level": 9,
+          "class": "Sorceress",
+          "hc": false,
+          "current": false,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "",
+          "updated": "2026-12-21T20:10:26Z",
+          "eligibility": null,
+          "status": "dead",
+          "confirmed": true,
+          "diedAt": "2026-12-21T20:10:26Z",
+          "area": "Act 1, area 9",
+          "lifespanMinutes": 79
         },
         {
           "name": "one_punch_man_smileyfac",
@@ -2337,7 +2353,7 @@
         },
         "mad_sorc_jr_jr_Jr": {
           "createdAt": "2026-12-21T18:51:31Z",
-          "diedAt": null,
+          "diedAt": "2026-12-21T20:10:26Z",
           "classes": "Sorceress",
           "levels": [
             {
@@ -2371,10 +2387,14 @@
             {
               "t": "2026-12-21T19:43:50Z",
               "level": 8
+            },
+            {
+              "t": "2026-12-21T20:03:51Z",
+              "level": 9
             }
           ],
-          "lastLevel": 8,
-          "status": "alive"
+          "lastLevel": 9,
+          "status": "dead"
         }
       }
     }
@@ -2382,12 +2402,12 @@
   "graveyard": {
     "account": "a_question_of_taste",
     "leagueAttempts": 12,
-    "leagueDeaths": 10,
-    "survivalRate": 0.17,
-    "averageLifeMinutes": 992,
+    "leagueDeaths": 11,
+    "survivalRate": 0.08,
+    "averageLifeMinutes": 909,
     "longestLifeMinutes": 7330,
     "furthestLevel": 44,
-    "allTimeNote": "10 league deaths across 12 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
+    "allTimeNote": "11 league deaths across 12 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
     "characters": [
       {
         "name": "Dovrak_gardingo",
@@ -2498,6 +2518,17 @@
         "lifespanMinutes": 7330,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "mad_sorc_jr_jr_Jr",
+        "class": "Sorceress",
+        "level": 9,
+        "createdAt": "2026-12-21T18:51:31Z",
+        "diedAt": "2026-12-21T20:10:26Z",
+        "area": "Act 1, area 9",
+        "lifespanMinutes": 79,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
       }
     ],
     "current": {
@@ -2510,26 +2541,26 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-21T18:00:33Z",
+    "generatedAt": "2026-12-21T20:30:34Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 86,
     "medianLevel": 90,
-    "meanLevel": 90.7,
+    "meanLevel": 90.8,
     "bins": [
       {
         "level": 85,
-        "count": 417
+        "count": 402
       },
       {
         "level": 90,
-        "count": 445
+        "count": 455
       },
       {
         "level": 95,
-        "count": 136
+        "count": 141
       },
       {
         "level": 100,
@@ -2539,35 +2570,35 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 324
+        "count": 322
       },
       {
         "class": "Duelist",
-        "count": 166
+        "count": 167
       },
       {
         "class": "Witch",
-        "count": 144
+        "count": 143
       },
       {
         "class": "Sorceress",
-        "count": 114
+        "count": 115
       },
       {
         "class": "Monk",
-        "count": 97
+        "count": 94
       },
       {
         "class": "Shadow",
-        "count": 47
+        "count": 46
       },
       {
         "class": "Mercenary",
-        "count": 42
+        "count": 43
       },
       {
         "class": "Huntress",
-        "count": 27
+        "count": 31
       },
       {
         "class": "Ranger",
