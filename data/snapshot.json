@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T22:30:01Z",
+    "generatedAt": "2026-12-21T23:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -52,7 +52,7 @@
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-21T17:15:25.774004Z",
+          "updated": "2026-12-21T22:35:58.470497Z",
           "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
@@ -685,7 +685,7 @@
         }
       ],
       "current": true,
-      "profileUpdatedAt": "2026-12-21T17:15:25.774004Z"
+      "profileUpdatedAt": "2026-12-21T22:35:58.470497Z"
     },
     {
       "id": "taste",
@@ -2487,9 +2487,17 @@
             {
               "t": "2026-12-21T22:28:11Z",
               "level": 4
+            },
+            {
+              "t": "2026-12-21T22:40:41Z",
+              "level": 5
+            },
+            {
+              "t": "2026-12-21T22:48:37Z",
+              "level": 6
             }
           ],
-          "lastLevel": 4,
+          "lastLevel": 6,
           "status": "alive"
         }
       }
@@ -2648,26 +2656,26 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-21T20:30:34Z",
+    "generatedAt": "2026-12-21T23:00:28Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 86,
     "medianLevel": 90,
-    "meanLevel": 90.8,
+    "meanLevel": 90.9,
     "bins": [
       {
         "level": 85,
-        "count": 402
+        "count": 386
       },
       {
         "level": 90,
-        "count": 455
+        "count": 468
       },
       {
         "level": 95,
-        "count": 141
+        "count": 144
       },
       {
         "level": 100,
@@ -2677,11 +2685,11 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 322
+        "count": 323
       },
       {
         "class": "Duelist",
-        "count": 167
+        "count": 169
       },
       {
         "class": "Witch",
@@ -2689,23 +2697,23 @@
       },
       {
         "class": "Sorceress",
-        "count": 115
+        "count": 113
       },
       {
         "class": "Monk",
-        "count": 94
+        "count": 93
       },
       {
         "class": "Shadow",
-        "count": 46
+        "count": 45
       },
       {
         "class": "Mercenary",
-        "count": 43
+        "count": 42
       },
       {
         "class": "Huntress",
-        "count": 31
+        "count": 33
       },
       {
         "class": "Ranger",
