@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T15:30:02Z",
+    "generatedAt": "2026-12-21T16:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -150,7 +150,7 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 36 Martial Artist. 7 levels behind.",
+      "quip": "Level 36 Martial Artist. 8 levels behind.",
       "notes": "Current character (last logged in): Level 36 Martial Artist. 785 life · 633 ES · 300 mana · 160 armour · 17% block · 75% / 64% / 65% / 6% resists. Roster of 6 indexed characters: 2 in HC SSF (Vaelthakir (36), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
       "history": [],
       "campaign": null,
@@ -700,29 +700,29 @@
       "status": "alive",
       "class": "Disciple of Varashta",
       "ascendancy": null,
-      "level": 43,
+      "level": 44,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-21T14:53:33Z",
-      "lastSeenNote": "G3 town",
-      "currentArea": "G3 town",
-      "act": 1,
+      "lastSeen": "2026-12-21T15:59:02Z",
+      "lastSeenNote": "Act 3, area 9",
+      "currentArea": "Act 3, area 9",
+      "act": 3,
       "deaths": 9,
       "attempts": 11,
-      "timeToLevelHours": 51.513,
+      "timeToLevelHours": 52.454,
       "levelsPerHour": 0.82,
       "rank": null,
       "xp": null,
       "build": [
         "Disciple of Varashta",
         "HC SSF",
-        "Level 43",
+        "Level 44",
         "Frost Bomb"
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 75,
-      "quip": "Level 43. 9 deaths this league.",
-      "notes": "Current character (last logged in): level 43 Disciple of Varashta. 672 life · 1792 ES · 576 mana · 240 armour · 62% / -7% / 67% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in G3 town.",
+      "quip": "Level 44. 9 deaths this league.",
+      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 672 life · 1792 ES · 576 mana · 240 armour · 62% / -7% / 67% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 9.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -895,25 +895,29 @@
         {
           "t": "2026-12-21T14:33:33Z",
           "level": 43
+        },
+        {
+          "t": "2026-12-21T15:59:02Z",
+          "level": 44
         }
       ],
       "campaign": {
-        "act": 1,
-        "furthestArea": "Act 1, area 15",
-        "currentArea": "G3 town",
+        "act": 3,
+        "furthestArea": "Act 3, area 9",
+        "currentArea": "Act 3, area 9",
         "checkpoints": [
           {
-            "label": "Riverbank",
+            "label": "Act 3",
             "done": true,
             "current": false
           },
           {
-            "label": "Clearfell",
+            "label": "Area 1",
             "done": true,
             "current": false
           },
           {
-            "label": "Encampment",
+            "label": "Area 2",
             "done": true,
             "current": false
           },
@@ -933,13 +937,13 @@
             "current": false
           },
           {
-            "label": "Area 6+",
+            "label": "Beyond",
             "done": true,
-            "current": false
+            "current": true
           }
         ]
       },
-      "wallClockHours": 117.948,
+      "wallClockHours": 119.373,
       "current": true,
       "account": "d3nd3#3053",
       "profileUpdatedAt": "2026-12-21T07:28:15.621857Z",
@@ -2308,9 +2312,13 @@
             {
               "t": "2026-12-21T14:33:33Z",
               "level": 43
+            },
+            {
+              "t": "2026-12-21T15:59:02Z",
+              "level": 44
             }
           ],
-          "lastLevel": 43,
+          "lastLevel": 44,
           "status": "alive"
         }
       }
@@ -2323,7 +2331,7 @@
     "survivalRate": 0.18,
     "averageLifeMinutes": 287,
     "longestLifeMinutes": 1435,
-    "furthestLevel": 43,
+    "furthestLevel": 44,
     "allTimeNote": "9 league deaths across 11 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
     "characters": [
       {
@@ -2429,10 +2437,10 @@
     "current": {
       "name": "from_the_grave_lulxd",
       "class": "Disciple of Varashta",
-      "level": 43,
+      "level": 44,
       "createdAt": "2026-12-16T16:36:41Z",
       "status": "alive",
-      "note": "Alive. Level 43."
+      "note": "Alive. Level 44."
     }
   },
   "ladder": {
