@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T18:00:02Z",
+    "generatedAt": "2026-12-21T18:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -700,7 +700,7 @@
       "ascendancy": null,
       "level": 44,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-21T16:09:38Z",
+      "lastSeen": "2026-12-21T18:15:22Z",
       "lastSeenNote": "G3 town",
       "currentArea": "G3 town",
       "act": 1,
@@ -714,7 +714,7 @@
         "Disciple of Varashta",
         "HC SSF",
         "Level 44",
-        "Frost Bomb"
+        "Arc"
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
@@ -944,7 +944,7 @@
       "wallClockHours": 119.373,
       "current": true,
       "account": "d3nd3#3053",
-      "profileUpdatedAt": "2026-12-21T07:28:15.621857Z",
+      "profileUpdatedAt": "2026-12-21T18:04:06.389823Z",
       "sheet": {
         "attributes": "32 / 13 / 101",
         "movementSpeed": "106%",
@@ -1426,20 +1426,20 @@
       "characters": [
         {
           "name": "from_the_grave_lulxd",
-          "level": 41,
+          "level": 44,
           "class": "Disciple of Varashta",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-21T07:28:15.621857Z",
+          "updated": "2026-12-21T18:04:06.389823Z",
           "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
-            "Frost Bomb",
             "Arc",
-            "Orb of Storms"
+            "Orb of Storms",
+            "Frost Bomb"
           ]
         },
         {
