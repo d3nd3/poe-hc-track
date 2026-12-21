@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T22:00:01Z",
+    "generatedAt": "2026-12-21T22:30:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -701,7 +701,7 @@
       "currentArea": "Act 3, area 8",
       "act": 3,
       "deaths": 12,
-      "attempts": 13,
+      "attempts": 14,
       "timeToLevelHours": 52.454,
       "levelsPerHour": 0.82,
       "rank": null,
@@ -714,9 +714,9 @@
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
-      "danger": 86,
+      "danger": 83,
       "quip": "Level 44. 12 deaths this league.",
-      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 708 life · 1659 ES · 614 mana · 240 armour · 72% / -7% / 60% / 0% resists. Account ledger: 12 deaths across 13 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 8.",
+      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 708 life · 1659 ES · 614 mana · 240 armour · 72% / -7% / 60% / 0% resists. Account ledger: 12 deaths across 14 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 8.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -2466,19 +2466,44 @@
           ],
           "lastLevel": 2,
           "status": "dead"
+        },
+        "earthfireice": {
+          "createdAt": "2026-12-21T21:04:28Z",
+          "diedAt": null,
+          "classes": "Sorceress",
+          "levels": [
+            {
+              "t": "2026-12-21T21:04:28Z",
+              "level": 1
+            },
+            {
+              "t": "2026-12-21T22:05:06Z",
+              "level": 2
+            },
+            {
+              "t": "2026-12-21T22:16:28Z",
+              "level": 3
+            },
+            {
+              "t": "2026-12-21T22:28:11Z",
+              "level": 4
+            }
+          ],
+          "lastLevel": 4,
+          "status": "alive"
         }
       }
     }
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 13,
+    "leagueAttempts": 14,
     "leagueDeaths": 12,
-    "survivalRate": 0.08,
+    "survivalRate": 0.14,
     "averageLifeMinutes": 834,
     "longestLifeMinutes": 7330,
     "furthestLevel": 44,
-    "allTimeNote": "12 league deaths across 13 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
+    "allTimeNote": "12 league deaths across 14 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
     "characters": [
       {
         "name": "Dovrak_gardingo",
