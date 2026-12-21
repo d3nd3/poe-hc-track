@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T18:30:01Z",
+    "generatedAt": "2026-12-21T19:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -700,12 +700,12 @@
       "ascendancy": null,
       "level": 44,
       "createdAt": "2026-12-16T16:36:41Z",
-      "lastSeen": "2026-12-21T18:15:22Z",
-      "lastSeenNote": "G3 town",
-      "currentArea": "G3 town",
-      "act": 1,
-      "deaths": 9,
-      "attempts": 11,
+      "lastSeen": "2026-12-21T18:46:11Z",
+      "lastSeenNote": "Act 3, area 8",
+      "currentArea": "Act 3, area 8",
+      "act": 3,
+      "deaths": 10,
+      "attempts": 12,
       "timeToLevelHours": 52.454,
       "levelsPerHour": 0.82,
       "rank": null,
@@ -718,9 +718,9 @@
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
-      "danger": 75,
-      "quip": "Level 44. 9 deaths this league.",
-      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 672 life · 1792 ES · 576 mana · 240 armour · 62% / -7% / 67% / 0% resists. Account ledger: 9 deaths across 11 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in G3 town.",
+      "danger": 78,
+      "quip": "Level 44. 10 deaths this league.",
+      "notes": "Current character (last logged in): level 44 Disciple of Varashta. 672 life · 1792 ES · 576 mana · 240 armour · 62% / -7% / 67% / 0% resists. Account ledger: 10 deaths across 12 league attempts confirmed in Client.txt; 2 living character(s) indexed by poe.ninja. Last seen in Act 3, area 8.",
       "history": [
         {
           "t": "2026-12-16T16:36:41Z",
@@ -900,22 +900,22 @@
         }
       ],
       "campaign": {
-        "act": 1,
-        "furthestArea": "Act 1, area 15",
-        "currentArea": "G3 town",
+        "act": 3,
+        "furthestArea": "Act 3, area 8",
+        "currentArea": "Act 3, area 8",
         "checkpoints": [
           {
-            "label": "Riverbank",
+            "label": "Act 3",
             "done": true,
             "current": false
           },
           {
-            "label": "Clearfell",
+            "label": "Area 1",
             "done": true,
             "current": false
           },
           {
-            "label": "Encampment",
+            "label": "Area 2",
             "done": true,
             "current": false
           },
@@ -935,9 +935,9 @@
             "current": false
           },
           {
-            "label": "Area 6+",
+            "label": "Beyond",
             "done": true,
-            "current": false
+            "current": true
           }
         ]
       },
@@ -1461,6 +1461,22 @@
             "Rolling Slam",
             "Perfect Strike"
           ]
+        },
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "hc": false,
+          "current": false,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "",
+          "updated": "2026-12-21T18:46:11Z",
+          "eligibility": null,
+          "status": "dead",
+          "confirmed": true,
+          "diedAt": "2026-12-21T18:46:11Z",
+          "area": "Act 3, area 8",
+          "lifespanMinutes": 7330
         },
         {
           "name": "mage_second_attempt",
@@ -2136,7 +2152,7 @@
         },
         "from_the_grave_lulxd": {
           "createdAt": "2026-12-16T16:36:41Z",
-          "diedAt": null,
+          "diedAt": "2026-12-21T18:46:11Z",
           "classes": "Disciple of Varashta",
           "levels": [
             {
@@ -2317,6 +2333,23 @@
             }
           ],
           "lastLevel": 44,
+          "status": "dead"
+        },
+        "mad_sorc_jr_jr_Jr": {
+          "createdAt": "2026-12-21T18:51:31Z",
+          "diedAt": null,
+          "classes": "Sorceress",
+          "levels": [
+            {
+              "t": "2026-12-21T18:51:31Z",
+              "level": 1
+            },
+            {
+              "t": "2026-12-21T18:56:27Z",
+              "level": 2
+            }
+          ],
+          "lastLevel": 2,
           "status": "alive"
         }
       }
@@ -2324,13 +2357,13 @@
   ],
   "graveyard": {
     "account": "a_question_of_taste",
-    "leagueAttempts": 11,
-    "leagueDeaths": 9,
-    "survivalRate": 0.18,
-    "averageLifeMinutes": 287,
-    "longestLifeMinutes": 1435,
+    "leagueAttempts": 12,
+    "leagueDeaths": 10,
+    "survivalRate": 0.17,
+    "averageLifeMinutes": 992,
+    "longestLifeMinutes": 7330,
     "furthestLevel": 44,
-    "allTimeNote": "9 league deaths across 11 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
+    "allTimeNote": "10 league deaths across 12 attempts are confirmed in Client.txt. poe.ninja currently indexes 2 living character(s) on this account; the all-time character count before this league is not public.",
     "characters": [
       {
         "name": "Dovrak_gardingo",
@@ -2428,6 +2461,17 @@
         "diedAt": "2026-12-16T16:11:17Z",
         "area": "G1 13 2",
         "lifespanMinutes": 275,
+        "cause": "Cause not recorded.",
+        "note": "Recovered by the auto-sync."
+      },
+      {
+        "name": "from_the_grave_lulxd",
+        "class": "Disciple of Varashta",
+        "level": 44,
+        "createdAt": "2026-12-16T16:36:41Z",
+        "diedAt": "2026-12-21T18:46:11Z",
+        "area": "Act 3, area 8",
+        "lifespanMinutes": 7330,
         "cause": "Cause not recorded.",
         "note": "Recovered by the auto-sync."
       }
