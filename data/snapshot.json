@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-21T19:30:01Z",
+    "generatedAt": "2026-12-21T20:00:01Z",
     "generatedBy": "Local PoE2 Client.txt + poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -2363,9 +2363,17 @@
             {
               "t": "2026-12-21T19:27:45Z",
               "level": 6
+            },
+            {
+              "t": "2026-12-21T19:38:47Z",
+              "level": 7
+            },
+            {
+              "t": "2026-12-21T19:43:50Z",
+              "level": 8
             }
           ],
-          "lastLevel": 6,
+          "lastLevel": 8,
           "status": "alive"
         }
       }
