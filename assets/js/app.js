@@ -1312,8 +1312,28 @@
     const activeHours = gaps.reduce((sum, gap) => sum + Math.min(gap.hours, 0.5), 0);
     const levels = points.length ? points[points.length - 1].level - points[0].level : 0;
     return {
+      mode: "active-est",
       activeHours,
       levelsPerHour: activeHours > 0.01 ? levels / activeHours : null
+    };
+  }
+
+  // Pi observations are sparse snapshots, not continuous play sessions.
+  // Capping the gap between observations at 30 minutes would invent active
+  // time (e.g. 9 levels across 23h became 9 / 0.5h = 18 levels/h), so rival
+  // pace uses the real wall-clock span between the first and last observation.
+  function observedPace(points) {
+    if (!Array.isArray(points) || points.length < 2) {
+      return { mode: "observed", levelsPerHour: null, spanHours: null };
+    }
+    const first = points[0];
+    const last = points[points.length - 1];
+    const spanHours = (last.t - first.t) / 3600000;
+    const levels = last.level - first.level;
+    return {
+      mode: "observed",
+      spanHours,
+      levelsPerHour: spanHours > 0.01 && levels > 0 ? levels / spanHours : null
     };
   }
 
@@ -1470,7 +1490,27 @@
           : `levels behind ${other.name} (L${other.level})`;
     const paceValue = pace?.levelsPerHour != null ? pace.levelsPerHour.toFixed(2) : "—";
     const activeClock = pace?.activeHours != null && pace.activeHours > 0.01 ? fmtDuration(pace.activeHours) : "—";
+    const paceLabel = pace?.mode === "observed"
+      ? "Observed pace"
+      : pace?.mode === "active-est"
+        ? "Active pace (est.)"
+        : "Active pace";
+    const paceSub = pace?.mode === "observed"
+      ? pace.levelsPerHour != null
+        ? `levels/h · ${fmtDuration(pace.spanHours)} between Pi observations`
+        : "levels/h · needs at least two observations"
+      : `levels/h · ${activeClock} active`;
     const longestGap = gaps.slice().sort((a, b) => b.hours - a.hours)[0] || null;
+    const observed = pace?.mode === "observed";
+    const gapLabel = observed ? "Observation span" : "Longest break";
+    const gapValue = observed
+      ? points.length >= 2 && pace.spanHours != null ? fmtDuration(pace.spanHours) : "—"
+      : longestGap ? `${Math.round(longestGap.hours)}h` : "—";
+    const gapSub = observed
+      ? points.length >= 2
+        ? `${points.length} Pi observations · L${points[0].level} → L${points[points.length - 1].level}`
+        : "only one Pi observation"
+      : longestGap ? `L${longestGap.from.level} → L${longestGap.to.level} pause` : "no recorded breaks";
     const statusBit = selected.current ? "current" : selected.status === "dead" ? "fallen" : "bench";
     const leadTitle = selected.status === "dead" ? `Peak vs ${otherLabel} current` : "Head-to-head";
 
@@ -1486,14 +1526,14 @@
         <small>${esc(leadSub)}</small>
       </article>
       <article class="race-stat">
-        <span class="race-stat-label">Active pace</span>
+        <span class="race-stat-label">${esc(paceLabel)}</span>
         <strong>${paceValue}</strong>
-        <small>levels/h · ${activeClock} active</small>
+        <small>${esc(paceSub)}</small>
       </article>
       <article class="race-stat">
-        <span class="race-stat-label">Longest break</span>
-        <strong>${longestGap ? `${Math.round(longestGap.hours)}h` : "—"}</strong>
-        <small>${longestGap ? `L${longestGap.from.level} → L${longestGap.to.level} pause` : "no recorded breaks"}</small>
+        <span class="race-stat-label">${esc(gapLabel)}</span>
+        <strong>${esc(gapValue)}</strong>
+        <small>${esc(gapSub)}</small>
       </article>
       <article class="race-stat">
         <span class="race-stat-label">League fallen</span>
@@ -1533,8 +1573,10 @@
 
     const isCurrentTaste = selected.key === defaultKey;
     const pace = isCurrentTaste && taste.levelsPerHour != null
-      ? { levelsPerHour: taste.levelsPerHour, activeHours: taste.timeToLevelHours }
-      : paceFor(points);
+      ? { mode: "active", levelsPerHour: taste.levelsPerHour, activeHours: taste.timeToLevelHours }
+      : isRivalSelected
+        ? observedPace(points)
+        : paceFor(points);
 
     renderRaceSummary(selected, other, otherLabel, graveyard, points, gaps, currentLevel, pace);
     renderRaceTrackerChip();

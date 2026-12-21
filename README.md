@@ -246,7 +246,9 @@ How it stores history without exploding in size:
 3. **Never per poll:** Path of Building exports, item mods, icons, or full
    gear snapshots. The compact snapshots make level-up-triggered history cheap
    while still letting Race Graphs plot future 4lfalfa level-ups observed
-   over time.
+   over time. Rival pace on Race Graphs is shown as **Observed pace** over the
+   wall-clock span between Pi observations — not capped-gap active time, which
+   would turn sparse observations into an inflated levels/hour figure.
 4. When new events exist, the Pi exports `data/progress.json` and commits/pushes
    just that file. The website reads it for the Pi tracker chip, the events
    feed in the Data tab, and future tracked points on Race Graphs.
