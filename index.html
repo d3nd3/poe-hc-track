@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220-6">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -113,7 +113,7 @@
           <p class="kicker">Account rosters</p>
           <h2 id="roster-title">Who's logged in</h2>
         </div>
-        <p class="section-note" id="roster-note">The current character — the one each account last logged into on poe.ninja — is the default everywhere on this page. Dead characters stay in the ledger.</p>
+        <p class="section-note" id="roster-note">The current character — the one each account last logged into on poe.ninja (the ★ row) — is the default everywhere on this page. Dead characters inferred from poe.ninja's non-HC league rows stay in the ledger.</p>
       </div>
       <div class="roster-grid" id="roster-grid">
         <div class="panel loading-cell">Reading account rosters…</div>
@@ -126,7 +126,7 @@
           <p class="kicker">Current characters · snapshot comparison</p>
           <h2 id="tape-title">Head to Head</h2>
         </div>
-        <p class="section-note" id="tape-note-head">Both public poe.ninja profiles are live. Each column shows the account's current (last logged-in) character; dead characters are counted from Client.txt for d3nd3 and from non-HC league status for 4lfalfa.</p>
+        <p class="section-note" id="tape-note-head">Both public poe.ninja profiles are live. Each column shows the account's current (last logged-in) character; dead characters are inferred from poe.ninja's non-HC SSF Conquerors league status.</p>
       </div>
       <div class="panel table-panel">
         <table class="tape-table">
@@ -191,7 +191,7 @@
           <p class="kicker">Progression &amp; pace</p>
           <h2 id="race-title">Race Graphs</h2>
         </div>
-        <p class="section-note">Pick any character from either account to plot their climb. Compare against the other account's current character, and see every d3nd3 attempt on one shared league-day timeline. Hover any point or bar for details.</p>
+        <p class="section-note">Pick any character from either account to plot its Pi-observed level changes against the other account's current character. Hover any point for details.</p>
       </div>
       <div class="race-picker panel">
         <div class="race-picker-field">
@@ -236,16 +236,16 @@
           <p class="kicker">The ledger of the fallen</p>
           <h2 id="graveyard-title">Casualties &amp; Rivalry</h2>
         </div>
-        <p class="section-note" id="graveyard-note">d3nd3's league deaths are confirmed in Client.txt. 4lfalfa's dead characters are confirmed by league status: no longer in HC SSF, now in SSF Conquerors. Collecting more corpses is not the goal.</p>
+        <p class="section-note" id="graveyard-note">Dead characters on both accounts are inferred from poe.ninja league status: characters no longer in HC SSF sit in SSF Conquerors. Collecting more corpses is not the goal.</p>
       </div>
       <div class="casualty-verdict panel" id="casualty-verdict"></div>
       <div class="casualty-showdown" id="grave-summary"></div>
       <div class="casualty-subhead">
         <div>
-          <p class="kicker">Confirmed in Client.txt</p>
-          <h3>d3nd3's graveyard</h3>
+          <p class="kicker">poe.ninja roster · dead characters</p>
+          <h3>d3nd3's dead characters</h3>
         </div>
-        <p class="casualty-subnote" id="grave-list-note">Newest first · hover a card's bar for context.</p>
+        <p class="casualty-subnote" id="grave-list-note">Inferred from poe.ninja league status.</p>
       </div>
       <div class="grave-list" id="grave-list"></div>
       <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
@@ -254,7 +254,7 @@
         <svg class="grave-note-icon"><use href="#i-skull"></use></svg>
         <div>
           <h3>Account ledger</h3>
-          <p id="graveyard-alltime">d3nd3's confirmed deaths and the character count indexed by poe.ninja in this league.</p>
+          <p id="graveyard-alltime">d3nd3's dead characters and tracked roster inferred from poe.ninja.</p>
         </div>
       </div>
     </section>
@@ -362,10 +362,10 @@
         <div class="join-copy">
           <p class="kicker">Data &amp; connect</p>
           <h2 id="join-title">Data sources &amp; connection</h2>
-          <p>Both accounts are connected on poe.ninja now. Each profile supplies the account's current (last logged-in) character, roster, class, stats, skill groups, equipped items, flasks, and Path of Building export. The local Client.txt still supplies d3nd3's level history, areas, confirmed deaths, and graveyard.</p>
+          <p>Both accounts come entirely from poe.ninja now. Each profile supplies the account's current (last logged-in) character, roster, class, stats, skill groups, equipped items, flasks, and Path of Building export. The Pi tracker samples those same public profiles over time so Race Graphs can show observed level changes.</p>
           <ol class="join-steps">
             <li><strong>4lfalfa · <span id="join-rival-account">4lfalfa#4706</span>:</strong> public poe.ninja profile <code>4lfalfa-4706</code>. Current character: <span id="join-rival-char">—</span>.</li>
-            <li><strong>d3nd3 · <span id="join-taste-account">d3nd3#3053</span>:</strong> verified poe.ninja profile <code>d3nd3-3053</code>, merged with Client.txt. Current character: <span id="join-taste-char">—</span>.</li>
+            <li><strong>d3nd3 · <span id="join-taste-account">d3nd3#3053</span>:</strong> public poe.ninja profile <code>d3nd3-3053</code>. Current character: <span id="join-taste-char">—</span>.</li>
             <li><strong>Default:</strong> each side shows poe.ninja's <code>isCurrent</code> (★) character — the one last logged into — ahead of higher-level bench characters. The tracker refreshes every 30 minutes.</li>
           </ol>
           <p class="join-fine">Read-only OAuth, 90 days, revocable. No password is shared.</p>
@@ -375,7 +375,7 @@
           <p class="join-aside-label">Sources</p>
           <ul class="connected-list">
             <li><span class="dot dot-alive"></span> <span id="join-rival-source">4lfalfa#4706</span> <small>poe.ninja · live</small></li>
-            <li><span class="dot dot-alive"></span> <span id="join-taste-source">d3nd3#3053</span> <small>poe.ninja + Client.txt</small></li>
+            <li><span class="dot dot-alive"></span> <span id="join-taste-source">d3nd3#3053</span> <small>poe.ninja · live</small></li>
           </ul>
           <div class="join-actions">
             <a class="btn btn-primary" href="https://poe.ninja/poe2" target="_blank" rel="noopener noreferrer">
@@ -398,11 +398,11 @@
       <div class="method-grid">
         <div class="panel method-card">
           <h3>d3nd3 · d3nd3#3053</h3>
-          <p>The verified public poe.ninja profile <code>d3nd3-3053</code> supplies the current (last logged-in) character, roster, class, stats, skill groups, equipped items, flasks, and Path of Building code. Local <code>Client.txt</code> adds level-ups (including ascendancy labels), areas, confirmed deaths, and the graveyard. The active clock is estimated from event gaps capped at 30 minutes.</p>
+          <p>Public poe.ninja profile <code>d3nd3-3053</code>. The sheet and character model supply the current (last logged-in) character (<code>isCurrent</code> ★, not highest level), roster, class, stats, skill groups, equipped items, flasks, and Path of Building code. Dead characters are inferred from characters sitting outside HC SSF in SSF Conquerors; poe.ninja does not expose level-up history, timestamps, areas, or causes.</p>
         </div>
         <div class="panel method-card">
           <h3>4lfalfa · 4lfalfa#4706</h3>
-          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply the current character (poe.ninja <code>isCurrent</code> ★, not highest level), roster, classes, stats, skill groups, equipped items, flasks, and Path of Building code. HC league status is checked on every sync: characters in SSF Conquerors are no longer in HC SSF and are counted as dead, since hardcore characters move to the parent SSF league on death. If poe.ninja leaves a stale HC row beside the same character's newer SSF row, the SSF row supersedes it so the character is counted once. Level-up history is not exposed.</p>
+          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply the current character (<code>isCurrent</code> ★, not highest level), roster, classes, stats, skill groups, equipped items, flasks, and Path of Building code. HC league status is checked on every sync: characters in SSF Conquerors are no longer in HC SSF and are counted as dead, since hardcore characters move to the parent SSF league on death. If poe.ninja leaves a stale HC row beside the same character's newer SSF row, the SSF row supersedes it so the character is counted once. Level-up history is not exposed.</p>
         </div>
         <div class="panel method-card">
           <h3>The ladder</h3>
@@ -437,6 +437,6 @@
     <div class="noscript">This tracker needs JavaScript. The raw data is in <code>data/snapshot.json</code>.</div>
   </noscript>
 
-  <script src="assets/js/app.js?v=20261221-1" defer></script>
+  <script src="assets/js/app.js?v=20261222-1" defer></script>
 </body>
 </html>

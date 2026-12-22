@@ -2580,3 +2580,38 @@ html[data-theme="dusk"] .theme-icon.is-moon { display: none; }
   .inv-tip-props, .inv-tip-mods, .inv-tip-base, .inv-tip-none { font-size: 0.76rem; }
   .inv-body-silhouette { width: 58%; }
 }
+
+/* ---------- Race Graphs v3 / poe.ninja-only observed series ---------- */
+
+#race-chart .other-ref-line {
+  stroke: color-mix(in srgb, var(--race-other, var(--chart-rival)) 68%, transparent);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 6;
+}
+#race-chart .other-tracked-line {
+  fill: none;
+  stroke: var(--race-other, var(--chart-rival));
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4 4;
+}
+#race-chart .other-tracked-dot {
+  fill: var(--surface);
+  stroke: var(--race-other, var(--chart-rival));
+  stroke-width: 1.8;
+}
+.legend-swatch.is-taste-track {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--chart-taste);
+  border-radius: 0;
+  background: transparent;
+}
+.grave-list .grave-empty {
+  grid-column: 1 / -1;
+  padding: 20px 22px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.grave-list .grave-empty p + p { margin-top: 6px; }

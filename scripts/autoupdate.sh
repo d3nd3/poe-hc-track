@@ -7,7 +7,7 @@
 # Safety:
 #   * poe.ninja scraping is headless-only; while PoE2 runs it only refreshes the
 #     profile list (no character sheet), with nice 19 and no GPU
-#   * the local log read and ladder fetch are tiny; they are safe during play
+#   * the ladder fetch is tiny and safe during play
 #   * nice keeps the refresh below the game's scheduling priority
 
 set -euo pipefail
