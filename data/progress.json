@@ -1,32 +1,32 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T13:55:01Z",
+  "generatedAt": "2026-12-22T23:15:01Z",
   "tracker": {
     "version": 1,
     "startedAt": "2026-12-20T11:34:14Z",
-    "lastCheckedAt": "2026-12-22T13:55:01Z",
-    "lastChangeAt": "2026-12-22T13:55:01Z",
-    "lastEventAt": "2026-12-22T13:55:01Z",
-    "pollCount": 608,
+    "lastCheckedAt": "2026-12-22T23:15:01Z",
+    "lastChangeAt": "2026-12-22T23:15:01Z",
+    "lastEventAt": "2026-12-22T23:15:01Z",
+    "pollCount": 720,
     "pollIntervalMinutes": 5,
     "accounts": {
       "rival": "4lfalfa-4706",
       "taste": "d3nd3-3053"
     },
-    "eventCount": 11,
-    "snapshotCount": 9
+    "eventCount": 12,
+    "snapshotCount": 10
   },
   "current": {
     "rival": {
       "key": "conquerorsofwraeclasthcssf:Vaelthakir",
       "name": "Vaelthakir",
-      "level": 39,
+      "level": 40,
       "class": "Martial Artist",
       "current": true,
       "hc": true,
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
-      "updated": "2026-12-22T01:11:22.91684Z"
+      "updated": "2026-12-22T23:12:42.899879Z"
     },
     "taste": {
       "key": "conquerorsofwraeclasthcssf:earthfireice",
@@ -64,13 +64,13 @@
       {
         "key": "conquerorsofwraeclasthcssf:Vaelthakir",
         "name": "Vaelthakir",
-        "level": 39,
+        "level": 40,
         "class": "Martial Artist",
         "current": true,
         "hc": true,
         "league": "HC SSF Conquerors of Wraeclast",
         "leagueSlug": "conquerorsofwraeclasthcssf",
-        "updated": "2026-12-22T01:11:22.91684Z",
+        "updated": "2026-12-22T23:12:42.899879Z",
         "eligibility": "listed",
         "skills": [
           "Rend",
@@ -151,7 +151,7 @@
         "league": "HC SSF Conquerors of Wraeclast",
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-22T13:53:21.801625Z",
-        "eligibility": "eligible",
+        "eligibility": "listed",
         "skills": [
           "Arc",
           "Orb of Storms",
@@ -206,7 +206,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 4,
       "lastLevel": 4,
       "lastClass": "Monk",
@@ -223,7 +223,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -240,7 +240,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 31,
       "lastLevel": 31,
       "lastClass": "Warbringer",
@@ -257,7 +257,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 33,
       "lastLevel": 33,
       "lastClass": "Martial Artist",
@@ -274,7 +274,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -286,18 +286,18 @@
       "account": "rival",
       "key": "conquerorsofwraeclasthcssf:Vaelthakir",
       "name": "Vaelthakir",
-      "level": 39,
+      "level": 40,
       "class": "Martial Artist",
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 27,
-      "lastLevel": 39,
+      "lastLevel": 40,
       "lastClass": "Martial Artist",
       "status": "alive",
       "currentSeen": true,
-      "updated": "2026-12-22T01:11:22.91684Z"
+      "updated": "2026-12-22T23:12:42.899879Z"
     },
     {
       "account": "taste",
@@ -308,7 +308,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 34,
       "lastLevel": 44,
       "lastClass": "Disciple of Varashta",
@@ -325,7 +325,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 42,
       "lastLevel": 42,
       "lastClass": "Titan",
@@ -342,7 +342,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-22T02:55:01Z",
-      "lastSeen": "2026-12-22T13:55:01Z",
+      "lastSeen": "2026-12-22T23:15:01Z",
       "firstLevel": 17,
       "lastLevel": 30,
       "lastClass": "Sorceress",
@@ -494,6 +494,19 @@
       "class": "Sorceress",
       "summary": "earthfireice reached level 30 (Sorceress)",
       "snapshotId": 9
+    },
+    {
+      "id": 12,
+      "at": "2026-12-22T23:15:01Z",
+      "account": "rival",
+      "type": "level_up",
+      "character": "Vaelthakir",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 40,
+      "previousLevel": 39,
+      "class": "Martial Artist",
+      "summary": "Vaelthakir reached level 40 (Martial Artist)",
+      "snapshotId": 10
     }
   ],
   "snapshots": [
@@ -988,6 +1001,79 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "hc": true,
+          "current": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "at": "2026-12-22T23:15:01Z",
+      "account": "rival",
+      "trigger": "level_up",
+      "current": {
+        "key": "conquerorsofwraeclasthcssf:Vaelthakir",
+        "name": "Vaelthakir",
+        "level": 40,
+        "class": "Martial Artist",
+        "current": true,
+        "hc": true,
+        "league": "HC SSF Conquerors of Wraeclast",
+        "leagueSlug": "conquerorsofwraeclasthcssf",
+        "updated": "2026-12-22T23:12:42.899879Z"
+      },
+      "characters": [
+        {
+          "name": "Drevazhen",
+          "level": 33,
+          "class": "Martial Artist",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false
+        },
+        {
+          "name": "Vaelthakir",
+          "level": 40,
+          "class": "Martial Artist",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": true
+        },
+        {
+          "name": "Drevakhai",
+          "level": 4,
+          "class": "Monk",
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "hc": false,
+          "current": false
+        },
+        {
+          "name": "Drevakhor",
+          "level": 3,
+          "class": null,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "hc": false,
+          "current": false
+        },
+        {
+          "name": "Drevakthar",
+          "level": 31,
+          "class": "Warbringer",
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "hc": false,
+          "current": false
+        },
+        {
+          "name": "Drevokhan",
+          "level": 3,
+          "class": null,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "hc": false,
           "current": false
         }
       ]
