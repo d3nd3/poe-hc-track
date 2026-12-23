@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-23T03:30:02Z",
+    "generatedAt": "2026-12-23T15:00:01Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -25,36 +25,38 @@
       "status": "alive",
       "class": "Martial Artist",
       "ascendancy": null,
-      "level": 40,
-      "lastSeen": "2026-12-22T23:12:42.899879Z",
+      "level": 43,
+      "lastSeen": "2026-12-23T10:32:23.345791Z",
       "deaths": 4,
       "attempts": 6,
       "build": [
         "Martial Artist",
         "HC SSF",
-        "Level 40",
-        "Rend"
+        "Level 43",
+        "Quarterstaff Strike"
       ],
       "characters": [
         {
           "name": "Vaelthakir",
-          "level": 40,
+          "level": 43,
           "class": "Martial Artist",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-22T23:12:42.899879Z",
+          "updated": "2026-12-23T10:32:23.345791Z",
           "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
-            "Rend",
+            "Quarterstaff Strike",
             "Hollow Focus",
             "Oil Barrage",
             "Devour",
-            "Herald of Ash",
-            "Siphoning Strike"
+            "Siphoning Strike",
+            "Frostbolt",
+            "Arc",
+            "Herald of Ash"
           ]
         },
         {
@@ -140,8 +142,8 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 40 Martial Artist. 4 levels behind.",
-      "notes": "Current character (poe.ninja last logged in): Level 40 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (40), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
+      "quip": "Level 43 Martial Artist. 4 levels behind.",
+      "notes": "Current character (poe.ninja last logged in): Level 43 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (43), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
       "sheet": {
         "attributes": "57 / 64 / 36",
         "movementSpeed": "97%",
@@ -675,7 +677,7 @@
         }
       ],
       "current": true,
-      "profileUpdatedAt": "2026-12-22T23:12:42.899879Z",
+      "profileUpdatedAt": "2026-12-23T10:32:23.345791Z",
       "survivalRate": 0.33
     },
     {
@@ -685,24 +687,24 @@
       "status": "alive",
       "class": "Disciple of Varashta",
       "ascendancy": null,
-      "level": 44,
-      "lastSeen": "2026-12-23T00:59:35.477057Z",
+      "level": 47,
+      "lastSeen": "2026-12-23T12:20:55.708665Z",
       "deaths": 0,
       "attempts": 3,
       "build": [
         "Disciple of Varashta",
         "HC SSF",
-        "Level 44",
+        "Level 47",
         "Arc"
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 18,
-      "quip": "Level 44 Disciple of Varashta. 4 levels ahead.",
-      "notes": "Current character (poe.ninja last logged in): Level 44 Disciple of Varashta. Roster of 3 poe.ninja-indexed characters: 3 in HC SSF (earthfireice (44), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
+      "quip": "Level 47 Disciple of Varashta. 4 levels ahead.",
+      "notes": "Current character (poe.ninja last logged in): Level 47 Disciple of Varashta. Roster of 3 poe.ninja-indexed characters: 3 in HC SSF (earthfireice (47), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
       "current": true,
       "account": "d3nd3#3053",
-      "profileUpdatedAt": "2026-12-23T00:59:35.477057Z",
+      "profileUpdatedAt": "2026-12-23T12:20:55.708665Z",
       "sheet": null,
       "sheetFetchedAt": null,
       "gear": null,
@@ -711,20 +713,20 @@
       "characters": [
         {
           "name": "earthfireice",
-          "level": 44,
+          "level": 47,
           "class": "Disciple of Varashta",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-23T00:59:35.477057Z",
+          "updated": "2026-12-23T12:20:55.708665Z",
           "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
             "Arc",
-            "Orb of Storms",
             "Frost Bomb",
+            "Orb of Storms",
             "Ruzhan's Brand"
           ]
         },
@@ -777,77 +779,77 @@
     "survivalRate": 1.0,
     "averageLifeMinutes": null,
     "longestLifeMinutes": null,
-    "furthestLevel": 44,
+    "furthestLevel": 47,
     "allTimeNote": "0 dead character(s) inferred from poe.ninja league status across 3 tracked poe.ninja character(s) on this account; timestamps, areas and causes of death are not exposed by poe.ninja.",
     "characters": [],
     "current": {
       "name": "earthfireice",
       "class": "Disciple of Varashta",
-      "level": 44,
+      "level": 47,
       "createdAt": null,
       "status": "alive",
-      "note": "Current poe.ninja character · Level 44 Disciple of Varashta."
+      "note": "Current poe.ninja character · Level 47 Disciple of Varashta."
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-23T03:30:31Z",
+    "generatedAt": "2026-12-23T15:00:28Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 88,
     "medianLevel": 91,
-    "meanLevel": 91.7,
+    "meanLevel": 91.9,
     "bins": [
       {
         "level": 85,
-        "count": 275
+        "count": 232
       },
       {
         "level": 90,
-        "count": 543
+        "count": 577
       },
       {
         "level": 95,
-        "count": 180
+        "count": 188
       },
       {
         "level": 100,
-        "count": 2
+        "count": 3
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 321
+        "count": 311
       },
       {
         "class": "Duelist",
-        "count": 170
+        "count": 177
       },
       {
         "class": "Witch",
-        "count": 149
+        "count": 150
       },
       {
         "class": "Sorceress",
-        "count": 106
+        "count": 110
       },
       {
         "class": "Monk",
-        "count": 96
+        "count": 94
       },
       {
         "class": "Shadow",
-        "count": 50
+        "count": 49
       },
       {
         "class": "Mercenary",
-        "count": 41
+        "count": 39
       },
       {
         "class": "Huntress",
-        "count": 33
+        "count": 35
       },
       {
         "class": "Ranger",
@@ -855,7 +857,7 @@
       },
       {
         "class": "Druid",
-        "count": 14
+        "count": 15
       },
       {
         "class": "Witchb",
