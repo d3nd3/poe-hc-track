@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-22T23:30:01Z",
+    "generatedAt": "2026-12-23T01:00:01Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -140,7 +140,7 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 40 Martial Artist. 10 levels ahead.",
+      "quip": "Level 40 Martial Artist. 4 levels behind.",
       "notes": "Current character (poe.ninja last logged in): Level 40 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (40), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
       "sheet": {
         "attributes": "57 / 64 / 36",
@@ -683,26 +683,26 @@
       "name": "earthfireice",
       "owner": "d3nd3",
       "status": "alive",
-      "class": "Sorceress",
+      "class": "Disciple of Varashta",
       "ascendancy": null,
-      "level": 30,
-      "lastSeen": "2026-12-22T13:53:21.801625Z",
+      "level": 44,
+      "lastSeen": "2026-12-23T00:59:35.477057Z",
       "deaths": 0,
       "attempts": 3,
       "build": [
-        "Sorceress",
+        "Disciple of Varashta",
         "HC SSF",
-        "Level 30",
+        "Level 44",
         "Arc"
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 18,
-      "quip": "Level 30 Sorceress. 10 levels behind.",
-      "notes": "Current character (poe.ninja last logged in): Level 30 Sorceress. Roster of 3 poe.ninja-indexed characters: 3 in HC SSF (earthfireice (30), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
+      "quip": "Level 44 Disciple of Varashta. 4 levels ahead.",
+      "notes": "Current character (poe.ninja last logged in): Level 44 Disciple of Varashta. Roster of 3 poe.ninja-indexed characters: 3 in HC SSF (earthfireice (44), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
       "current": true,
       "account": "d3nd3#3053",
-      "profileUpdatedAt": "2026-12-22T13:53:21.801625Z",
+      "profileUpdatedAt": "2026-12-23T00:59:35.477057Z",
       "sheet": null,
       "sheetFetchedAt": null,
       "gear": null,
@@ -711,20 +711,21 @@
       "characters": [
         {
           "name": "earthfireice",
-          "level": 30,
-          "class": "Sorceress",
+          "level": 44,
+          "class": "Disciple of Varashta",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-22T13:53:21.801625Z",
-          "eligibility": "eligible",
+          "updated": "2026-12-23T00:59:35.477057Z",
+          "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
             "Arc",
             "Orb of Storms",
-            "Frost Bomb"
+            "Frost Bomb",
+            "Ruzhan's Brand"
           ]
         },
         {
@@ -781,11 +782,11 @@
     "characters": [],
     "current": {
       "name": "earthfireice",
-      "class": "Sorceress",
-      "level": 30,
+      "class": "Disciple of Varashta",
+      "level": 44,
       "createdAt": null,
       "status": "alive",
-      "note": "Current poe.ninja character · Level 30 Sorceress."
+      "note": "Current poe.ninja character · Level 44 Disciple of Varashta."
     }
   },
   "ladder": {
