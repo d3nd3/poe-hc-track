@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-23T18:00:01Z",
+    "generatedAt": "2026-12-23T23:30:02Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -25,37 +25,35 @@
       "status": "alive",
       "class": "Martial Artist",
       "ascendancy": null,
-      "level": 43,
-      "lastSeen": "2026-12-23T10:32:23.345791Z",
+      "level": 44,
+      "lastSeen": "2026-12-23T22:05:58.925885Z",
       "deaths": 4,
       "attempts": 6,
       "build": [
         "Martial Artist",
         "HC SSF",
-        "Level 43",
-        "Quarterstaff Strike"
+        "Level 44",
+        "Rend"
       ],
       "characters": [
         {
           "name": "Vaelthakir",
-          "level": 43,
+          "level": 44,
           "class": "Martial Artist",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-23T10:32:23.345791Z",
+          "updated": "2026-12-23T22:05:58.925885Z",
           "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
           "skills": [
-            "Quarterstaff Strike",
+            "Rend",
             "Hollow Focus",
             "Oil Barrage",
             "Devour",
             "Siphoning Strike",
-            "Frostbolt",
-            "Arc",
             "Herald of Ash"
           ]
         },
@@ -142,8 +140,8 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 43 Martial Artist. 4 levels behind.",
-      "notes": "Current character (poe.ninja last logged in): Level 43 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (43), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
+      "quip": "Level 44 Martial Artist. 3 levels behind.",
+      "notes": "Current character (poe.ninja last logged in): Level 44 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (44), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
       "sheet": {
         "attributes": "57 / 64 / 36",
         "movementSpeed": "97%",
@@ -677,7 +675,7 @@
         }
       ],
       "current": true,
-      "profileUpdatedAt": "2026-12-23T10:32:23.345791Z",
+      "profileUpdatedAt": "2026-12-23T22:05:58.925885Z",
       "survivalRate": 0.33
     },
     {
@@ -700,7 +698,7 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 18,
-      "quip": "Level 47 Disciple of Varashta. 4 levels ahead.",
+      "quip": "Level 47 Disciple of Varashta. 3 levels ahead.",
       "notes": "Current character (poe.ninja last logged in): Level 47 Disciple of Varashta. Roster of 4 poe.ninja-indexed characters: 4 in HC SSF (silly_quest_explosion (1), earthfireice (47), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
       "current": true,
       "account": "d3nd3#3053",
@@ -805,56 +803,56 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-23T17:00:30Z",
+    "generatedAt": "2026-12-23T23:30:42Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 88,
     "medianLevel": 92,
-    "meanLevel": 91.9,
+    "meanLevel": 92.1,
     "bins": [
       {
         "level": 85,
-        "count": 222
+        "count": 192
       },
       {
         "level": 90,
-        "count": 586
+        "count": 605
       },
       {
         "level": 95,
-        "count": 189
+        "count": 199
       },
       {
         "level": 100,
-        "count": 3
+        "count": 4
       }
     ],
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 309
+        "count": 302
       },
       {
         "class": "Duelist",
-        "count": 178
+        "count": 174
       },
       {
         "class": "Witch",
-        "count": 150
+        "count": 156
       },
       {
         "class": "Sorceress",
-        "count": 109
+        "count": 110
       },
       {
         "class": "Monk",
-        "count": 94
+        "count": 98
       },
       {
         "class": "Shadow",
-        "count": 50
+        "count": 51
       },
       {
         "class": "Mercenary",
@@ -862,7 +860,7 @@
       },
       {
         "class": "Huntress",
-        "count": 35
+        "count": 33
       },
       {
         "class": "Ranger",
@@ -870,7 +868,7 @@
       },
       {
         "class": "Druid",
-        "count": 15
+        "count": 16
       },
       {
         "class": "Witchb",
