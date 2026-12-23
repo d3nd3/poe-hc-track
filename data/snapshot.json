@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-23T17:00:02Z",
+    "generatedAt": "2026-12-23T18:00:01Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -690,7 +690,7 @@
       "level": 47,
       "lastSeen": "2026-12-23T12:20:55.708665Z",
       "deaths": 0,
-      "attempts": 3,
+      "attempts": 4,
       "build": [
         "Disciple of Varashta",
         "HC SSF",
@@ -701,7 +701,7 @@
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 18,
       "quip": "Level 47 Disciple of Varashta. 4 levels ahead.",
-      "notes": "Current character (poe.ninja last logged in): Level 47 Disciple of Varashta. Roster of 3 poe.ninja-indexed characters: 3 in HC SSF (earthfireice (47), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
+      "notes": "Current character (poe.ninja last logged in): Level 47 Disciple of Varashta. Roster of 4 poe.ninja-indexed characters: 4 in HC SSF (silly_quest_explosion (1), earthfireice (47), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
       "current": true,
       "account": "d3nd3#3053",
       "profileUpdatedAt": "2026-12-23T12:20:55.708665Z",
@@ -767,6 +767,19 @@
             "Rolling Slam",
             "Perfect Strike"
           ]
+        },
+        {
+          "name": "silly_quest_explosion",
+          "level": 1,
+          "class": "Sorceress",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-23T17:36:55.941918Z",
+          "eligibility": "belowCutoff",
+          "status": "alive",
+          "confirmed": false
         }
       ],
       "survivalRate": 1.0
@@ -774,13 +787,13 @@
   ],
   "graveyard": {
     "account": "d3nd3#3053",
-    "leagueAttempts": 3,
+    "leagueAttempts": 4,
     "leagueDeaths": 0,
     "survivalRate": 1.0,
     "averageLifeMinutes": null,
     "longestLifeMinutes": null,
     "furthestLevel": 47,
-    "allTimeNote": "0 dead character(s) inferred from poe.ninja league status across 3 tracked poe.ninja character(s) on this account; timestamps, areas and causes of death are not exposed by poe.ninja.",
+    "allTimeNote": "0 dead character(s) inferred from poe.ninja league status across 4 tracked poe.ninja character(s) on this account; timestamps, areas and causes of death are not exposed by poe.ninja.",
     "characters": [],
     "current": {
       "name": "earthfireice",
