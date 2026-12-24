@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T16:42:41Z",
+  "generatedAt": "2026-12-24T17:00:01Z",
   "tracker": {
     "version": 1,
     "startedAt": "2026-12-20T11:34:14Z",
-    "lastCheckedAt": "2026-12-24T16:42:41Z",
-    "lastChangeAt": "2026-12-24T16:42:41Z",
-    "lastEventAt": "2026-12-24T16:42:41Z",
-    "pollCount": 1218,
+    "lastCheckedAt": "2026-12-24T17:00:01Z",
+    "lastChangeAt": "2026-12-24T17:00:01Z",
+    "lastEventAt": "2026-12-24T17:00:01Z",
+    "pollCount": 1222,
     "pollIntervalMinutes": 5,
     "accounts": {
       "rival": "4lfalfa-4706",
       "taste": "d3nd3-3053"
     },
-    "eventCount": 23,
-    "snapshotCount": 18
+    "eventCount": 25,
+    "snapshotCount": 19
   },
   "current": {
     "rival": {
@@ -32,13 +32,13 @@
     "taste": {
       "key": "conquerorsofwraeclasthcssf:silly_quest_explosion",
       "name": "silly_quest_explosion",
-      "level": 31,
-      "class": "Sorceress",
+      "level": 32,
+      "class": "Disciple of Varashta",
       "current": true,
       "hc": true,
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
-      "updated": "2026-12-24T05:12:15.985686Z",
+      "updated": "2026-12-24T16:59:49.182555Z",
       "deletable": false
     }
   },
@@ -196,7 +196,7 @@
         "hc": true,
         "league": "HC SSF Conquerors of Wraeclast",
         "leagueSlug": "conquerorsofwraeclasthcssf",
-        "updated": "2026-12-20T10:47:01.81198Z",
+        "updated": "2026-12-24T16:59:49.303836Z",
         "eligibility": "listed",
         "deletable": false,
         "skills": [
@@ -210,21 +210,22 @@
       {
         "key": "conquerorsofwraeclasthcssf:silly_quest_explosion",
         "name": "silly_quest_explosion",
-        "level": 31,
-        "class": "Sorceress",
+        "level": 32,
+        "class": "Disciple of Varashta",
         "current": true,
         "hc": true,
         "league": "HC SSF Conquerors of Wraeclast",
         "leagueSlug": "conquerorsofwraeclasthcssf",
-        "updated": "2026-12-24T05:12:15.985686Z",
+        "updated": "2026-12-24T16:59:49.182555Z",
         "eligibility": "listed",
         "deletable": false,
         "skills": [
+          "Orb of Storms",
           "Arc",
           "Frost Bomb",
           "Flame Wall",
-          "Orb of Storms",
-          "Spark"
+          "Spark",
+          "Ruzhan's Brand"
         ]
       }
     ]
@@ -239,7 +240,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 4,
       "lastLevel": 4,
       "lastClass": "Monk",
@@ -256,7 +257,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -273,7 +274,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 31,
       "lastLevel": 31,
       "lastClass": "Warbringer",
@@ -290,7 +291,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 33,
       "lastLevel": 33,
       "lastClass": "Martial Artist",
@@ -307,7 +308,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -324,7 +325,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 27,
       "lastLevel": 46,
       "lastClass": "Martial Artist",
@@ -341,7 +342,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 34,
       "lastLevel": 44,
       "lastClass": "Disciple of Varashta",
@@ -358,13 +359,13 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 42,
       "lastLevel": 42,
       "lastClass": "Titan",
       "status": "alive",
       "currentSeen": false,
-      "updated": "2026-12-20T10:47:01.81198Z"
+      "updated": "2026-12-24T16:59:49.303836Z"
     },
     {
       "account": "taste",
@@ -375,7 +376,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-22T02:55:01Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 17,
       "lastLevel": 47,
       "lastClass": "Disciple of Varashta",
@@ -387,18 +388,18 @@
       "account": "taste",
       "key": "conquerorsofwraeclasthcssf:silly_quest_explosion",
       "name": "silly_quest_explosion",
-      "level": 31,
-      "class": "Sorceress",
+      "level": 32,
+      "class": "Disciple of Varashta",
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-23T17:40:01Z",
-      "lastSeen": "2026-12-24T16:42:41Z",
+      "lastSeen": "2026-12-24T17:00:01Z",
       "firstLevel": 1,
-      "lastLevel": 31,
-      "lastClass": "Sorceress",
+      "lastLevel": 32,
+      "lastClass": "Disciple of Varashta",
       "status": "alive",
       "currentSeen": true,
-      "updated": "2026-12-24T05:12:15.985686Z"
+      "updated": "2026-12-24T16:59:49.182555Z"
     }
   ],
   "events": [
@@ -700,6 +701,32 @@
       "class": "Disciple of Varashta",
       "summary": "from_the_grave_lulxd died in HC SSF (Lv 44 Disciple of Varashta) — poe.ninja marks the character deletable",
       "snapshotId": 18
+    },
+    {
+      "id": 24,
+      "at": "2026-12-24T17:00:01Z",
+      "account": "taste",
+      "type": "level_up",
+      "character": "silly_quest_explosion",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 32,
+      "previousLevel": 31,
+      "class": "Disciple of Varashta",
+      "summary": "silly_quest_explosion reached level 32 (Disciple of Varashta)",
+      "snapshotId": 19
+    },
+    {
+      "id": 25,
+      "at": "2026-12-24T17:00:01Z",
+      "account": "taste",
+      "type": "ascended",
+      "character": "silly_quest_explosion",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 32,
+      "previousLevel": 31,
+      "class": "Disciple of Varashta",
+      "summary": "silly_quest_explosion ascended as Disciple of Varashta (Lv 32, was Sorceress)",
+      "snapshotId": 19
     }
   ],
   "snapshots": [
@@ -1747,6 +1774,70 @@
           "name": "silly_quest_explosion",
           "level": 31,
           "class": "Sorceress",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": true,
+          "deletable": false,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "at": "2026-12-24T17:00:01Z",
+      "account": "taste",
+      "trigger": "level_up",
+      "current": {
+        "key": "conquerorsofwraeclasthcssf:silly_quest_explosion",
+        "name": "silly_quest_explosion",
+        "level": 32,
+        "class": "Disciple of Varashta",
+        "current": true,
+        "hc": true,
+        "league": "HC SSF Conquerors of Wraeclast",
+        "leagueSlug": "conquerorsofwraeclasthcssf",
+        "updated": "2026-12-24T16:59:49.182555Z",
+        "deletable": false
+      },
+      "characters": [
+        {
+          "name": "earthfireice",
+          "level": 47,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "im_hc_haha_no_die",
+          "level": 42,
+          "class": "Titan",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": false,
+          "status": "alive"
+        },
+        {
+          "name": "silly_quest_explosion",
+          "level": 32,
+          "class": "Disciple of Varashta",
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "hc": true,
