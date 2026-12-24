@@ -4,12 +4,12 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-24T16:00:01Z",
+    "generatedAt": "2026-12-24T16:40:34Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
     "subtitle": "Current characters, rosters, builds, and equipment for two Hardcore SSF accounts.",
-    "sourceNote": "Both accounts come entirely from their public poe.ninja profiles (4lfalfa-4706 and d3nd3-3053): current (last-logged-in) character, rosters, classes, stats, skill groups, equipped items, and dead-character status inferred from the non-HC SSF Conquerors league. The Pi tracker records poe.ninja observations over time for Race Graphs. Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
+    "sourceNote": "Both accounts come entirely from their public poe.ninja profiles (4lfalfa-4706 and d3nd3-3053): current (last-logged-in) character, rosters, classes, stats, skill groups, equipped items, and dead/deleted-character status inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster. The Pi tracker records poe.ninja observations over time for Race Graphs. Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
     "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, cookies, or tracking.",
     "autoSync": {
       "enabled": true,
@@ -142,7 +142,7 @@
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
       "quip": "Level 46 Martial Artist. 15 levels ahead.",
-      "notes": "Current character (poe.ninja last logged in): Level 46 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (46), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
+      "notes": "Current character (poe.ninja last logged in): Level 46 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 alive in HC SSF (Vaelthakir (46), Drevazhen (33)); 4 dead or deleted (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
       "sheet": {
         "attributes": "57 / 64 / 36",
         "movementSpeed": "97%",
@@ -688,7 +688,7 @@
       "ascendancy": null,
       "level": 31,
       "lastSeen": "2026-12-24T05:12:15.985686Z",
-      "deaths": 0,
+      "deaths": 2,
       "attempts": 4,
       "build": [
         "Sorceress",
@@ -698,9 +698,9 @@
       ],
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
-      "danger": 18,
+      "danger": 46,
       "quip": "Level 31 Sorceress. 15 levels behind.",
-      "notes": "Current character (poe.ninja last logged in): Level 31 Sorceress. Roster of 4 poe.ninja-indexed characters: 4 in HC SSF (silly_quest_explosion (31), earthfireice (47), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
+      "notes": "Current character (poe.ninja last logged in): Level 31 Sorceress. Roster of 4 poe.ninja-indexed characters: 2 alive in HC SSF (silly_quest_explosion (31), im_hc_haha_no_die (42)); 2 dead or deleted (earthfireice (47), from_the_grave_lulxd (44)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
       "current": true,
       "account": "d3nd3#3053",
       "profileUpdatedAt": "2026-12-24T05:12:15.985686Z",
@@ -731,43 +731,6 @@
           ]
         },
         {
-          "name": "earthfireice",
-          "level": 47,
-          "class": "Disciple of Varashta",
-          "hc": true,
-          "current": false,
-          "league": "HC SSF Conquerors of Wraeclast",
-          "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-23T12:20:55.708665Z",
-          "eligibility": "listed",
-          "status": "alive",
-          "confirmed": false,
-          "skills": [
-            "Arc",
-            "Frost Bomb",
-            "Orb of Storms",
-            "Ruzhan's Brand"
-          ]
-        },
-        {
-          "name": "from_the_grave_lulxd",
-          "level": 44,
-          "class": "Disciple of Varashta",
-          "hc": true,
-          "current": false,
-          "league": "HC SSF Conquerors of Wraeclast",
-          "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-21T18:04:06.389823Z",
-          "eligibility": "listed",
-          "status": "alive",
-          "confirmed": false,
-          "skills": [
-            "Arc",
-            "Orb of Storms",
-            "Frost Bomb"
-          ]
-        },
-        {
           "name": "im_hc_haha_no_die",
           "level": 42,
           "class": "Titan",
@@ -786,21 +749,87 @@
             "Rolling Slam",
             "Perfect Strike"
           ]
+        },
+        {
+          "name": "earthfireice",
+          "level": 47,
+          "class": "Disciple of Varashta",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-23T12:20:55.708665Z",
+          "eligibility": "listed",
+          "status": "dead",
+          "confirmed": true,
+          "deletable": true,
+          "skills": [
+            "Arc",
+            "Frost Bomb",
+            "Orb of Storms",
+            "Ruzhan's Brand"
+          ]
+        },
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-21T18:04:06.389823Z",
+          "eligibility": "listed",
+          "status": "dead",
+          "confirmed": true,
+          "deletable": true,
+          "skills": [
+            "Arc",
+            "Orb of Storms",
+            "Frost Bomb"
+          ]
         }
       ],
-      "survivalRate": 1.0
+      "survivalRate": 0.5
     }
   ],
   "graveyard": {
     "account": "d3nd3#3053",
     "leagueAttempts": 4,
-    "leagueDeaths": 0,
-    "survivalRate": 1.0,
+    "leagueDeaths": 2,
+    "survivalRate": 0.5,
     "averageLifeMinutes": null,
     "longestLifeMinutes": null,
     "furthestLevel": 47,
-    "allTimeNote": "0 dead character(s) inferred from poe.ninja league status across 4 tracked poe.ninja character(s) on this account; timestamps, areas and causes of death are not exposed by poe.ninja.",
-    "characters": [],
+    "allTimeNote": "2 dead or deleted character(s) across 4 tracked poe.ninja character(s) on this account, inferred from non-HC league rows, poe.ninja's deletable flag, or removal from the roster; timestamps, areas and causes of death are not exposed by poe.ninja.",
+    "characters": [
+      {
+        "name": "earthfireice",
+        "class": "Disciple of Varashta",
+        "level": 47,
+        "createdAt": null,
+        "diedAt": null,
+        "area": "HC SSF Conquerors of Wraeclast",
+        "cause": "Deceased · poe.ninja marks this character deletable",
+        "lifespanMinutes": null,
+        "note": "Inferred from poe.ninja roster status.",
+        "deletable": true,
+        "removed": false
+      },
+      {
+        "name": "from_the_grave_lulxd",
+        "class": "Disciple of Varashta",
+        "level": 44,
+        "createdAt": null,
+        "diedAt": null,
+        "area": "HC SSF Conquerors of Wraeclast",
+        "cause": "Deceased · poe.ninja marks this character deletable",
+        "lifespanMinutes": null,
+        "note": "Inferred from poe.ninja roster status.",
+        "deletable": true,
+        "removed": false
+      }
+    ],
     "current": {
       "name": "silly_quest_explosion",
       "class": "Sorceress",

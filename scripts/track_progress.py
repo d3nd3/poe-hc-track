@@ -117,6 +117,7 @@ def normalize_characters(items: list[dict]) -> list[dict]:
                 "leagueSlug": league_slug,
                 "updated": item.get("updated") or None,
                 "eligibility": eligibility.get("type") if isinstance(eligibility, dict) else None,
+                "deletable": bool(item.get("deletable")),
                 "skills": skills,
             }
         )
@@ -151,6 +152,7 @@ def public_character(character: dict | None) -> dict | None:
         "league": character.get("league"),
         "leagueSlug": character.get("leagueSlug"),
         "updated": character.get("updated"),
+        "deletable": bool(character.get("deletable")),
     }
 
 
@@ -168,6 +170,8 @@ def compact_snapshot(characters: list[dict], at: str) -> dict:
                 "leagueSlug": c.get("leagueSlug"),
                 "hc": bool(c.get("hc")),
                 "current": bool(c.get("current")),
+                "deletable": bool(c.get("deletable")),
+                "status": "dead" if (not c.get("hc") or c.get("deletable")) else "alive",
             }
             for c in characters
         ],
@@ -311,7 +315,8 @@ class ProgressStore:
     def upsert_character(self, account: str, character: dict, at: str, status_override: str | None = None) -> None:
         key = character.get("key") or f"{character.get('leagueSlug') or ''}:{character.get('name')}"
         hc = bool(character.get("hc"))
-        status = status_override or ("alive" if hc else "dead")
+        dead = (not hc) or bool(character.get("deletable"))
+        status = status_override or ("dead" if dead else "alive")
         existing = self.conn.execute(
             "SELECT first_seen, first_level, current_seen FROM characters WHERE account = ? AND char_key = ?",
             (account, key),
@@ -475,8 +480,30 @@ def detect_events(account: str, label: str, prev: list[dict], now: list[dict], a
                     "save_snapshot": True,
                 }
             )
+        elif old.get("hc") and not old.get("deletable"):
+            # A hardcore character cannot leave the roster alive. If it dies
+            # and is deleted before the next poll, treat the disappearance as
+            # a death instead of leaving a stale "alive" entry behind.
+            missing_status[key] = "dead"
+            events.append(
+                {
+                    "at": at,
+                    "account": account,
+                    "type": "character_died",
+                    "character": old.get("name"),
+                    "league": old.get("league"),
+                    "level": old.get("level"),
+                    "previous_level": old.get("level"),
+                    "class": old.get("class"),
+                    "summary": (
+                        f"{old.get('name')} left the HC SSF roster "
+                        f"(deleted or died at Lv {old.get('level')} {old.get('class') or 'Class unknown'})"
+                    ),
+                    "save_snapshot": True,
+                }
+            )
         else:
-            missing_status[key] = "missing"
+            missing_status[key] = "dead"
             events.append(
                 {
                     "at": at,
@@ -519,6 +546,25 @@ def detect_events(account: str, label: str, prev: list[dict], now: list[dict], a
                 }
             )
             continue
+
+        if new.get("hc") and new.get("deletable") and not old.get("deletable"):
+            events.append(
+                {
+                    "at": at,
+                    "account": account,
+                    "type": "character_died",
+                    "character": new.get("name"),
+                    "league": new.get("league"),
+                    "level": new.get("level"),
+                    "previous_level": old.get("level"),
+                    "class": new.get("class"),
+                    "summary": (
+                        f"{new.get('name')} died in HC SSF (Lv {new.get('level')} "
+                        f"{new.get('class') or 'Class unknown'}) — poe.ninja marks the character deletable"
+                    ),
+                    "save_snapshot": True,
+                }
+            )
 
         old_level = old.get("level")
         new_level = new.get("level")

@@ -17,10 +17,11 @@ is used.
   account last logged into — instead of the highest-level bench character.
 - Both profiles supply current character, rosters, classes, stats, skill groups,
   equipped items, flasks, and Path of Building exports.
-- Dead characters are inferred from poe.ninja league status: characters sitting
-  in **SSF Conquerors of Wraeclast** (the non-HC parent league) are no longer in
-  HC SSF and are counted as dead. poe.ninja does not expose death timestamps,
-  areas, lifespans, or causes.
+- Dead or deleted characters are inferred from poe.ninja in three ways:
+  non-HC **SSF Conquerors of Wraeclast** rows, the `deletable: true` flag on
+  dead HC SSF rows, or removal from the profile roster after deletion. Deleted
+  characters are kept in the ledger as deceased, never as alive. poe.ninja does
+  not expose death timestamps, areas, lifespans, or causes.
 - The **Race Graphs** tab plots Pi-observed poe.ninja level changes over time
   for characters on either account against the other account's current level.
   **Observed pace** is the level change over the wall-clock span between the
@@ -49,15 +50,18 @@ Opening `index.html` directly with `file://` will block the `fetch()` of
 | --- | --- | --- |
 | Current character for both accounts (`isCurrent` ★) | public poe.ninja profiles `4lfalfa-4706` and `d3nd3-3053` | live snapshot |
 | Both accounts' rosters, classes, stats, gem groups, equipped items, flasks, and PoB codes | public poe.ninja character models (current character fetched in full) | live snapshot |
-| Dead characters on either account | poe.ninja rows in SSF Conquerors (non-HC) — HC characters move to the parent SSF league on death | inferred from league status |
+| Dead or deleted characters on either account | non-HC SSF Conquerors rows, poe.ninja's `deletable: true` flag on dead HC rows, or disappearance from the roster | inferred |
 | Duplicate stale HC rows beside a same-name SSF row | sync collapses them; the non-HC row supersedes the stale HC row when newer/higher-level | deduplicated |
+| Deleted HC characters poe.ninja still lists with `deletable: true` | classified as deceased, not alive, and kept in the dead ledger | handled |
 | Level histories | not exposed by poe.ninja; Pi tracker records observed level changes over time | observed only |
 | Creation/death timestamps, areas, lifespans, causes | not exposed by poe.ninja | unavailable |
 | Ladder snapshot | public PoE2 HC SSF ladder snapshot (top 1,000) | snapshot |
 
-If poe.ninja still shows a deleted character or has not indexed a new one yet,
-the site reflects poe.ninja until poe.ninja updates its profile. The Pi tracker
-can only record what poe.ninja publishes.
+Dead HC characters can remain in poe.ninja's HC SSF list with
+`deletable: true`; the sync treats those as deceased. If a character is deleted
+quickly and disappears from the roster between polls, the snapshot keeps the
+previous entry as a removed/deceased ledger entry, and the Pi tracker records a
+`character_died` event instead of leaving it marked alive.
 
 ## Deploy
 

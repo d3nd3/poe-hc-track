@@ -4,7 +4,8 @@
 Everything comes from poe.ninja for both accounts:
   * current character = poe.ninja's isCurrent last-logged-in flag
   * rosters, classes, stats, skill groups, gear, and PoB exports
-  * dead characters inferred from the non-HC SSF Conquerors league rows
+  * dead characters inferred from non-HC SSF Conquerors rows, poe.ninja's
+    deletable flag on dead HC characters, or removal from the roster
   * the Pi progress tracker (scripts/track_progress.py) observes poe.ninja over
     time for Race Graphs
 
@@ -197,6 +198,24 @@ def fetch_ninja_payload(
     return payload
 
 
+def _character_dead(item: dict) -> bool:
+    """True when a poe.ninja row represents a dead or deleted character.
+
+    poe.ninja marks dead HC characters that are still listed in HC SSF with
+    ``deletable: true``. Characters removed from the roster are carried
+    forward as ``removed`` dead entries. Non-HC SSF Conquerors rows are dead
+    because hardcore characters move there on death.
+    """
+    if not isinstance(item, dict):
+        return False
+    return bool(
+        not item.get("hc")
+        or item.get("deletable")
+        or item.get("removed")
+        or item.get("status") == "dead"
+    )
+
+
 def _resolve_active(payload: dict) -> tuple[dict, dict]:
     """Return (selected roster item, active detail payload).
 
@@ -207,7 +226,14 @@ def _resolve_active(payload: dict) -> tuple[dict, dict]:
     """
     characters = [item for item in (payload.get("characters") or []) if item.get("name")]
     raw_active = dict(payload.get("active") or {})
-    selected = next((item for item in characters if item.get("current")), None)
+    selected = next(
+        (
+            item
+            for item in characters
+            if item.get("current") and not _character_dead(item)
+        ),
+        None,
+    )
 
     def same_character(item: dict) -> bool:
         return bool(
@@ -222,10 +248,18 @@ def _resolve_active(payload: dict) -> tuple[dict, dict]:
         )
 
     if selected is None:
-        selected = next((item for item in characters if same_character(item)), None)
+        selected = next(
+            (
+                item
+                for item in characters
+                if same_character(item) and not _character_dead(item)
+            ),
+            None,
+        )
     if selected is None:
         hc = [item for item in characters if item.get("hc")]
-        pool = hc or characters
+        alive_hc = [item for item in hc if not _character_dead(item)]
+        pool = alive_hc or hc or characters
         selected = sorted(pool, key=lambda item: item.get("level") or 0, reverse=True)[0] if pool else {}
     if not selected:
         return {}, raw_active
@@ -264,20 +298,27 @@ def _sheet_summary(sheet: dict) -> str:
 
 def _roster_entry(item: dict, status: str | None = None) -> dict:
     hc = bool(item.get("hc"))
+    deletable = bool(item.get("deletable"))
+    removed = bool(item.get("removed"))
+    dead = _character_dead(item) or status == "dead"
     league = item.get("league") or (HC_LEAGUE if hc else SSF_LEAGUE)
     entry = {
         "name": item.get("name"),
         "level": item.get("level"),
         "class": item.get("class") or item.get("className") or None,
         "hc": hc,
-        "current": bool(item.get("current")),
+        "current": bool(item.get("current")) and not dead,
         "league": league,
         "leagueSlug": item.get("leagueSlug") or "",
         "updated": item.get("updated"),
         "eligibility": item.get("eligibility"),
-        "status": status or ("alive" if hc else "dead"),
-        "confirmed": not hc,
+        "status": status or ("dead" if dead else "alive"),
+        "confirmed": dead,
     }
+    if deletable:
+        entry["deletable"] = True
+    if removed:
+        entry["removed"] = True
     if item.get("skills"):
         entry["skills"] = list(item.get("skills") or [])
     return entry
@@ -363,7 +404,9 @@ def apply_player_profile(
     player["ascendancy"] = None
     player["current"] = True
     is_hc = bool(active_payload.get("hc") or selected.get("hc"))
-    player["status"] = "alive" if is_hc else "dead"
+    player["status"] = (
+        "alive" if is_hc and not _character_dead(active_payload) else "dead"
+    )
     player["profileUrl"] = payload.get("url") or url
     player["account"] = player.get("account") or account
     player["owner"] = owner
@@ -389,12 +432,35 @@ def apply_player_profile(
     ):
         player.pop(key, None)
 
-    hc = [item for item in characters if item.get("hc")]
-    dead = [item for item in characters if not item.get("hc")]
-    player["attempts"] = len(characters)
+    # Carry forward characters that poe.ninja has dropped from the roster.
+    # When a hardcore character dies and is deleted quickly, it can disappear
+    # instead of remaining as a deletable/SSF row. Keep it in the ledger as
+    # dead rather than letting it vanish or look alive.
+    incoming_names = {
+        str(item.get("name") or "").strip().casefold() for item in characters
+    }
+    retained: list[dict] = []
+    for old_entry in old.get("characters") or []:
+        name_key = str(old_entry.get("name") or "").strip().casefold()
+        if not name_key or name_key in incoming_names:
+            continue
+        retained.append(
+            {
+                **old_entry,
+                "current": False,
+                "status": "dead",
+                "confirmed": True,
+                "removed": True,
+            }
+        )
+    tracked = list(characters) + retained
+
+    alive = [item for item in tracked if not _character_dead(item)]
+    dead = [item for item in tracked if _character_dead(item)]
+    player["attempts"] = len(tracked)
     player["deaths"] = len(dead)
     player["survivalRate"] = (
-        round((len(characters) - len(dead)) / len(characters), 2) if characters else 0
+        round(len(alive) / len(tracked), 2) if tracked else 0
     )
     player["danger"] = danger_score(player["deaths"], player["attempts"])
 
@@ -410,19 +476,18 @@ def apply_player_profile(
         build.append(main_skill)
     player["build"] = build
 
-    entries = [_roster_entry(item) for item in characters]
+    entries = [_roster_entry(item) for item in tracked]
     for entry in entries:
-        if not entry.get("hc"):
-            entry["status"] = "dead"
-            entry["confirmed"] = True
-        else:
-            entry["status"] = "alive"
-            entry["confirmed"] = False
+        dead_entry = _character_dead(entry)
+        entry["status"] = "dead" if dead_entry else "alive"
+        entry["confirmed"] = dead_entry
+        if dead_entry:
+            entry["current"] = False
     _mark_selected_current(entries, selected)
     entries.sort(key=_roster_sort_key)
     player["characters"] = entries
 
-    alive_names = ", ".join(f"{item['name']} ({item['level']})" for item in hc) or "none"
+    alive_names = ", ".join(f"{item['name']} ({item['level']})" for item in alive) or "none"
     dead_names = ", ".join(f"{item['name']} ({item['level']})" for item in dead) or "none"
     sheet_line = _sheet_summary(player.get("sheet") or {})
     class_line = (
@@ -434,9 +499,9 @@ def apply_player_profile(
     if sheet_line:
         notes += f" {sheet_line}."
     notes += (
-        f" Roster of {len(characters)} poe.ninja-indexed characters: {len(hc)} in HC SSF "
-        f"({alive_names}); {len(dead)} in SSF Conquerors ({dead_names}) — no longer in HC SSF, "
-        "so confirmed dead."
+        f" Roster of {len(tracked)} poe.ninja-indexed characters: {len(alive)} alive in HC SSF "
+        f"({alive_names}); {len(dead)} dead or deleted ({dead_names}) — inferred from non-HC "
+        "SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster."
     )
     player["notes"] = notes
 
@@ -471,6 +536,16 @@ def refresh_derived(snapshot: dict) -> bool:
     dead_entries = [c for c in (taste.get("characters") or []) if c.get("status") != "alive"]
     dead_records = []
     for entry in sorted(dead_entries, key=lambda c: (-(c.get("level") or 0), c.get("name") or "")):
+        deletable = bool(entry.get("deletable"))
+        removed = bool(entry.get("removed"))
+        if removed:
+            cause = "Deceased · removed from poe.ninja roster"
+        elif deletable:
+            cause = "Deceased · poe.ninja marks this character deletable"
+        elif not entry.get("hc"):
+            cause = "Deceased · no longer in HC SSF (SSF Conquerors row)"
+        else:
+            cause = "Deceased"
         dead_records.append(
             {
                 "name": entry.get("name"),
@@ -478,10 +553,12 @@ def refresh_derived(snapshot: dict) -> bool:
                 "level": entry.get("level"),
                 "createdAt": None,
                 "diedAt": None,
-                "area": "SSF Conquerors of Wraeclast",
-                "cause": "Not exposed by poe.ninja",
+                "area": entry.get("league") or "SSF Conquerors of Wraeclast",
+                "cause": cause,
                 "lifespanMinutes": None,
-                "note": "Inferred from poe.ninja league status.",
+                "note": "Inferred from poe.ninja roster status.",
+                "deletable": deletable,
+                "removed": removed,
             }
         )
     furthest = max(
@@ -497,9 +574,10 @@ def refresh_derived(snapshot: dict) -> bool:
         "longestLifeMinutes": None,
         "furthestLevel": furthest,
         "allTimeNote": (
-            f"{deaths} dead character(s) inferred from poe.ninja league status across "
-            f"{attempts} tracked poe.ninja character(s) on this account; timestamps, areas and "
-            "causes of death are not exposed by poe.ninja."
+            f"{deaths} dead or deleted character(s) across {attempts} tracked poe.ninja "
+            "character(s) on this account, inferred from non-HC league rows, poe.ninja's "
+            "deletable flag, or removal from the roster; timestamps, areas and causes of "
+            "death are not exposed by poe.ninja."
         ),
         "characters": dead_records,
         "current": {
@@ -690,7 +768,7 @@ def main() -> int:
         "sourceNote": (
             "Both accounts come entirely from their public poe.ninja profiles (4lfalfa-4706 and "
             "d3nd3-3053): current (last-logged-in) character, rosters, classes, stats, skill groups, "
-            "equipped items, and dead-character status inferred from the non-HC SSF Conquerors league. "
+            "equipped items, and dead/deleted-character status inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster. "
             "The Pi tracker records poe.ninja observations over time for Race Graphs. Ladder numbers "
             "are a snapshot of the public PoE2 ladder (top 1000)."
         ),

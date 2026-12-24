@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -113,7 +113,7 @@
           <p class="kicker">Account rosters</p>
           <h2 id="roster-title">Who's logged in</h2>
         </div>
-        <p class="section-note" id="roster-note">The current character — the one each account last logged into on poe.ninja (the ★ row) — is the default everywhere on this page. Dead characters inferred from poe.ninja's non-HC league rows stay in the ledger.</p>
+        <p class="section-note" id="roster-note">The current character — the one each account last logged into on poe.ninja (the ★ row) — is the default everywhere on this page. Deceased and deleted characters stay in the ledger, never the alive roster.</p>
       </div>
       <div class="roster-grid" id="roster-grid">
         <div class="panel loading-cell">Reading account rosters…</div>
@@ -126,7 +126,7 @@
           <p class="kicker">Current characters · snapshot comparison</p>
           <h2 id="tape-title">Head to Head</h2>
         </div>
-        <p class="section-note" id="tape-note-head">Both public poe.ninja profiles are live. Each column shows the account's current (last logged-in) character; dead characters are inferred from poe.ninja's non-HC SSF Conquerors league status.</p>
+        <p class="section-note" id="tape-note-head">Both public poe.ninja profiles are live. Each column shows the account's current (last logged-in) character; dead or deleted characters are inferred from non-HC league rows, poe.ninja's deletable flag, or removal from the roster.</p>
       </div>
       <div class="panel table-panel">
         <table class="tape-table">
@@ -236,16 +236,16 @@
           <p class="kicker">The ledger of the fallen</p>
           <h2 id="graveyard-title">Casualties &amp; Rivalry</h2>
         </div>
-        <p class="section-note" id="graveyard-note">Dead characters on both accounts are inferred from poe.ninja league status: characters no longer in HC SSF sit in SSF Conquerors. Collecting more corpses is not the goal.</p>
+        <p class="section-note" id="graveyard-note">Dead or deleted characters are inferred from poe.ninja: non-HC SSF Conquerors rows, the deletable flag on dead HC characters, or removal from the roster.</p>
       </div>
       <div class="casualty-verdict panel" id="casualty-verdict"></div>
       <div class="casualty-showdown" id="grave-summary"></div>
       <div class="casualty-subhead">
         <div>
-          <p class="kicker">poe.ninja roster · dead characters</p>
-          <h3>d3nd3's dead characters</h3>
+          <p class="kicker">poe.ninja roster · deceased or deleted</p>
+          <h3>d3nd3's dead &amp; deleted characters</h3>
         </div>
-        <p class="casualty-subnote" id="grave-list-note">Inferred from poe.ninja league status.</p>
+        <p class="casualty-subnote" id="grave-list-note">Inferred from poe.ninja roster status, deletable flags, and removals.</p>
       </div>
       <div class="grave-list" id="grave-list"></div>
       <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
@@ -254,7 +254,7 @@
         <svg class="grave-note-icon"><use href="#i-skull"></use></svg>
         <div>
           <h3>Account ledger</h3>
-          <p id="graveyard-alltime">d3nd3's dead characters and tracked roster inferred from poe.ninja.</p>
+          <p id="graveyard-alltime">d3nd3's dead or deleted characters and tracked roster inferred from poe.ninja.</p>
         </div>
       </div>
     </section>
@@ -351,7 +351,7 @@
           <p class="kicker">24/7 on a Raspberry Pi 4</p>
           <h2 id="tracker-title">Live Progress Tracker</h2>
         </div>
-        <p class="section-note" id="tracker-note">A Raspberry Pi 4 polls both poe.ninja profiles every few minutes. It records only meaningful change events — level-ups, ascensions, current-character switches, roster arrivals and characters leaving HC SSF — with a compact roster snapshot.</p>
+        <p class="section-note" id="tracker-note">A Raspberry Pi 4 polls both poe.ninja profiles every few minutes. It records only meaningful change events — level-ups, ascensions, current-character switches, roster arrivals, deaths, and deletions — with a compact roster snapshot.</p>
       </div>
       <div class="panel tracker-panel" id="tracker-panel">
         <div class="loading-cell">Loading progress tracker…</div>
@@ -398,11 +398,11 @@
       <div class="method-grid">
         <div class="panel method-card">
           <h3>d3nd3 · d3nd3#3053</h3>
-          <p>Public poe.ninja profile <code>d3nd3-3053</code>. The sheet and character model supply the current (last logged-in) character (<code>isCurrent</code> ★, not highest level), roster, class, stats, skill groups, equipped items, flasks, and Path of Building code. Dead characters are inferred from characters sitting outside HC SSF in SSF Conquerors; poe.ninja does not expose level-up history, timestamps, areas, or causes.</p>
+          <p>Public poe.ninja profile <code>d3nd3-3053</code>. The sheet and character model supply the current (last logged-in) character (<code>isCurrent</code> ★, not highest level), roster, class, stats, skill groups, equipped items, flasks, and Path of Building code. Dead or deleted characters are inferred from non-HC SSF Conquerors rows, poe.ninja's <code>deletable</code> flag on dead HC characters, or disappearance from the roster; deleted characters are kept in the ledger as deceased. poe.ninja does not expose level-up history, timestamps, areas, or causes.</p>
         </div>
         <div class="panel method-card">
           <h3>4lfalfa · 4lfalfa#4706</h3>
-          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply the current character (<code>isCurrent</code> ★, not highest level), roster, classes, stats, skill groups, equipped items, flasks, and Path of Building code. HC league status is checked on every sync: characters in SSF Conquerors are no longer in HC SSF and are counted as dead, since hardcore characters move to the parent SSF league on death. If poe.ninja leaves a stale HC row beside the same character's newer SSF row, the SSF row supersedes it so the character is counted once. Level-up history is not exposed.</p>
+          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply the current character (<code>isCurrent</code> ★, not highest level), roster, classes, stats, skill groups, equipped items, flasks, and Path of Building code. HC league status is checked on every sync: characters in SSF Conquerors are no longer in HC SSF and are counted as dead, since hardcore characters move to the parent SSF league on death. Dead HC rows flagged <code>deletable</code> by poe.ninja and characters removed from the roster are also counted as dead. If poe.ninja leaves a stale HC row beside the same character's newer SSF row, the SSF row supersedes it so the character is counted once. Level-up history is not exposed.</p>
         </div>
         <div class="panel method-card">
           <h3>The ladder</h3>
@@ -437,6 +437,6 @@
     <div class="noscript">This tracker needs JavaScript. The raw data is in <code>data/snapshot.json</code>.</div>
   </noscript>
 
-  <script src="assets/js/app.js?v=20261222-1" defer></script>
+  <script src="assets/js/app.js?v=20261224-1" defer></script>
 </body>
 </html>

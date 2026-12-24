@@ -435,6 +435,7 @@ const main = async () => {
           leagueSlug,
           updated: item.updated || null,
           eligibility: item.eligibility?.type || null,
+          deletable: Boolean(item.deletable),
           skills: (item.skills || []).map((skill) => skill?.name).filter(Boolean),
           classIcon: row?.classIcon || null,
           href
@@ -468,6 +469,7 @@ const main = async () => {
           leagueSlug,
           updated: null,
           eligibility: null,
+          deletable: false,
           skills: [],
           classIcon: row.classIcon,
           href: new URL(row.href, "https://poe.ninja").href
