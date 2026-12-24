@@ -38,4 +38,5 @@ fi
 {
   echo "=== $(date -u +%FT%TZ) auto-refresh ==="
   nice -n 10 python3 scripts/refresh_snapshot.py --push --verbose
+  scripts/publish_pages.sh
 } >> "$LOG" 2>&1

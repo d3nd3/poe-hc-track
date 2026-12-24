@@ -39,4 +39,5 @@ fi
     --git-push \
     --repo "$REPO" \
     --verbose
+  "$REPO/scripts/publish_pages.sh"
 } >> "$LOG" 2>&1

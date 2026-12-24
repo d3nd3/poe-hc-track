@@ -1,7 +1,5 @@
 # The Wraeclast Deathwatch
 
-[![Deploy to GitHub Pages](https://github.com/d3nd3/poe-hc-track/actions/workflows/pages.yml/badge.svg)](https://github.com/d3nd3/poe-hc-track/actions/workflows/pages.yml)
-
 **Live site:** <https://d3nd3.github.io/poe-hc-track/>
 
 A static, GitHub Pages–friendly comparison site for two Hardcore SSF accounts in
@@ -63,20 +61,25 @@ can only record what poe.ninja publishes.
 
 ## Deploy
 
-The live site is deployed from this repository by
-`.github/workflows/pages.yml`:
+The live site is served from the `gh-pages` branch:
 
 <https://d3nd3.github.io/poe-hc-track/>
 
 Pages is configured with **Settings → Pages → Build and deployment → Source:
-GitHub Actions**. Every push to `main` (or a manual workflow run) republishes the
-site. The workflow stages only the static site files (`index.html`,
-`.nojekyll`, `assets/`, and `data/`) into `_site/`, so `node_modules/`,
-scripts, and other repo files are not uploaded. It only runs when those site
-files change.
+Deploy from a branch**, branch `gh-pages`, folder `/ (root)`. No GitHub Actions
+workflow or artifact is used.
 
-If you fork this, enable Pages for your fork and point the badge/live links at
-your own repository.
+`scripts/publish_pages.sh` mirrors only the public site files (`index.html`,
+`.nojekyll`, `assets/`, and `data/`) from `main` into the `gh-pages` branch.
+The cron wrappers call it after each update, so the site reflects new data
+without running Actions. It can also be run manually:
+
+```bash
+scripts/publish_pages.sh
+```
+
+If you fork this, create a `gh-pages` branch, enable Pages from that branch,
+and point the live links at your own repository.
 
 ## Auto-sync (every 30 minutes)
 
@@ -96,7 +99,8 @@ What it does on each run:
 3. Refreshes the public HC SSF ladder snapshot if the existing ladder is older
    than two hours.
 4. Commits and pushes `data/snapshot.json` only when something meaningful
-   changed. That push triggers the GitHub Pages deploy.
+   changed, then mirrors the site files to `gh-pages` via
+   `scripts/publish_pages.sh`.
 
 Safety rails:
 
@@ -236,10 +240,10 @@ scripts/refresh_ladder.py     ladder snapshot refresher
 scripts/refresh_snapshot.py   poe.ninja + ladder snapshot updater
 scripts/scrape_ninja.mjs      headless poe.ninja profile/model scraper
 scripts/track_progress.py     lightweight 24/7 progress poller + SQLite event log
-scripts/pi_track.sh           Pi cron wrapper (flock, log, git push on change)
-scripts/autoupdate.sh         desktop cron wrapper (lock, log, push)
+scripts/pi_track.sh           Pi cron wrapper (flock, log, git push, publish)
+scripts/autoupdate.sh         desktop cron wrapper (lock, log, push, publish)
+scripts/publish_pages.sh      mirrors static site files from main to gh-pages
 package.json                  Playwright dependency for the scraper
-.github/workflows/pages.yml   GitHub Pages deployment
 ```
 
 The scraper needs Node and Playwright:
