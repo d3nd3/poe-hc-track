@@ -1,0 +1,934 @@
+{
+  "meta": {
+    "siteName": "The Wraeclast Deathwatch",
+    "league": "HC SSF Conquerors of Wraeclast",
+    "leagueShort": "HC SSF",
+    "leagueStart": "2026-12-11T19:00:00Z",
+    "generatedAt": "2026-12-24T16:00:01Z",
+    "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
+    "patch": "Conquerors of Wraeclast",
+    "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
+    "subtitle": "Current characters, rosters, builds, and equipment for two Hardcore SSF accounts.",
+    "sourceNote": "Both accounts come entirely from their public poe.ninja profiles (4lfalfa-4706 and d3nd3-3053): current (last-logged-in) character, rosters, classes, stats, skill groups, equipped items, and dead-character status inferred from the non-HC SSF Conquerors league. The Pi tracker records poe.ninja observations over time for Race Graphs. Ladder numbers are a snapshot of the public PoE2 ladder (top 1000).",
+    "disclaimer": "Fan project. Not affiliated with Grinding Gear Games. No private data, cookies, or tracking.",
+    "autoSync": {
+      "enabled": true,
+      "intervalMinutes": 30
+    }
+  },
+  "players": [
+    {
+      "id": "drevakthar",
+      "name": "Vaelthakir",
+      "account": "4lfalfa#4706",
+      "owner": "4lfalfa",
+      "status": "alive",
+      "class": "Martial Artist",
+      "ascendancy": null,
+      "level": 46,
+      "lastSeen": "2026-12-24T09:41:05.948869Z",
+      "deaths": 4,
+      "attempts": 6,
+      "build": [
+        "Martial Artist",
+        "HC SSF",
+        "Level 46",
+        "Rend"
+      ],
+      "characters": [
+        {
+          "name": "Vaelthakir",
+          "level": 46,
+          "class": "Martial Artist",
+          "hc": true,
+          "current": true,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-24T09:41:05.948869Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Rend",
+            "Hollow Focus",
+            "Oil Barrage",
+            "Devour",
+            "Siphoning Strike",
+            "Whirling Assault",
+            "Herald of Ash"
+          ]
+        },
+        {
+          "name": "Drevazhen",
+          "level": 33,
+          "class": "Martial Artist",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-18T17:36:35.809214Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Hollow Focus",
+            "Devour",
+            "Wing Blast",
+            "Wind Blast",
+            "Falling Thunder"
+          ]
+        },
+        {
+          "name": "Drevakthar",
+          "level": 31,
+          "class": "Warbringer",
+          "hc": false,
+          "current": false,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "updated": "2026-12-16T08:57:48.432038Z",
+          "eligibility": "belowCutoff",
+          "status": "dead",
+          "confirmed": true,
+          "skills": [
+            "Raise Shield",
+            "Rolling Slam",
+            "Perfect Strike",
+            "Boneshatter",
+            "Shield Wall"
+          ]
+        },
+        {
+          "name": "Drevakhai",
+          "level": 4,
+          "class": "Monk",
+          "hc": false,
+          "current": false,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "updated": null,
+          "eligibility": "belowCutoff",
+          "status": "dead",
+          "confirmed": true
+        },
+        {
+          "name": "Drevakhor",
+          "level": 3,
+          "class": null,
+          "hc": false,
+          "current": false,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "updated": null,
+          "eligibility": "belowCutoff",
+          "status": "dead",
+          "confirmed": true
+        },
+        {
+          "name": "Drevokhan",
+          "level": 3,
+          "class": null,
+          "hc": false,
+          "current": false,
+          "league": "SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclastssf",
+          "updated": null,
+          "eligibility": "belowCutoff",
+          "status": "dead",
+          "confirmed": true
+        }
+      ],
+      "portrait": "assets/img/monk.webp",
+      "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
+      "danger": 58,
+      "quip": "Level 46 Martial Artist. 15 levels ahead.",
+      "notes": "Current character (poe.ninja last logged in): Level 46 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 in HC SSF (Vaelthakir (46), Drevazhen (33)); 4 in SSF Conquerors (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — no longer in HC SSF, so confirmed dead.",
+      "sheet": {
+        "attributes": "57 / 64 / 36",
+        "movementSpeed": "97%",
+        "charges": "3 / 3 / 3",
+        "life": 829,
+        "energyShield": 778,
+        "mana": 308,
+        "spirit": 30,
+        "armour": 160,
+        "damageReduction": "2%",
+        "evasion": 1714,
+        "evadeChance": "16%",
+        "block": "17%",
+        "resistances": "59% / 75% / 58% / 6%",
+        "ehp": "3.2k",
+        "maxHit": "1.6k / 3.7k / 5.7k / 3.6k / 1.3k",
+        "lifeRegen": "1/s",
+        "manaRegen": "14/s",
+        "energyShieldRecharge": "97/s",
+        "passiveTree": "47 / 0 / 2",
+        "skills": [
+          {
+            "name": "Rend",
+            "level": 10
+          },
+          {
+            "name": "Perpetual Charge",
+            "level": null
+          },
+          {
+            "name": "Heightened Charges",
+            "level": null
+          },
+          {
+            "name": "Prolonged Duration I",
+            "level": null
+          },
+          {
+            "name": "Hollow Focus",
+            "level": 10
+          },
+          {
+            "name": "Maim",
+            "level": null
+          },
+          {
+            "name": "Cooldown Recovery I",
+            "level": null
+          },
+          {
+            "name": "Surprise Attack",
+            "level": null
+          },
+          {
+            "name": "Oil Barrage",
+            "level": null
+          },
+          {
+            "name": "9 / 20",
+            "level": null
+          },
+          {
+            "name": "Concentrated Area",
+            "level": null
+          },
+          {
+            "name": "Burgeon I",
+            "level": null
+          },
+          {
+            "name": "Retreat II",
+            "level": null
+          },
+          {
+            "name": "Devour",
+            "level": 9
+          },
+          {
+            "name": "Charge Profusion I",
+            "level": null
+          },
+          {
+            "name": "Rapid Attacks I",
+            "level": null
+          },
+          {
+            "name": "Cadence",
+            "level": null
+          },
+          {
+            "name": "Herald of Ash",
+            "level": 9
+          },
+          {
+            "name": "Magnified Area I",
+            "level": null
+          },
+          {
+            "name": "Searing Flame I",
+            "level": null
+          },
+          {
+            "name": "Siphoning Strike",
+            "level": 9
+          },
+          {
+            "name": "Charge Profusion I",
+            "level": null
+          },
+          {
+            "name": "Rapid Attacks I",
+            "level": null
+          },
+          {
+            "name": "Wing Blast",
+            "level": 9
+          },
+          {
+            "name": "Impact Shockwave",
+            "level": null
+          },
+          {
+            "name": "Wind Blast",
+            "level": 9
+          },
+          {
+            "name": "Brink I",
+            "level": null
+          },
+          {
+            "name": "Advertisements",
+            "level": null
+          }
+        ]
+      },
+      "sheetFetchedAt": "2026-12-21T17:30:28.091Z",
+      "gear": {
+        "updatedAt": "2026-12-21T17:15:25.774004Z",
+        "items": [
+          {
+            "slot": "Helmet",
+            "slotKey": "Helm",
+            "name": "Mind Corona",
+            "base": "Tribal Mask",
+            "rarity": "Rare",
+            "ilvl": 35,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXREZXhJbnQwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a9d1297918/HelmetDexInt05.png",
+            "properties": [
+              "Quality: +20%",
+              "Evasion Rating: 254",
+              "Energy Shield: 92"
+            ],
+            "mods": [
+              "+6% to Chaos Resistance"
+            ],
+            "implicit": [],
+            "runes": [
+              "14% increased Armour, Evasion and Energy Shield",
+              "Bonded: +20 to maximum Life",
+              "Bonded: +20 to maximum Mana"
+            ],
+            "sockets": 1
+          },
+          {
+            "slot": "Amulet",
+            "slotKey": "Amulet",
+            "name": "Kraken Locket",
+            "base": "Bloodstone Amulet",
+            "rarity": "Rare",
+            "ilvl": 22,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvQmxvb2RzdG9uZUFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f8bbf74c8e/BloodstoneAmulet.png",
+            "properties": [],
+            "mods": [
+              "+60 to Accuracy Rating",
+              "+23 to maximum Energy Shield",
+              "+34 to maximum Mana",
+              "+11 to Dexterity",
+              "+11% to Fire Resistance",
+              "+10% to Cold Resistance"
+            ],
+            "implicit": [
+              "+35 to maximum Life"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Body Armour",
+            "slotKey": "BodyArmour",
+            "name": "Mind Curtain",
+            "base": "Wayfarer Jacket",
+            "rarity": "Rare",
+            "ilvl": 32,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDA0IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dba7d26275/BodyDexInt04.png",
+            "properties": [
+              "Quality: +20%",
+              "Evasion Rating: 270",
+              "Energy Shield: 97"
+            ],
+            "mods": [
+              "+43 to maximum Life",
+              "15% reduced Attribute Requirements",
+              "+18% to Cold Resistance",
+              "+19% to Lightning Resistance"
+            ],
+            "implicit": [],
+            "runes": [
+              "28% increased Armour, Evasion and Energy Shield",
+              "Bonded: +40 to maximum Life",
+              "Bonded: +40 to maximum Mana"
+            ],
+            "sockets": 2
+          },
+          {
+            "slot": "Weapon Swap",
+            "slotKey": "Weapon2",
+            "name": "Hypnotic Guide",
+            "base": "Primal Talisman",
+            "rarity": "Rare",
+            "ilvl": 26,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvUHJpbWFsVGFsaXNtYW4iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/abb37076d1/PrimalTalisman.png",
+            "properties": [
+              "Physical Damage: 66-98",
+              "Critical Hit Chance: 10.08%",
+              "Attacks per Second: 1.44"
+            ],
+            "mods": [
+              "Gain 18 Life per enemy killed",
+              "12% increased Critical Hit Chance"
+            ],
+            "implicit": [
+              "+17% to Block chance"
+            ],
+            "runes": [
+              "28% increased Physical Damage",
+              "Bonded: 40% increased effect of Fully Broken Armour"
+            ],
+            "sockets": 2
+          },
+          {
+            "slot": "Gloves",
+            "slotKey": "Gloves",
+            "name": "Empyrean Caress",
+            "base": "Spiral Wraps",
+            "rarity": "Rare",
+            "ilvl": 33,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc0RleEludDAzIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bdc7c3c15d/GlovesDexInt03.png",
+            "properties": [
+              "Quality: +20%",
+              "Evasion Rating: 174",
+              "Energy Shield: 67"
+            ],
+            "mods": [
+              "Adds 5 to 7 Fire damage to Attacks",
+              "+17 to Dexterity"
+            ],
+            "implicit": [],
+            "runes": [
+              "+10% to Lightning Resistance",
+              "Bonded: +20 to maximum Life",
+              "Bonded: +20 to maximum Mana"
+            ],
+            "sockets": 1
+          },
+          {
+            "slot": "Belt",
+            "slotKey": "Belt",
+            "name": "Sorrow Girdle",
+            "base": "Plate Belt",
+            "rarity": "Rare",
+            "ilvl": 31,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvQmFzZXR5cGVzL0JlbHQwNSIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/510a304252/Belt05.png",
+            "properties": [],
+            "mods": [
+              "+52 to maximum Life",
+              "1.5 Life Regeneration per second",
+              "9% reduced Flask Charges used"
+            ],
+            "implicit": [
+              "+160 to Armour",
+              "Has 2 Charm Slots"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Ring 1",
+            "slotKey": "Ring",
+            "name": "Oblivion Twirl",
+            "base": "Ruby Ring",
+            "rarity": "Rare",
+            "ilvl": 13,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1J1YnlSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f0e6f99c1/RubyRing.png",
+            "properties": [],
+            "mods": [
+              "Adds 2 to 3 Physical Damage to Attacks",
+              "+20 to maximum Mana",
+              "+8 to Strength",
+              "+8% to Fire Resistance",
+              "Gain 3 Mana per enemy killed"
+            ],
+            "implicit": [
+              "+20% to Fire Resistance"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Ring 2",
+            "slotKey": "Ring2",
+            "name": "Kraken Knot",
+            "base": "Sapphire Ring",
+            "rarity": "Rare",
+            "ilvl": 12,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1NhcHBoaXJlUmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14608c24b1/SapphireRing.png",
+            "properties": [],
+            "mods": [
+              "Adds 1 to 2 Cold damage to Attacks",
+              "+15 to Evasion Rating",
+              "9% increased Rarity of Items found",
+              "+12 to Strength",
+              "+15% to Fire Resistance"
+            ],
+            "implicit": [
+              "+21% to Cold Resistance"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Boots",
+            "slotKey": "Boots",
+            "name": "Rune March",
+            "base": "Lattice Sandals",
+            "rarity": "Rare",
+            "ilvl": 35,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNJbnQwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/793e2fcccc/BootsInt03.png",
+            "properties": [
+              "Energy Shield: 73"
+            ],
+            "mods": [
+              "+33 to maximum Energy Shield",
+              "21% increased Energy Shield",
+              "+20 to maximum Life",
+              "+13% to Cold Resistance",
+              "+14% to Lightning Resistance"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          }
+        ],
+        "flasks": [
+          {
+            "slot": "Life Flask",
+            "name": "Abundant Colossal Life Flask of the Doctor",
+            "base": "Colossal Life Flask",
+            "rarity": "Magic",
+            "ilvl": 35,
+            "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA2IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/6fc996d87a/FlaskLife06.png",
+            "properties": [
+              "Quality: +7%",
+              "Recovers 770 Life over 4 Seconds",
+              "Consumes 10 of 75 Charges on use",
+              "Currently has 75 Charges"
+            ],
+            "mods": [
+              "60% increased Amount Recovered",
+              "29% Chance to gain a charge when you kill an enemy"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Mana Flask",
+            "name": "Opaque Colossal Mana Flask of the Verdant",
+            "base": "Colossal Mana Flask",
+            "rarity": "Magic",
+            "ilvl": 35,
+            "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTWFuYTA2IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/78c211b089/FlaskMana06.png",
+            "properties": [
+              "Recovers 236 Mana over 2.50 Seconds",
+              "Consumes 10 of 75 Charges on use",
+              "Currently has 75 Charges"
+            ],
+            "mods": [
+              "Gains 0.20 Charges per Second",
+              "43% increased Amount Recovered"
+            ],
+            "implicit": [],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Charm",
+            "name": "Ngamahu's Chosen",
+            "base": "Ruby Charm",
+            "rarity": "Unique",
+            "ilvl": 24,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvUnVieVVuaXF1ZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f88d02b00c/RubyUniqueCharm.png",
+            "properties": [
+              "Lasts 4 Seconds",
+              "Consumes 20 of 53 Charges on use",
+              "Currently has 39 Charges"
+            ],
+            "mods": [
+              "34% increased maximum Charges",
+              "Grants up to your maximum Rage on use"
+            ],
+            "implicit": [
+              "Used when you take Fire damage from a Hit"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Charm",
+            "name": "Investigator's Topaz Charm of the Apprentice",
+            "base": "Topaz Charm",
+            "rarity": "Magic",
+            "ilvl": 19,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL0Jhc2V0eXBlcy9Ub3BhekNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d0a2318c38/TopazCharm.png",
+            "properties": [
+              "Lasts 4.80 Seconds",
+              "Consumes 17 of 40 Charges on use",
+              "Currently has 40 Charges"
+            ],
+            "mods": [
+              "19% increased Duration",
+              "15% reduced Charges per use"
+            ],
+            "implicit": [
+              "Used when you take Lightning damage from a Hit"
+            ],
+            "runes": [],
+            "sockets": 0
+          },
+          {
+            "slot": "Flask",
+            "name": "Drizzling Sapphire Charm of the Foliage",
+            "base": "Sapphire Charm",
+            "rarity": "Magic",
+            "ilvl": 11,
+            "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL0Jhc2V0eXBlcy9TYXBwaGlyZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b2d6e7a108/SapphireCharm.png",
+            "properties": [
+              "Lasts 4 Seconds",
+              "Consumes 20 of 40 Charges on use",
+              "Currently has 40 Charges"
+            ],
+            "mods": [
+              "Gains 0.15 Charges per Second",
+              "Recover 21 Mana when Used"
+            ],
+            "implicit": [
+              "Used when you take Cold damage from a Hit"
+            ],
+            "runes": [],
+            "sockets": 0
+          }
+        ],
+        "pob": "eNrtPWtz2ziSn8e_guWru8rUyg7BN3OZ3fIz8U4ceywn2d0vKZAELa4pUiGpOJ4p__frBkiKlMCH7GTPW7VOFSOB3Q2g0W-A1Ou_fJvHyleW5VGa_LJL9tVdhSV-GkTJzS-7H65P95zdv_x55_UlLWYX4eEyivGO9uedn17zLwrNfZYERzHN8_d0zn7ZPadZEdFYOYD_8mJX8Wc0o37BsnfsK4sPlkV6ngYAF9I4Z3C7gZkmt7tKjGC_7OrOrjKnUTJN_VtWvMnS5eKXXXNXKWh2w4qP1YDVz2RX-RqxO0H0-urkZBcG99Pry5jes2xa0ELJ4fLL7gFMkt6wYzqHK-DQeAkIxFH3bVu3CLFdXTV2X_YiHy6zvHgchemCsaBGMvct09W6YC8zdhKGzC-ir-woi4qjGU38Ro_qvup04UrgnX3dsow-hPNlXESLOGJZjdQ5uLeb9PUu2Ou0oPHx5bQxdE3fV3UD_nN6GCDw0qLGU7sgP0XF7DAG1j6il7ObJCpYE1Hd113XtHVNNWxH17S-XjexebeGrpuurVq624d8mUZ5mjyBM48Z9dEyjkF5W6hdsFcsZ9lXWkTtUXbCH6VzL0okyzDMj4OM0YtQCPwVDaJlfs6KjOUrOvtmF-45TehRmq8ERdP7QC9ZBtaqaGGoAwhT5qdg4FqdaCM6kaN29vYuCtl4yK0mUiJsO5rHzeNkOhZuqzlw8O3G8bjxf6LZFpBbzaFE2GY0V-BpxkFO02U8ErJYWXnT7jYAX8YBHrNvNVS3lwFyTUCzc3RnyWoKutVDrgWodY_ua4pGbJgt11nkLQs2AhBN8Mnby0bvRNs3TcdxdMdwOz3z5ew-j3wan9Nv0Xw5Bz96TW_ZamTE6rYr76KbWZGA8e5C1k2bdCGfRhnrxLPMbn-RxkEXHribToMO4UGad85Sc61u6xklb2kSHPj-EmLG-xoJ_EcXznvkzM0SVGusU2PBNjjTRQQB0opfA4Afkqzs5BEopTVpONBeA70KwDS3J-z0XyHwWeKPM_uSGfTQR4wrMGgYH3sxG4vy6DlfsRuWlB3ej4kQEOkdY_7sDQjXFR2j4DXKwTxdJgXX9y2wjkF2WyaH9EULDTFxehcRgUctIgJKxdAZh7HFiiBix4oY-71B0pZLUqNstSQ11vglOUlYdnM_nUUsXrHOtp0x8BUTjuhiDCpf1SZ-c3WJOrJLGfPVMahbrsAG6lYrsYE9fkU-jTLTCLUlMzC22pZ_X2neGrRNjP7lFQitlTWdHvIBW0_2u70lg7x3O5TLLP0nlhXiLfFgLnH8CJTH9nfMwhjxUhROiHqGV6bEWOtB7c45QXqzxkjU3mUU4KOsbxXliSrRFQuWfkvOO61iXfE5jFP_dp1V9iAaZ_h2uAdFQf3b4zS4YWMZx3vZCqM9wOlysQBHg0oxlgCGrxC5RY3cxnSHgS9ApZuWWO0Lc9fo2-Yw8Dr94dh9fRLOSIzxM8HAe60XawTw6A7qtTwHgzmHIIFXNc_ThoHed-2esmbOYMmlRZ5OO3q6jONRJSgOuFYZ6xxKegdTnmEteTUEfQw05DXDCKcZS36_H02_BT6qg5MkAAcKvBzdxzqGrJvDZRjm4uN1NAf3kufHtKBKUCbRH2kW0aQg6K3XGzXemDOa-bN3IFO_7Da_ndI49sDWQCvSf_2Sbx7gpyMa-znv8ixZLAsl4VsB8yj3P3swHCzrA6Ei4_sRJ6enJ0fXZx9PygE3UfLbKI4_J8u5h1Vs8T_uGAjIqXAnip_GMV3kLKg3ICL4OEXcKUMPAp0tvVxA_7L7MWJ3_OYxK2gU56OoQc5b7RE0aXE6q3tjKEFU42cRLm-T0Ml8gQLJAlzecUPitfSNwYiRYOyDyz2OU2Ibo0lKeJEjmhc8khxD5Yin1E0i2DJuKmfzBY3XWFu2jV7q6_sFE8zbZEoB93Jw-lEY-eMZ3NgVafGmqmSMocH3Mdr4omkMsthRaGOXbaO4yncz1rgq2kbJF_PpfRtbNI1GPmao7hIS5Y0xhOqUpk2mbk4TWKZRlE5idhDF6OHWROR9mnCtAXNUA4wheA4GTXjPNYIXxYxl1Z0xlEDdRKUy31DDqn0Ur3gBqcUmbBk1F162aKLylnHmI9pQ_bJt1LK0svOWTWzeGWla10hcLZPI581j8Kswq0WBt41cxjIDaS2haBvFiSoTbTGhbByldNz2H3xNo2DTbK3ffDJBnpd8h3Fh4vEdyNTp5ShapzHNb9e0rWzrRC-yZQ_2B0iJo-L-aURQX59GAdX2aRQwmJyPwr7aiIeueqOgFWYd4q53fMPyR-PX4fCjKYig_dHoPKcY7TpAYjFzkvmO-tbTaE2LZVIX5UZMamBUI2zHeFrC0W41UaH_5dbTpmkTN55OCMKAt2MD105KdVb9ltEYz4ak8dMIru-9jViCTlpYHF0uaBJU1C62SRe6uZcWORDlaeAxFmHzJ40S3P_8vkHn9csqr3x9lCZhdKNQcZqKf5myArNV3l_dwjsQjVVi6cFKMJpUIxB55nGU407XydtLDCkvkoZr68XDTf8IR3vIGMahwFgQ6vh-G1TMkh6Dx9nDcwkspm6LeDSDtKhKQ7bAE_nDGl6Z39cHzt4zmnn3CM_z3CpvJ2OwrmjGLrIPSfRlycZRyHiEhnbpkiWgbPcr-D1NHTHDZc42ai-jsNoloVEorSJViXEZU5_N0jhgWQnIV2eKKbhs8pvwUz_N_Nk2CDMQ8C3gfa5Rh2men8Ktwyzl2lohamY3ZsDmaXKaZvON3tRuJIaiVkXTFYKjWvoACq9_VnWaCk93rDFoVfBfoQ0ND6vG6125ljkC67LJO30EwvrQzMGxNQ6MrlXNenE2WDemI9wZ-cTobcLyfOtFLrdUwDFc0aTZtT2IWSp9QwyHUOoEqx4esYfYgpsP2y8zYm21zM0NkdHLzE9fNxREG4Kv9iC2n1CNutWsNrZJRk-tveW2zUjLauZKjnq6AtOUFywTcfsoOVq5q6NlBua_aJcvVnI_isYxzW4_zaJ80eyejEONIMLEARzM5ylKTzDKkEsIvIELDdhjaIAARrQAQzP1ef12uylMqZ9hRTaiMeShczZKrhrokN0kLKhjp-2Gzsvw9x_yxxOIMI_hBXv_9gjPTUxZHI7jQR7dRPFFyOUO8G-kMc7RMi_S-XkaAI9YxkNSBVYK4tQ6fi6iIma89kFhXCLO_Ykjv5Rg89j4ZR0ci5Caf8OPZ_NFmhUK-4b_XdKsuK-jfohb3oBuQSLJgrOCza_Zt6IcAg_MsS0vo3H8XMbiSj5L77DcXokaJHrVyO8YXaRJM2hHxGa8DoFgVNy_Uq4Ork52rpYJU85x52nnHS3A5TBlCqkGDG9HKKAiNPCVYus7InhUzo5fKUFo6h71VeaZhqZ7rk0JC03NI4FhWiYN7MAllq9SmxmmEdjw0fQ85uiM-tQJnXDnKKMhzPqVgsPeucxYGH17pfyRobN6pe6bhvnwLgXhP0v8jFGQpqY9KE9dEQleD5axAf5Qw2F9SNuZLsM2ORvotU2tBMh8WMUSq9vv04TtcN5zb_JK0c2d35Y05rxXd3jjFfvyStHUHRCRGNS1yPHOHyC3-augTOAnjM_gc86n8PDHgk_hodH5n17oZE83f1aKVJmLZFZprd22FGHFTPPhBTH3NOvn_1aiikdSqpAkQDDps0kMHNwgBoPT1D3NbQ0OeV1iQ-IafF7lGRMW851yGksbJwg-Wd15-CPnzG5zg5A9YsK4oUdcF-Wqhi87lXYSV8ss77m-3du9vdZ_LTvNQaAVAfPBw7JSLxVOAA8E1E64BaE1IfjySMH0FZj0vjHYkdmAqM91vEQpbpsSTWJKpmmWpXfKmygLYtDoGIyacsjiYofXPZVpnKJ8a00rolk6CwIC9sMJLN13qEdVVaWOSUIaGobtMYPalmX7JPQCahnU8lSH2a5G3dABmzNkRSxda6v4ygRw9Wx9keg1Dp-fSmIBL-iW-SU6NyKDrw_dMlEbJD3WgDRNgNE0Adq6wlKesK1JuaHuEUfliiUSukqlkNsPb2muaEqD86PUFRhGTNsF8kDd7NTaENb2MxIAXYHJTtaIbirlC7Kn_cwpKE32KBCeKTl_wmNFOb-VUnD2iApKlYnVUPhyKOV6oB8NnqxXQypVMuc7aFaPYultxTo_eHN2tHOxoKgxYM3SPKexglsRJQfSUIFoSfnIsoAmRVO3QsfTTUfTDMujZuCotspUO6ChzZjluIZLTd0MLdtxDEaCUCVu6MEn6hNmU2ab5qCHfuAjqNWrOhgqjrpK1YMjnEZxXK4buPHzKFkW4HnHOEp93VGWYoKlxVxR97VaHlCuphK52nSeLwyyZ5gtLycmoJTz-W6CJVttQ2JGT-aLexhJohxRPPu3gzu-sOafMrqAmEwk2q8UYhvrAZplt0yrYQcsCH0H4jMWGkR1QlcNiakxC8yq49gMbvuGQ0EWAgjkVNvybCfQVV01bRb6_ctPJuq-zv8eDgIgtErmtRVoiI8yL4GDq3BgLTgTszlIusK0TQr7uoX_JkSQOgQyJRVx-HWNlr4hhg_HEGMz5LfRNs7dllpfiSPEauIZaxDAKQ-eXwFYnqO8FSnYWmxqiqzeFFl95w8w6JDVFTAfAHw4BAlFFv9JUzdN7ShQNAXroH8ianf0sR4LCuZ1xYSdC4AuQtuzDO4iyhVQxBI8tQuC3s3a08gWEe22s3h4YVp7lt2ObstZQPoj7W0VNgZc0iflf6sgMQQtmFB-wqvuHNQjV0ycia2gligCi7ttDll5ZlodSdlwf8gPe08Tvr4W334nJFZpwBMR6X1rIIq0B62fs05BZvtMie37NcPdKuXXJC12pnSxmCHDrlCmGpbNJJbDLJMwQizDMQwHIkaK1k11AuJqJrg7nTBTt7zA8iDrDHXPClQPbF1okaA7aPRF80rSDcNYTxA3Ekhu_VYVa0lGatvOw7rFE4qy4SPJw6paqW3enBaQ6t8UM3meiow9Bc8VCI5WXZKWLSNawzjBl4ZxIt8pJauGRETup6vjUrEuneL013Sqyf1cIUj-hban_yw66VKwdWuxGQ7Y-OfAuCHYtHssW5YupLnfC0sEqSubItYCozRRyglxgYYUHjnn7hGNj6Ba9L7cFe2OfHW4RerOWEk7XeX2aWONOlIGmbqgxnRm_L1hFBkKowajc7F4g9G5bT7RKJJBoygY0W35rLbl-_D-7LcPJzvvb0BuZ8v_oYs0_98cQtk0ZwmEGN69SOOaJtA1NDP0DbB_gedBbM801ad-YGsU0mSiB6YWqrajEssGo8UcXzd0zfdty9YczXRVr2UTIPmUhttm2zpg0qvczcA836dLpQBD3fJnYZbOFaq8jYp2yF1Lx8MLXd0z2upRyUcZtzcz2Ern3wCBAjK8BcoT9JzVSHgkSgHdhOSvXzJ6lsKWpVsHHigp9LpKuHjm2kq4jlMf4r1WvuU6tmtRnTnE8B0dVsjVvMBX3SBk-By351E9tHwf4nLN8ohLfN239QCWyQ4cJ7QHAu7ebMuQeoSqZIFPkTCfs_gi-RXSr-50y-5Lt7ozKSLiKbU_j-pN8dF8apZwF2LMuOA3kNqBVInBr6QPj55DnKbwfak-wzJoVnqrXE53iPKOZwE7h3GaBnkBKQNMdxmzVgZu-qpt6pBhU8fWdN1zKAssg2q2FTAWep6rWzbRiRVQw9OCgPgecQzLtw3T0KGZDFa3LPtBWujWN6WnhqsO2Ws9MJhUSDKnnuBEDKaOTSXBy6pE3o5ItFZE4sgikjUH1Kp8c5PSUaaSRw3o83QdhZWHCCU7unKX_lK5hX82ujyypxmD-Uo9kTkwWDYuzdzT22REfjeQIKzGUYcNqzThR8QN6pi44fvW9pE9ZXgliSafVKIhw5U_zt-B2IIM1v16yIxPuki3vXIl9urt_QKyqchX3iyjAI1INAeHdg32PgcpbJorxgwwTb4eOCFYIBY6uhV6BrVDz2VeQIina9QnYejZquaaRA8pDa3A11UagDvTOx2YpIagmROwvNZaOah9NKHc4ztYveFEqGhvgWlftckYqtpA6R8LW20y1YEciMej2_J5XkkCh-YH65EsOIWAqDxpSYtZw5xKRr2-aykSF37gwmhbS6sZq61KUevFqLMMkxasRXU0N_YenN4SleY0fXrFTEVws6tIZahNJMaP7GLkhE-d3ivilFt718LDffT1jTRjjzhC38UmvT9rmJdFOZS1zLFq3sgZpWL4wJMV4-feOX6v7kA2Dc2FUEnFwtm_pEvbEs7JsHq8naAzyVHcVmZXKqZ8TdqbwkJWFS6scoe9bshRP5QXBPevyk0hrNfzWI5HdixoD8wvVW_T75UlaE6rPapKXTEhKePJgfTRHEwdteGdHbHEQxYeluXJlTW5t3GbJUD-1-0tiCpxF-dRAsxLwU7QHXzJF99tym9XGw-aubHx4Lb2dFVbtZhKqMF0w7BCgwZuqIdMJ65ve7ZvucRlqmEwl6imZxLN8k1m2pbJIDlyHJdu4UbMUfsJer_D4Nvp4I60sTsK_Z4D47DGsVcydpPBHLXJIDPgA3sMxGhpKze6k75i94_ZonjqtoNYpx-47YAS8OM3HviWo75nmlttPfgoUM2wmTf0HkWpUwJjzy5jZsTpDZqbxk7tPmbSNHjaoK0zB01dMyyWGirSaaiWWQHOZOcTvQ9pBvrxV8rT8pW1stUNa9XaJiUaNalFXFUPGDFVVw1Cl5pBqBoQ-7q2EYamzlRGQ7BODL75EAgTwlSVuYHtEDaUoxPT6TqBIhXBlSEasGrwFcn1GzeHu4BJLQ2jLJz0hFt5CoYTqB-eBvOzhNSPP9hNxhye0_sPz-ltk6h1mMR_VbD7eFtpjLeVxg-wlWLZRY5ukB9iK5sVhy2OHrYiw0eZaF5qsbaynt-xd7G5YXZVnAZOVxHTdlyz53RVacSJuTroVCub0tS2H3l80sKt5v_H45Or_scdn2x6LacR8z65ENPh3OxBCKe5scXXfDBYl0NAiD4IQkYWs4km2-s4zqLff8cXnSv1frs4NFjuc5ymcYQZabOsbYS27vguc3QI823NdL2QMT-0HM9xQs10dNt3dU-zNUt3fcf0Ld2ziOkGzLB05miDZW1Iy_kYME9Eg3iRfMjZdgfK1na9iXyHyxrc4WpuKDd3uNZOnhGz--iZ2M3qLf2KOZcbJQrXAIhw-Sk_PpwP0uON-qBsNDXD0vpkQ5dEWBdeHH1Fu3p9F2Wx2IlcP4sReo5nQF7HVNvUVMN1XduCSMpzYcE11zQo873QsAlRqW27xPADn8A3YpmQHvpeMPosBmSGA2cxiDiL0S73yZ4QMK32TkfPSQu50NXbIJL6HxKU1f_WBFJvSKF0z-Op9frW-fvqDIa8Tr9tmanB7lwRJ3uBtr5exNo8gDGgAyb-Yb0KHzzYfhcENwjMPefHH5oQbnK1FzFwakJMVl4D44dWuJ53VMDGnr1w8M993NmLJ--OiIV78u6I-eSDF4ILPWbOkLnAs-Qry4vohhZpVp2-uE4X9Pe2JzzAd3Em-IRU0wB6YOxUNWCm6fkacRyNhJBOqqqj8wca7CB0PBW8oG9Ri3kstCGDVC3N9TQXv7pDztAufWFtsarXjhDJ_uzGIwotm-M-9pjHKgzrOushnjnYPE-FBeMynFuF69UMes8D8MePiN048d90sINHPoaruVIpWb3ZYv0JwM3n6n56jc9VKBGgnQVIkH-89D5cvcPXOYrnET9xLKUW3RaK24uiTO_oQoqnDuDBJPTtEbVHoDxyjFrPGIkc8y2L56yQYxApxmEa3CvNl4StoRlSrDcxxGC5vJ-ObtJCDu9I4cUxEXkHuhQDY64OCTK7EbZZTo4gXw5NPmkWt6cgHlGt3z5TIltSZGFVyQh8YvQQ0MYQ0HoI6CMIqD34xhPxzSfiWyPwbSm-OMk2ZgX0HvxtJOxgY8WH4beh_47dbEUf4behf5ml-C6BtD6dmUbJVh1KCdQjwColJ4K1QfH7frhDtKvk0Pi-YQB5PVP5L7IFYsMOfhfsbQYtrOmjugWr2sYTrrp6vJ4fp8ZP79OC8VciY2v15TV_zF6ZztK7g-ArRuXXaRrn9XP3dLFgyerlWwHGfwkt3ysZixeKveYvuK2evi9felyUb3PmQcEbNn8nfn8xSbN5_VtFzftlxAUQUSwe2wfJo_493FqNhj_Nv1zg6wGgHV-3C_cO3r2DO6IpP7w_vpxWutlqPMWiZfsX5cSbwcrxtl7UxRvXX3UAgVm8DNhZUr47vBxrTD2cmfhdyYMVDzgD1tr468PKV1rjC6-reTF80XU5aFbo5WfxMoXXMAXFT7NsuShKLoLmlA04Oj4KH4-Qcspi1CBQHo1JRbXZqLUb6_ndCLU8ZwUNaEGF5LxEBr7kg4dPVyAM9W9pYgCCOou_ZYBvdMNbX6plhHv81dlI8dP9V5YlCCDeH45vCOdv927fLKVeNuFyiv_SKddydsmyBStgYiKwXs2_Of0aSKmgpKwoqa6RlLBlvdNnxJsGa67v0jCNAzlL3jJMhyBXr1OSfqas4Ksi5SZbNmBK3GcsO1juYPwtUVK5ydI4hURrle0pZx1sqkEryEqYJNLTAVo5FqHQ_1pbV5s3malTRPUGfy-PsVd4SFIda_6qX_z9oRJf2r8D_rPE4Cbv36ZxnN6dpv4y7zCIAkIpQaQr2iBSLSL-rAJ4o7MkYN8qZ9hoKpnK25tq0RiNYBusawNNucGHQ1gg3gkq7TgSPVZBy4oA7_KxVF4j-56nap7TaC7XSXGnz1QhhETtsPmZG6QzsArJMsJXVMqmfgTRX5DeJdXDKPed1qgkWSFU8BKurIM8cw4dxlHS4dGmy2yRRTkry_X9nOF0JOzg7T_cHvPbcossjMq_UfxZm99PUXJzCCl1US-P21wevK2U9-WBaIUvi0Nr2s9Vc-cLyLD4a1Pv6NeOcEIAKQ0oKSPWaHUHEnLAZxtGPL-M6S3LaBxchAf5TC60AgD3TjiIPE5YEXlinNAYzag4YbPjx8QJw1SedZxwk-AbDMvpdIUMJZCCvzs_5DRraASWxhGN-8_cXU4ZxV_RKl-fKfWaAkLhIEOsOWY0iMt3fMsSwNb9Z2CO_s086EUUH9Iso40yRssawX2lBqjXSWsu1IqEZHka9J-pvB6lCT7Xxt8k2qfRTTiu1ENx8Aq8Q6vXQZ6hYjfD4GV2w_BN1TLmlDeHlLkEkwXB4s7zZsEV_pYkLa7vUjkXyvvK2QAbSjjBBk6twYnyZgmKd_9jzUbnA7x2fMy-8rf0y-xZda-nLi1AOivTJYXnWl_M0nAp3igvNWLidRA11GA2L8rRFbjMiLUhnnlwck6zIqLxNZsvunSYLqLq0cx8iD0cuISV8KZ5-3lbtiMadJek65u9kiKAZBIi7jyTCkczXVxZt-ebL36CzKi_xBH0ljje0JiJJ-_lNY7g2dU4mjEH5Am3HREH3hqMNxBIFm1g-zOrXTxfYaxlcRotZikeZxQCJZfIGkipoOQr1KYlWaT13v7jcf_jcR_vcRv6XX6sDsSI0yr4Efcaq1MrfGjl70DgF4Xyrb4jsJZ5eaaR1pt_Z0kBkSHlAz1Pk1u46deAavWlAYSNc4o_9HJf_igvP_CUBniAxTZta0JU3TImhBiuCVdLhc-aZrhwtS0yIYatQbulO_aE2KrjwFW38LPuAK5LTLzqtjrRVJdYE43oOl5tA66ao0G7YRk2XF3TmWiWqhsTzXYJtLsmsSe6ZhomXG2VTHQgaU10Q3Xgs6Hp-gRfimfA1QT6uuXq0G5bLlwdC0ZuEMe2J4ZmmypcHdXEqwktOsIYOr9rWI4-MSwYF1xtR5sYrgajMlxddSYmMTUNrrZBJiZgQYvu6vyKLcAME66GqePVxauDd4EMmViEuNbE0lzHmFiGpXJbiw8V0ez-oL2EXA8g2WIfcVMeTzCRz-Uu8-sPV--EPs2KYpG_evny7u5uf0GLWRqyb1HM9v10_nIBhEBW9riQ7iGllwfwd3iTHr6faX__9e1d8fHo8z_Og1tz9uHg-Lf88Jiol1-mxdW7L_Eb9QOZfXDi29u_nwSzEHIX77d__H79N2cW2trJNP0wm3nzN6dn_q-3JxfXF6b_ITU_zT9_8clCm3_5YhVxcfZJ-5ofntz99fe__pangeq_m-bFr0Rb6v4suC_0G2-mM-fcvfmn8-m3gwOhBtXMXpePBZfqgb-3mEWBOBEG3z8Kpaqay1fR8KOzuqa5Qlj5OVcUp9r61A9d1ogB-_ZeyLUQ11LkuJjxpUTPWlQgQtK5RAvp49KEteysBCmFmIuvEKlSUFbLX6t8a1Kg6aDHXOVR0SuF_xixOxARyn-tLkM17PmNmN_TtDq5potvf-NmCj_9vTwb__rlJcjJRch_dBJfu_Tnnf8DxTQ8Lg=="
+      },
+      "gearFetchedAt": "2026-12-21T17:15:25.774004Z",
+      "skillGroups": [
+        {
+          "main": "Rend",
+          "level": 10,
+          "supports": [
+            "Perpetual Charge",
+            "Heightened Charges",
+            "Prolonged Duration I"
+          ]
+        },
+        {
+          "main": "Hollow Focus",
+          "level": 10,
+          "supports": [
+            "Maim",
+            "Cooldown Recovery I",
+            "Surprise Attack"
+          ]
+        },
+        {
+          "main": "Oil Barrage",
+          "level": 9,
+          "supports": [
+            "Concentrated Area",
+            "Burgeon I",
+            "Retreat II"
+          ]
+        },
+        {
+          "main": "Devour",
+          "level": 9,
+          "supports": [
+            "Charge Profusion I",
+            "Rapid Attacks I",
+            "Cadence"
+          ]
+        },
+        {
+          "main": "Herald of Ash",
+          "level": 9,
+          "supports": [
+            "Magnified Area I",
+            "Searing Flame I"
+          ]
+        },
+        {
+          "main": "Siphoning Strike",
+          "level": 9,
+          "supports": [
+            "Charge Profusion I",
+            "Rapid Attacks I"
+          ]
+        },
+        {
+          "main": "Wing Blast",
+          "level": 9,
+          "supports": [
+            "Impact Shockwave"
+          ]
+        },
+        {
+          "main": "Wind Blast",
+          "level": 9,
+          "supports": [
+            "Brink I"
+          ]
+        }
+      ],
+      "current": true,
+      "profileUpdatedAt": "2026-12-24T09:41:05.948869Z",
+      "survivalRate": 0.33
+    },
+    {
+      "id": "taste",
+      "name": "silly_quest_explosion",
+      "owner": "d3nd3",
+      "status": "alive",
+      "class": "Sorceress",
+      "ascendancy": null,
+      "level": 31,
+      "lastSeen": "2026-12-24T05:12:15.985686Z",
+      "deaths": 0,
+      "attempts": 4,
+      "build": [
+        "Sorceress",
+        "HC SSF",
+        "Level 31",
+        "Arc"
+      ],
+      "portrait": "assets/img/sorceress.webp",
+      "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
+      "danger": 18,
+      "quip": "Level 31 Sorceress. 15 levels behind.",
+      "notes": "Current character (poe.ninja last logged in): Level 31 Sorceress. Roster of 4 poe.ninja-indexed characters: 4 in HC SSF (silly_quest_explosion (31), earthfireice (47), from_the_grave_lulxd (44), im_hc_haha_no_die (42)); 0 in SSF Conquerors (none) — no longer in HC SSF, so confirmed dead.",
+      "current": true,
+      "account": "d3nd3#3053",
+      "profileUpdatedAt": "2026-12-24T05:12:15.985686Z",
+      "sheet": null,
+      "sheetFetchedAt": null,
+      "gear": null,
+      "gearFetchedAt": null,
+      "skillGroups": null,
+      "characters": [
+        {
+          "name": "silly_quest_explosion",
+          "level": 31,
+          "class": "Sorceress",
+          "hc": true,
+          "current": true,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-24T05:12:15.985686Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Arc",
+            "Frost Bomb",
+            "Flame Wall",
+            "Orb of Storms",
+            "Spark"
+          ]
+        },
+        {
+          "name": "earthfireice",
+          "level": 47,
+          "class": "Disciple of Varashta",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-23T12:20:55.708665Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Arc",
+            "Frost Bomb",
+            "Orb of Storms",
+            "Ruzhan's Brand"
+          ]
+        },
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-21T18:04:06.389823Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Arc",
+            "Orb of Storms",
+            "Frost Bomb"
+          ]
+        },
+        {
+          "name": "im_hc_haha_no_die",
+          "level": 42,
+          "class": "Titan",
+          "hc": true,
+          "current": false,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-20T10:47:01.81198Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Forge Hammer",
+            "Boneshatter",
+            "Earthshatter",
+            "Rolling Slam",
+            "Perfect Strike"
+          ]
+        }
+      ],
+      "survivalRate": 1.0
+    }
+  ],
+  "graveyard": {
+    "account": "d3nd3#3053",
+    "leagueAttempts": 4,
+    "leagueDeaths": 0,
+    "survivalRate": 1.0,
+    "averageLifeMinutes": null,
+    "longestLifeMinutes": null,
+    "furthestLevel": 47,
+    "allTimeNote": "0 dead character(s) inferred from poe.ninja league status across 4 tracked poe.ninja character(s) on this account; timestamps, areas and causes of death are not exposed by poe.ninja.",
+    "characters": [],
+    "current": {
+      "name": "silly_quest_explosion",
+      "class": "Sorceress",
+      "level": 31,
+      "createdAt": null,
+      "status": "alive",
+      "note": "Current poe.ninja character · Level 31 Sorceress."
+    }
+  },
+  "ladder": {
+    "generatedAt": "2026-12-24T16:00:30Z",
+    "sampled": 1000,
+    "topLevel": 100,
+    "topName": "archoloswaitingroom",
+    "topClass": "Witch",
+    "cutoffLevel": 89,
+    "medianLevel": 92,
+    "meanLevel": 92.5,
+    "bins": [
+      {
+        "level": 85,
+        "count": 119
+      },
+      {
+        "level": 90,
+        "count": 654
+      },
+      {
+        "level": 95,
+        "count": 223
+      },
+      {
+        "level": 100,
+        "count": 4
+      }
+    ],
+    "classCounts": [
+      {
+        "class": "Warrior",
+        "count": 284
+      },
+      {
+        "class": "Duelist",
+        "count": 180
+      },
+      {
+        "class": "Witch",
+        "count": 159
+      },
+      {
+        "class": "Sorceress",
+        "count": 114
+      },
+      {
+        "class": "Monk",
+        "count": 102
+      },
+      {
+        "class": "Shadow",
+        "count": 53
+      },
+      {
+        "class": "Mercenary",
+        "count": 40
+      },
+      {
+        "class": "Huntress",
+        "count": 32
+      },
+      {
+        "class": "Ranger",
+        "count": 19
+      },
+      {
+        "class": "Druid",
+        "count": 15
+      },
+      {
+        "class": "Witchb",
+        "count": 2
+      }
+    ],
+    "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
+  },
+  "oracle": {
+    "locations": [
+      "The Mud Burrow",
+      "The Grim Tangle",
+      "Cemetery of the Eternals",
+      "The Grelwood",
+      "The Red Vale",
+      "Clearfell",
+      "The Rust King's chamber",
+      "A rare chest detour"
+    ],
+    "causes": [
+      "a rare monster",
+      "ground damage",
+      "a dodge roll into a wall",
+      "a rare monster pack",
+      "ranged attacks off-screen",
+      "an alt-tab during a loading screen",
+      "a loot detour",
+      "a strongbox ambush",
+      "a boss slam",
+      "low life entering a new pack",
+      "an unfamiliar rare modifier",
+      "a corpse blocking the dodge roll"
+    ],
+    "etas": [
+      "within two levels",
+      "before the next waypoint",
+      "next session",
+      "after one more map",
+      "when flasks are empty",
+      "within 12 minutes"
+    ],
+    "confidence": [
+      23,
+      27,
+      31,
+      34,
+      37,
+      41,
+      44,
+      49,
+      53,
+      58
+    ]
+  }
+}

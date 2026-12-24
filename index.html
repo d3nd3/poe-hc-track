@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wraeclast Deathwatch — HC SSF Conquerors of Wraeclast</title>
+  <meta name="description" content="A HC SSF tracker for two Path of Exile 2 accounts in the Conquerors of Wraeclast league: current characters, deaths, builds, skill groups, and equipped items.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23234b4a'/%3E%3Cpath d='M18 14h28v5H18zm4 5h20l-4 10 6 8v13H20V37l6-8z' fill='%23f3efe6'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23234b4a'/%3E%3C/svg%3E">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("wd-theme") === "dusk" ? "dusk" : "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-skull" viewBox="0 0 24 24">
+      <path d="M12 2C7.6 2 4 5.4 4 9.6c0 2.4 1.1 4.5 2.9 5.9V19a2 2 0 0 0 2 2h.6v-2.4h1.6V21h1.8v-2.4h1.6V21h.6a2 2 0 0 0 2-2v-3.5C18.9 14.1 20 12 20 9.6 20 5.4 16.4 2 12 2Zm-3.2 9.4a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Zm6.4 0a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM12 14.2l-1.2 2h2.4Z"/>
+    </symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24">
+      <path d="M6 2h12v2h-1v3.2c0 1.6-.7 3.1-1.9 4.1L13.8 12l1.3 .7A5.2 5.2 0 0 1 18 16.8V20h1v2H5v-2h1v-3.2c0-1.6.7-3.1 1.9-4.1l1.3-.7-1.3-.7A5.2 5.2 0 0 1 6 7.2V4H5V2Zm3 2v3.2c0 .8.4 1.6 1 2.1l2 1.1 2-1.1c.6-.5 1-1.3 1-2.1V4H9Zm2 9.2-2 1.1c-.6.5-1 1.3-1 2.1V20h8v-3.6c0-.8-.4-1.6-1-2.1l-2-1.1-1 .6-1-.6Z"/>
+    </symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24">
+      <path d="m3.3 2 5.2 1.1 8.2 8.2-1.4 1.4-8.2-8.2L3.3 2Zm17.4 0 1.1 5.2-8.2 8.2-1.4-1.4 8.2-8.2L20.7 2ZM4.2 16.3l3.5 3.5 2.1-2.1-3.5-3.5-2.1 2.1Zm11.6 1.4 2.1 2.1 3.5-3.5-2.1-2.1-3.5 3.5Z"/>
+      <path d="m2 22 3-1 1-3-4 4Z"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M12 5c5.5 0 9.6 4.6 10.8 6.2a1.3 1.3 0 0 1 0 1.6C21.6 14.4 17.5 19 12 19S2.4 14.4 1.2 12.8a1.3 1.3 0 0 1 0-1.6C2.4 9.6 6.5 5 12 5Zm0 2C8 7 4.8 10.2 3.3 12 4.8 13.8 8 17 12 17s7.2-3.2 8.7-5C19.2 10.2 16 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M3 3h2v16h16v2H3V3Zm5 10h3v6H8v-6Zm5-5h3v11h-3V8Zm5-3h3v14h-3V5Z"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10.6 13.4a4 4 0 0 0 5.6 0l2.8-2.8a4 4 0 0 0-5.6-5.6L11.8 6.6l1.4 1.4L14.8 6.4A2 2 0 0 1 17.6 9.2l-2.8 2.8a2 2 0 0 1-2.8-2.8l-1.4-1.4-1.4 1.4a4 4 0 0 0 1.4 4.2Zm2.8-2.8a4 4 0 0 0-5.6 0l-2.8 2.8a4 4 0 0 0 5.6 5.6l1.6-1.6-1.4-1.4-1.6 1.6a2 2 0 0 1-2.8-2.8l2.8-2.8a2 2 0 0 1 2.8 2.8l1.4 1.4 1.4-1.4a4 4 0 0 0-1.4-4.2Z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11 2h2v3h-2V2Zm0 17h2v3h-2v-3ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM4.9 4.9h2.8v1.4H6.3v1.4H4.9V4.9Zm11.4 12.8h1.4v1.4h-1.4V19h-1.4v-1.4h1.4Zm2.8-12.8v2.8h-1.4V6.3h-1.4V4.9h2.8ZM6.3 17.7v1.4H4.9v-1.4h1.4Zm0 0h1.4v1.4H6.3v-1.4Z"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8ZM11.6 5.8a10.4 10.4 0 0 0 6.6 6.6 6.5 6.5 0 1 1-6.6-6.6Z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="The Wraeclast Deathwatch, home">
+        <span class="brand-mark"><svg><use href="#i-hourglass"></use></svg></span>
+        <span class="brand-text">
+          <strong>The Wraeclast Deathwatch</strong>
+          <small>HC SSF · Conquerors of Wraeclast</small>
+        </span>
+      </a>
+      <div class="header-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="theme-icon is-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="theme-icon is-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <span class="theme-toggle-label">Dusk</span>
+        </button>
+        <span class="league-day" id="league-day">League day —</span>
+        <span class="snapshot-chip" title="Static snapshot. The site updates when new data is pushed.">
+          <span class="snapshot-dot" aria-hidden="true"></span>
+          <span class="scried-word">Snapshot </span><time id="last-updated">—</time>
+        </span>
+      </div>
+    </div>
+  </header>
+  <section class="scorebar wrap" aria-label="Current standings">
+    <div class="scorebar-grid">
+      <article class="score-person" id="score-rival">
+        <div class="score-person-loading">Reading 4lfalfa…</div>
+      </article>
+      <div class="score-mid">
+        <span class="score-gap" id="score-gap">—</span>
+        <strong>VS</strong>
+      </div>
+      <article class="score-person" id="score-taste">
+        <div class="score-person-loading">Reading d3nd3…</div>
+      </article>
+    </div>
+    <div class="hero-stats" id="hero-stats" aria-label="League snapshot">
+      <div class="hero-stat"><span class="hero-stat-value" id="stat-deaths">—</span><span class="hero-stat-label">deaths this league</span></div>
+      <div class="hero-stat"><span class="hero-stat-value" id="stat-survivors">—</span><span class="hero-stat-label">alive</span></div>
+      <div class="hero-stat"><span class="hero-stat-value" id="stat-gap">—</span><span class="hero-stat-label">levels behind the leader</span></div>
+      <div class="hero-stat"><span class="hero-stat-value" id="stat-scouted">—</span><span class="hero-stat-label">characters tracked</span></div>
+    </div>
+    <p class="hero-footnote" id="hero-footnote">—</p>
+  </section>
+
+  <nav class="tabbar wrap" role="tablist" aria-label="Tracker sections">
+    <button type="button" class="tab-button is-active" data-tab="overview" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
+    <button type="button" class="tab-button" data-tab="builds" id="tab-builds" role="tab" aria-selected="false" aria-controls="panel-builds">Skills &amp; Build</button>
+    <button type="button" class="tab-button" data-tab="gear" id="tab-gear" role="tab" aria-selected="false" aria-controls="panel-gear">Gear</button>
+    <button type="button" class="tab-button" data-tab="race" id="tab-race" role="tab" aria-selected="false" aria-controls="panel-race">Race Graphs</button>
+    <button type="button" class="tab-button" data-tab="history" id="tab-history" role="tab" aria-selected="false" aria-controls="panel-history">Casualties</button>
+    <button type="button" class="tab-button" data-tab="ladder" id="tab-ladder" role="tab" aria-selected="false" aria-controls="panel-ladder">Ladder</button>
+    <button type="button" class="tab-button" data-tab="data" id="tab-data" role="tab" aria-selected="false" aria-controls="panel-data">Data</button>
+  </nav>
+
+  <main id="main" class="wrap tab-shell">
+    <section class="tab-panel is-active" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <section class="section" id="roster" aria-labelledby="roster-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Account rosters</p>
+          <h2 id="roster-title">Who's logged in</h2>
+        </div>
+        <p class="section-note" id="roster-note">The current character — the one each account last logged into on poe.ninja (the ★ row) — is the default everywhere on this page. Dead characters inferred from poe.ninja's non-HC league rows stay in the ledger.</p>
+      </div>
+      <div class="roster-grid" id="roster-grid">
+        <div class="panel loading-cell">Reading account rosters…</div>
+      </div>
+    </section>
+
+      <section class="section" id="tape" aria-labelledby="tape-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Current characters · snapshot comparison</p>
+          <h2 id="tape-title">Head to Head</h2>
+        </div>
+        <p class="section-note" id="tape-note-head">Both public poe.ninja profiles are live. Each column shows the account's current (last logged-in) character; dead characters are inferred from poe.ninja's non-HC SSF Conquerors league status.</p>
+      </div>
+      <div class="panel table-panel">
+        <table class="tape-table">
+          <caption class="sr-only">Current character comparison between 4lfalfa and d3nd3</caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col" class="col-rival" id="tape-rival-head">4lfalfa</th>
+              <th scope="col" class="col-you" id="tape-you-head">d3nd3</th>
+            </tr>
+          </thead>
+          <tbody id="tape-body">
+            <tr><td colspan="3" class="loading-cell">Loading comparison…</td></tr>
+          </tbody>
+        </table>
+        <p class="tape-footnote" id="tape-footnote"><b>*</b> Loading death ledger…</p>
+      </div>
+    </section>
+    </section>
+
+    <section class="tab-panel" id="panel-builds" data-panel="builds" role="tabpanel" aria-labelledby="tab-builds" hidden>
+      <section class="section" id="builds" aria-labelledby="builds-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Character sheets</p>
+          <h2 id="builds-title">Skills &amp; Build</h2>
+        </div>
+        <p class="section-note" id="builds-note">Current characters' public poe.ninja sheets and grouped gem setups for both accounts. The current (last logged-in) character is shown by default.</p>
+      </div>
+      <div class="panel skills-panel">
+        <div class="skills-panel-head">
+          <h3>Skill gems</h3>
+          <span class="mono-note">Grouped by active skill · poe.ninja model</span>
+        </div>
+        <div class="skill-groups" id="skill-groups"></div>
+      </div>
+      <div class="build-grid" id="build-grid">
+        <div class="panel loading-cell">Reading the character sheets…</div>
+      </div>
+    </section>
+    </section>
+
+    <section class="tab-panel" id="panel-gear" data-panel="gear" role="tabpanel" aria-labelledby="tab-gear" hidden>
+      <section class="section" id="gear" aria-labelledby="gear-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Equipment</p>
+          <h2 id="gear-title">Equipped Inventory</h2>
+        </div>
+        <p class="section-note" id="gear-note">Equipped items and flasks for both current characters, pulled from each public poe.ninja character model.</p>
+      </div>
+      <div class="gear-layout" id="gear-grid">
+        <div class="panel loading-cell">Loading inventory…</div>
+      </div>
+    </section>
+    </section>
+
+    <section class="tab-panel" id="panel-race" data-panel="race" role="tabpanel" aria-labelledby="tab-race" hidden>
+      <section class="section" id="race" aria-labelledby="race-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Progression &amp; pace</p>
+          <h2 id="race-title">Race Graphs</h2>
+        </div>
+        <p class="section-note">Pick any character from either account to plot its Pi-observed level changes against the other account's current character. Hover any point for details.</p>
+      </div>
+      <div class="race-picker panel">
+        <div class="race-picker-field">
+          <label for="race-character-select">Character on graph</label>
+          <div class="select-shell">
+            <select id="race-character-select" aria-describedby="race-picker-meta">
+              <option>Loading characters…</option>
+            </select>
+            <svg class="select-chevron" aria-hidden="true" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5l5-5"/></svg>
+          </div>
+        </div>
+        <p class="race-picker-meta" id="race-picker-meta">Loading character histories…</p>
+      </div>
+      <div class="race-summary" id="race-summary" aria-label="Race summary"></div>
+      <div class="panel chart-panel race-panel">
+        <div class="race-toolbar">
+          <div class="chart-legend" id="chart-legend"></div>
+          <div class="race-tracker-chip" id="race-tracker-chip"></div>
+        </div>
+        <div class="chart-scroll" id="chart-scroll">
+          <div class="chart-stage" id="chart-stage">
+            <svg id="race-chart" viewBox="0 0 1000 575" role="img" aria-labelledby="race-chart-title race-chart-desc">
+              <title id="race-chart-title">Level progression over league time</title>
+              <desc id="race-chart-desc">Level progression for the selected character, with the other account's current character as a reference, alongside d3nd3's league attempts.</desc>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+          </div>
+        </div>
+        <p class="chart-scroll-hint" aria-hidden="true">Swipe to pan the timeline →</p>
+        <div class="chart-foot race-foot">
+          <div class="chart-callout" id="chart-callout"></div>
+          <div class="race-highlights" id="race-highlights"></div>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <section class="tab-panel" id="panel-history" data-panel="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <section class="section" id="graveyard" aria-labelledby="graveyard-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The ledger of the fallen</p>
+          <h2 id="graveyard-title">Casualties &amp; Rivalry</h2>
+        </div>
+        <p class="section-note" id="graveyard-note">Dead characters on both accounts are inferred from poe.ninja league status: characters no longer in HC SSF sit in SSF Conquerors. Collecting more corpses is not the goal.</p>
+      </div>
+      <div class="casualty-verdict panel" id="casualty-verdict"></div>
+      <div class="casualty-showdown" id="grave-summary"></div>
+      <div class="casualty-subhead">
+        <div>
+          <p class="kicker">poe.ninja roster · dead characters</p>
+          <h3>d3nd3's dead characters</h3>
+        </div>
+        <p class="casualty-subnote" id="grave-list-note">Inferred from poe.ninja league status.</p>
+      </div>
+      <div class="grave-list" id="grave-list"></div>
+      <div class="panel rival-grave" id="rival-grave" aria-labelledby="rival-grave-title"></div>
+      <div class="panel still-standing" id="still-standing" aria-label="Still standing"></div>
+      <div class="panel grave-note-panel">
+        <svg class="grave-note-icon"><use href="#i-skull"></use></svg>
+        <div>
+          <h3>Account ledger</h3>
+          <p id="graveyard-alltime">d3nd3's dead characters and tracked roster inferred from poe.ninja.</p>
+        </div>
+      </div>
+    </section>
+      <section class="section" id="oracle" aria-labelledby="oracle-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Speculative</p>
+          <h2 id="oracle-title">Death Projection</h2>
+        </div>
+        <p class="section-note">Level- and area-based guesswork. Not a real prediction or betting pool.</p>
+      </div>
+      <div class="oracle-layout">
+        <div class="oracle-card">
+          <div class="oracle-top">
+            <span class="oracle-sigil"><svg><use href="#i-eye"></use></svg></span>
+            <div>
+              <p class="oracle-label">Projection for</p>
+              <h3 id="oracle-subject">Current character</h3>
+            </div>
+            <div class="oracle-toggle" role="group" aria-label="Choose a character to project">
+              <button type="button" data-oracle-target="taste" class="is-active">d3nd3</button>
+              <button type="button" data-oracle-target="drevakthar">4lfalfa</button>
+            </div>
+          </div>
+          <dl class="oracle-facts">
+            <div><dt>Projected death</dt><dd id="oracle-location">—</dd></div>
+            <div><dt>Cause</dt><dd id="oracle-cause">—</dd></div>
+            <div><dt>ETA</dt><dd id="oracle-eta">—</dd></div>
+            <div><dt>Confidence</dt><dd id="oracle-confidence">—</dd></div>
+          </dl>
+          <div class="confidence-track" aria-hidden="true"><span id="oracle-confidence-bar"></span></div>
+          <div class="oracle-actions">
+            <button type="button" class="btn btn-primary" id="oracle-reroll">
+              <svg><use href="#i-skull"></use></svg>
+              Reroll projection
+            </button>
+            <span class="oracle-fineprint">Entertainment only. No real betting.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <section class="tab-panel" id="panel-ladder" data-panel="ladder" role="tabpanel" aria-labelledby="tab-ladder" hidden>
+      <section class="section" id="ladder" aria-labelledby="ladder-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Ladder snapshot</p>
+          <h2 id="ladder-title">Ladder</h2>
+        </div>
+        <p class="section-note">Top 1,000 HC SSF characters at the latest snapshot.</p>
+      </div>
+      <div class="ladder-grid">
+        <div class="ladder-stat panel">
+          <span class="ladder-stat-label">Top of the ladder</span>
+          <strong class="ladder-stat-value" id="ladder-top">—</strong>
+          <span class="ladder-stat-sub" id="ladder-top-sub">—</span>
+        </div>
+        <div class="ladder-stat panel">
+          <span class="ladder-stat-label">Rank 1,000 cutoff</span>
+          <strong class="ladder-stat-value" id="ladder-cutoff">—</strong>
+          <span class="ladder-stat-sub" id="ladder-cutoff-sub">—</span>
+        </div>
+        <div class="ladder-stat panel">
+          <span class="ladder-stat-label">Median of the visible 1,000</span>
+          <strong class="ladder-stat-value" id="ladder-median">—</strong>
+          <span class="ladder-stat-sub" id="ladder-median-sub">—</span>
+        </div>
+        <div class="ladder-stat panel is-you">
+          <span class="ladder-stat-label">d3nd3's level</span>
+          <strong class="ladder-stat-value" id="ladder-you">—</strong>
+          <span class="ladder-stat-sub" id="ladder-you-sub">—</span>
+        </div>
+      </div>
+      <div class="panel ladder-panel">
+        <div class="ladder-panel-head">
+          <h3>Level distribution of the visible ladder</h3>
+          <span class="mono-note" id="ladder-generated">—</span>
+        </div>
+        <div class="histogram" id="histogram" role="img" aria-label="Histogram of levels in the top 1000"></div>
+        <p class="ladder-copy" id="ladder-copy">—</p>
+      </div>
+      <div class="panel class-panel">
+        <h3>Class distribution</h3>
+        <div class="class-bars" id="class-bars"></div>
+      </div>
+    </section>
+    </section>
+
+    <section class="tab-panel" id="panel-data" data-panel="data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <section class="section" id="live-tracker" aria-labelledby="tracker-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">24/7 on a Raspberry Pi 4</p>
+          <h2 id="tracker-title">Live Progress Tracker</h2>
+        </div>
+        <p class="section-note" id="tracker-note">A Raspberry Pi 4 polls both poe.ninja profiles every few minutes. It records only meaningful change events — level-ups, ascensions, current-character switches, roster arrivals and characters leaving HC SSF — with a compact roster snapshot.</p>
+      </div>
+      <div class="panel tracker-panel" id="tracker-panel">
+        <div class="loading-cell">Loading progress tracker…</div>
+      </div>
+    </section>
+      <section class="section" id="join" aria-labelledby="join-title">
+      <div class="join-card">
+        <div class="join-copy">
+          <p class="kicker">Data &amp; connect</p>
+          <h2 id="join-title">Data sources &amp; connection</h2>
+          <p>Both accounts come entirely from poe.ninja now. Each profile supplies the account's current (last logged-in) character, roster, class, stats, skill groups, equipped items, flasks, and Path of Building export. The Pi tracker samples those same public profiles over time so Race Graphs can show observed level changes.</p>
+          <ol class="join-steps">
+            <li><strong>4lfalfa · <span id="join-rival-account">4lfalfa#4706</span>:</strong> public poe.ninja profile <code>4lfalfa-4706</code>. Current character: <span id="join-rival-char">—</span>.</li>
+            <li><strong>d3nd3 · <span id="join-taste-account">d3nd3#3053</span>:</strong> public poe.ninja profile <code>d3nd3-3053</code>. Current character: <span id="join-taste-char">—</span>.</li>
+            <li><strong>Default:</strong> each side shows poe.ninja's <code>isCurrent</code> (★) character — the one last logged into — ahead of higher-level bench characters. The tracker refreshes every 30 minutes.</li>
+          </ol>
+          <p class="join-fine">Read-only OAuth, 90 days, revocable. No password is shared.</p>
+        </div>
+        <div class="join-aside">
+          <div class="scry-lines" aria-hidden="true"></div>
+          <p class="join-aside-label">Sources</p>
+          <ul class="connected-list">
+            <li><span class="dot dot-alive"></span> <span id="join-rival-source">4lfalfa#4706</span> <small>poe.ninja · live</small></li>
+            <li><span class="dot dot-alive"></span> <span id="join-taste-source">d3nd3#3053</span> <small>poe.ninja · live</small></li>
+          </ul>
+          <div class="join-actions">
+            <a class="btn btn-primary" href="https://poe.ninja/poe2" target="_blank" rel="noopener noreferrer">
+              <svg><use href="#i-link"></use></svg>
+              Open poe.ninja
+            </a>
+            <a class="btn btn-ghost" href="#builds">Open skills &amp; build</a>
+          </div>
+          <p class="join-tiny">Current characters are chosen by poe.ninja's ★ / <code>isCurrent</code> flag, not by highest level. Both gear panels and gem groups now fill from their public character models.</p>
+        </div>
+      </div>
+    </section>
+      <section class="section methodology" aria-labelledby="method-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Methodology</p>
+          <h2 id="method-title">Data sources</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="panel method-card">
+          <h3>d3nd3 · d3nd3#3053</h3>
+          <p>Public poe.ninja profile <code>d3nd3-3053</code>. The sheet and character model supply the current (last logged-in) character (<code>isCurrent</code> ★, not highest level), roster, class, stats, skill groups, equipped items, flasks, and Path of Building code. Dead characters are inferred from characters sitting outside HC SSF in SSF Conquerors; poe.ninja does not expose level-up history, timestamps, areas, or causes.</p>
+        </div>
+        <div class="panel method-card">
+          <h3>4lfalfa · 4lfalfa#4706</h3>
+          <p>Public poe.ninja profile <code>4lfalfa-4706</code>. The sheet and character model supply the current character (<code>isCurrent</code> ★, not highest level), roster, classes, stats, skill groups, equipped items, flasks, and Path of Building code. HC league status is checked on every sync: characters in SSF Conquerors are no longer in HC SSF and are counted as dead, since hardcore characters move to the parent SSF league on death. If poe.ninja leaves a stale HC row beside the same character's newer SSF row, the SSF row supersedes it so the character is counted once. Level-up history is not exposed.</p>
+        </div>
+        <div class="panel method-card">
+          <h3>The ladder</h3>
+          <p>Snapshot of the public PoE2 HC SSF ladder (top 1,000). The cutoff is the last visible rank, not the end of the ladder.</p>
+        </div>
+        <div class="panel method-card">
+          <h3>Privacy</h3>
+          <p>No analytics, cookies, accounts, or server. Everything is a static JSON file and client-side JavaScript.</p>
+        </div>
+      </div>
+    </section>
+    </section>
+  </main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark"><svg><use href="#i-skull"></use></svg></span>
+        <div>
+          <strong>The Wraeclast Deathwatch</strong>
+          <p>HC SSF Conquerors of Wraeclast tracker · current characters &amp; death ledger.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>Rolling snapshot — not a live game feed. Auto-sync every 30 minutes while the tracker PC is on. Last snapshot <time id="footer-updated">—</time>.</p>
+        <p>Fan project. Not affiliated with Grinding Gear Games. <a href="https://github.com/d3nd3/poe-hc-track" target="_blank" rel="noopener noreferrer">Source on GitHub</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This tracker needs JavaScript. The raw data is in <code>data/snapshot.json</code>.</div>
+  </noscript>
+
+  <script src="assets/js/app.js?v=20261222-1" defer></script>
+</body>
+</html>
