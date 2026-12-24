@@ -500,7 +500,7 @@
           : "Last seen: the mists";
 
     const statusTitle = p.id === "drevakthar"
-      ? "Still in HC SSF. A dead hardcore character would move to SSF Conquerors."
+      ? "Alive in HC SSF. Dead HC characters move to SSF Conquerors or are flagged deletable by poe.ninja."
       : "Status inferred from the public poe.ninja profile.";
 
     const stats = [
@@ -619,7 +619,7 @@
     grid.innerHTML = rosterPanelMarkup(rival, "4lfalfa") + rosterPanelMarkup(taste, "d3nd3");
     const note = $("#roster-note");
     if (note) {
-      note.textContent = "Current = the character each account last logged into on poe.ninja (the ★ row). It is the default everywhere on this page; dead characters stay in the ledger.";
+      note.textContent = "Current = the character each account last logged into on poe.ninja (the ★ row). It is the default everywhere on this page; deceased and deleted characters stay in the ledger, never the active roster.";
     }
   }
 
@@ -628,7 +628,7 @@
     const alive = chars.filter((c) => c.status === "alive").length;
     const dead = chars.filter((c) => c.status !== "alive").length;
     const account = p.account || p.owner || role;
-    const deathLabel = "dead characters";
+    const deathLabel = "dead / deleted";
     const cards = chars.length
       ? chars.map(rosterCardMarkup).join("")
       : `<div class="skill-side-empty"><p>No roster indexed yet.</p></div>`;
@@ -669,9 +669,13 @@
       badge = `<span class="roster-badge is-alive">HC SSF · alive</span>`;
     }
     const meta = isDead
-      ? (c.diedAt
-          ? `Died in ${esc(c.area)}`
-          : "Outside HC SSF · SSF Conquerors")
+      ? (c.removed
+          ? "Removed from poe.ninja roster · deceased"
+          : c.deletable
+            ? "Deceased · poe.ninja marks this character deletable"
+            : c.diedAt
+              ? `Died in ${esc(c.area)}`
+              : "Outside HC SSF · SSF Conquerors")
       : isCurrent
         ? "Last logged-in · shown across the site"
         : "Indexed in HC SSF · not current";
@@ -752,7 +756,7 @@
 
     const footnote = $("#tape-footnote");
     if (footnote) {
-      footnote.innerHTML = `<b>*</b> ${esc(rival.account || "4lfalfa#4706")} has ${rival.deaths ?? "—"} dead characters across ${rival.attempts ?? "—"} tracked poe.ninja characters; ${esc(taste.account || "d3nd3#3053")} has ${graveyard.leagueDeaths ?? 0} dead across ${graveyard.leagueAttempts ?? 0}. Dead characters are inferred from poe.ninja's non-HC SSF Conquerors league rows.`;
+      footnote.innerHTML = `<b>*</b> ${esc(rival.account || "4lfalfa#4706")} has ${rival.deaths ?? "—"} dead characters across ${rival.attempts ?? "—"} tracked poe.ninja characters; ${esc(taste.account || "d3nd3#3053")} has ${graveyard.leagueDeaths ?? 0} dead or deleted across ${graveyard.leagueAttempts ?? 0}. Dead or deleted characters are inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.`;
     }
 
     const note = $("#tape-note");
@@ -1331,7 +1335,9 @@
           className: c.class || "Class not fetched",
           level: c.level,
           current: Boolean(c.current),
-          status: c.status || (c.hc ? "alive" : "dead"),
+          status: c.status || (c.hc && !c.deletable && !c.removed ? "alive" : "dead"),
+          deletable: Boolean(c.deletable),
+          removed: Boolean(c.removed),
           points,
           lastPoint: points[points.length - 1],
           league: c.league || null,
@@ -1342,11 +1348,17 @@
     return catalog;
   }
 
+  function raceDeadDetail(c) {
+    if (c.removed) return "deceased · removed";
+    if (c.deletable) return "deceased · deletable";
+    return "dead · SSF Conquerors";
+  }
+
   function raceOptionLabel(c) {
     const suffix = c.current
       ? "current"
       : c.status === "dead"
-        ? "dead · SSF Conquerors"
+        ? raceDeadDetail(c)
         : "HC SSF";
     return `${c.current ? "★ " : ""}${c.name} · L${c.level ?? "?"} ${c.className || "Unknown"} · ${suffix}`;
   }
@@ -1365,7 +1377,7 @@
       const dead = items.filter((c) => c.status === "dead");
       if (current.length) groups.push({ label: `${label} · current character`, items: current });
       if (alive.length) groups.push({ label: `${label} · HC SSF roster`, items: alive });
-      if (dead.length) groups.push({ label: `${label} · dead in SSF`, items: dead });
+      if (dead.length) groups.push({ label: `${label} · deceased`, items: dead });
     });
 
     const signature = groups.map((g) => `${g.label}:${g.items.map((c) => `${c.key}=${raceOptionLabel(c)}`).join("|")}`).join(";");
@@ -1382,7 +1394,7 @@
       const statusBit = selected.current
         ? "current poe.ninja character"
         : selected.status === "dead"
-          ? "dead · SSF Conquerors"
+          ? raceDeadDetail(selected)
           : "alive in HC SSF";
       meta.textContent = `${selected.name} · ${statusBit} · ${selected.points.length} Pi observation${selected.points.length === 1 ? "" : "s"} — poe.ninja does not expose level-up history`;
     }
@@ -1418,7 +1430,7 @@
       <article class="race-stat is-you${selected.accountKey === "rival" ? " is-rival-selected" : ""}">
         <span class="race-stat-label">Selected character</span>
         <strong>L${currentLevel ?? "?"}</strong>
-        <small>${esc(selected.name)} · ${esc(selected.className || "Unknown")} · ${esc(selected.current ? "current" : selected.status === "dead" ? "dead" : "HC SSF roster")}</small>
+        <small>${esc(selected.name)} · ${esc(selected.className || "Unknown")} · ${esc(selected.current ? "current" : selected.status === "dead" ? "deceased" : "HC SSF roster")}</small>
       </article>
       <article class="race-stat is-lead">
         <span class="race-stat-label">${esc(leadTitle)}</span>
@@ -1678,7 +1690,7 @@
         }));
       }
       const labelY = clampLabel(primaryLabelY);
-      const sub = `${selected.name}${selected.status === "dead" ? " · dead" : selected.current ? "" : " · HC SSF roster"}`;
+      const sub = `${selected.name}${selected.status === "dead" ? " · deceased" : selected.current ? "" : " · HC SSF roster"}`;
       plot.append(el("line", { x1: nowX + 4, y1: yPrimary, x2: nowX + 11, y2: labelY, class: `right-leader ${primaryClass}` }));
       plot.append(el("text", { x: nowX + 16, y: labelY + 1, class: `right-label ${primaryClass}` }, `${selected.accountLabel} · L${currentLevel}`));
       plot.append(el("text", { x: nowX + 16, y: labelY + 11, class: "right-sub" }, sub));
@@ -1747,7 +1759,7 @@
       const tiles = [
         ["First observation", firstP ? `${fmtUTC(firstP.iso)} UTC` : "—", "24/7 Pi tracker"],
         ["Latest observation", lastP ? `${fmtUTC(lastP.iso)} UTC` : "—", points.length > 1 ? `${points.length} observations recorded` : "waiting for a change"],
-        ["Tracked status", selected.current ? "Current character" : selected.status === "dead" ? "Dead · SSF Conquerors" : "HC SSF roster", leagueBit],
+        ["Tracked status", selected.current ? "Current character" : selected.status === "dead" ? "Deceased" : "HC SSF roster", leagueBit],
         [`Level vs ${otherLabel} current`, diff != null ? `${diff >= 0 ? "+" : ""}${diff}` : "—", `L${currentLevel ?? "?"} vs ${other.name} L${other.level ?? "?"}`]
       ];
       highlights.innerHTML = tiles.map(([label, value, sub]) => `
@@ -1811,7 +1823,7 @@
     const verdict = $("#casualty-verdict");
     if (verdict) {
       const rivalBetterSurvival = rivalSurvival > meSurvival;
-      const banter = `4lfalfa#4706 has ${rivalDeaths} dead character${rivalDeaths === 1 ? "" : "s"} and a ${fmtPct(rivalSurvival)} survival rate across ${rivalTracked} tracked characters; d3nd3#3053 has ${meDeaths} dead character${meDeaths === 1 ? "" : "s"} across ${meAttempts} tracked characters (${fmtPct(meSurvival)} survival). ${rivalBetterSurvival ? "4lfalfa is winning the staying-alive contest" : "d3nd3 is winning the staying-alive contest"} — but ${leadLine}.`;
+      const banter = `4lfalfa#4706 has ${rivalDeaths} dead or deleted character${rivalDeaths === 1 ? "" : "s"} and a ${fmtPct(rivalSurvival)} survival rate across ${rivalTracked} tracked characters; d3nd3#3053 has ${meDeaths} dead or deleted character${meDeaths === 1 ? "" : "s"} across ${meAttempts} tracked characters (${fmtPct(meSurvival)} survival). ${rivalBetterSurvival ? "4lfalfa is winning the staying-alive contest" : "d3nd3 is winning the staying-alive contest"} — but ${leadLine}.`;
       verdict.innerHTML = `
         <span class="verdict-icon"><svg><use href="#i-skull"></use></svg></span>
         <div>
@@ -1837,20 +1849,20 @@
             <span class="score-role">${esc(opts.account)}</span>
             <span class="current-pill">★ ${esc(opts.name)} · L${opts.level ?? "?"}</span>
           </div>
-          <h3><span class="casualty-big ${opts.bigCls}">${opts.deaths}</span> dead characters</h3>
+          <h3><span class="casualty-big ${opts.bigCls}">${opts.deaths}</span> dead or deleted</h3>
           <p class="casualty-player-sub">${esc(opts.className || "Unknown")} is ${opts.owner}'s current poe.ninja character${opts.seen ? ` · profile updated ${fmtAgo(opts.seen)}` : ""}</p>
           <div class="casualty-stats">
             <div><strong>${opts.tracked}</strong><span>characters tracked</span></div>
             <div><strong>${fmtPct(opts.survival)}</strong><span>survival</span></div>
-            <div><strong>${opts.deaths}</strong><span>no longer in HC SSF</span></div>
+            <div><strong>${opts.deaths}</strong><span>dead or deleted</span></div>
             <div><strong>L${opts.level ?? "?"}</strong><span>current level</span></div>
           </div>
           ${meter(opts.survival, `${fmtPct(opts.survival)} survival · ${opts.alive} still in HC SSF`)}
           <p class="casualty-quip">${opts.quip}</p>
         </article>`;
       const tasteQuip = lastDead
-        ? `Latest dead character: <b>${esc(lastDead.name)}</b> (L${lastDead.level} ${esc(lastDead.class || "Unknown")}).`
-        : "No dead characters inferred from poe.ninja — suspiciously tidy.";
+        ? `Latest dead or deleted character: <b>${esc(lastDead.name)}</b> (L${lastDead.level} ${esc(lastDead.class || "Unknown")}).`
+        : "No dead or deleted characters inferred from poe.ninja.";
       summary.innerHTML =
         playerCard({
           cls: "is-you",
@@ -1880,7 +1892,7 @@
           tracked: rivalTracked,
           alive: rivalAlive,
           survival: rivalSurvival,
-          quip: "Dead characters sit in <b>SSF Conquerors</b>, where hardcore characters move only when they die. Timestamps and causes are not exposed by poe.ninja."
+          quip: "Dead characters either sit in <b>SSF Conquerors</b>, are flagged <b>deletable</b> by poe.ninja, or drop off the roster after deletion. Timestamps and causes are not exposed by poe.ninja."
         });
     }
 
@@ -1891,8 +1903,8 @@
       if (!dead.length) {
         list.innerHTML = `
           <div class="skill-side-empty grave-empty">
-            <p>No dead characters inferred from poe.ninja for d3nd3 right now.</p>
-            <p>poe.ninja only exposes current rosters and non-HC league rows; deleted characters and unindexed deaths won’t appear here.</p>
+            <p>No dead or deleted characters inferred from poe.ninja for d3nd3 right now.</p>
+            <p>poe.ninja exposes deaths through non-HC league rows, its deletable flag on dead HC characters, and removal from the profile roster.</p>
           </div>`;
       } else {
         list.innerHTML = dead.map((g) => {
@@ -1914,8 +1926,8 @@
       const note = $("#grave-list-note");
       if (note) {
         note.textContent = dead.length
-          ? `${dead.length} dead character${dead.length === 1 ? "" : "s"} inferred from poe.ninja · details not exposed`
-          : "No dead characters inferred from poe.ninja right now";
+          ? `${dead.length} dead or deleted character${dead.length === 1 ? "" : "s"} inferred from poe.ninja · details not exposed`
+          : "No dead or deleted characters inferred from poe.ninja right now";
       }
     }
 
@@ -1926,9 +1938,11 @@
     const rivalEl = $("#rival-grave");
     if (rivalEl) {
       const characters = rival.characters || [];
-      const hc = characters.filter((c) => c.hc);
-      const ssf = characters.filter((c) => !c.hc);
-      const dead = ssf.slice().sort((a, b) => (b.level || 0) - (a.level || 0));
+      const hc = characters.filter((c) => c.status === "alive");
+      const dead = characters
+        .filter((c) => c.status !== "alive")
+        .slice()
+        .sort((a, b) => (b.level || 0) - (a.level || 0));
       const label = (c) => `<b>${esc(c.name)}</b>${c.current ? " ★" : ""} (L${c.level ?? "?"}${c.class ? ` ${esc(c.class)}` : ""})`;
       const hcLine = hc.length
         ? `${hc.map(label).join(", ")} are still in HC SSF; ★ ${esc(rival.name)} (${esc(rival.class || "current")}) is the current (last logged-in) character.`
@@ -1938,6 +1952,21 @@
         : "";
       const deadCards = dead.map((c) => {
         const accent = classAccent({ class: c.class });
+        const leagueFact = c.removed
+          ? "Removed from roster"
+          : c.deletable
+            ? "HC SSF · deletable"
+            : "SSF Conquerors";
+        const areaLine = c.removed
+          ? "Removed from the poe.ninja roster after deletion."
+          : c.deletable
+            ? "Still listed in <b>HC SSF</b>, but poe.ninja flags the character as dead/deletable."
+            : "No longer in HC SSF — now sitting in <b>SSF Conquerors</b>.";
+        const causeLine = c.removed
+          ? "Deletion inferred from the character leaving the roster; hardcore characters only leave via death or deletion."
+          : c.deletable
+            ? "Death inferred from poe.ninja's deletable flag on this HC SSF character."
+            : "Death inferred by league status: hardcore characters move to SSF Conquerors only when they die.";
         return `
           <article class="grave-card rival-card" style="--class-accent:${accent}">
             <div class="grave-top">
@@ -1947,9 +1976,9 @@
             </div>
             <h3 class="grave-name">${esc(c.name)}</h3>
             <p class="grave-meta">${esc(c.class || "Class not fetched")} · Level ${c.level ?? "?"}</p>
-            <div class="grave-rival-fact"><span>League</span><strong>SSF Conquerors</strong></div>
-            <p class="grave-area">No longer in HC SSF — now sitting in <b>SSF Conquerors</b>.</p>
-            <p class="grave-cause">Death inferred by league status: hardcore characters move to SSF Conquerors only when they die.</p>
+            <div class="grave-rival-fact"><span>League</span><strong>${esc(leagueFact)}</strong></div>
+            <p class="grave-area">${areaLine}</p>
+            <p class="grave-cause">${esc(causeLine)}</p>
           </article>`;
       }).join("");
 
@@ -1958,7 +1987,7 @@
           <span class="grave-icon"><svg><use href="#i-skull"></use></svg></span>
           <div>
             <p class="kicker">4lfalfa's fallen ledger</p>
-            <h3 id="rival-grave-title">${esc(rival.account || "4lfalfa#4706")} · dead characters</h3>
+            <h3 id="rival-grave-title">${esc(rival.account || "4lfalfa#4706")} · dead / deleted characters</h3>
           </div>
           ${profileLink}
         </div>
@@ -1966,15 +1995,15 @@
           <div class="rival-grave-summary">
             <div class="rival-grave-grid">
               <div><strong>${rivalTracked}</strong><span>characters tracked</span></div>
-              <div><strong>${rivalDeaths}</strong><span>dead characters</span></div>
+              <div><strong>${rivalDeaths}</strong><span>dead / deleted</span></div>
               <div><strong>${fmtPct(rivalSurvival)}</strong><span>survival rate</span></div>
               <div><strong>L${rival.level ?? "?"}</strong><span>current level</span></div>
             </div>
             <p class="rival-grave-note">${hcLine}</p>
-            <p class="rival-grave-fine">League-cycle view only. 4lfalfa's characters outside HC SSF are dead: hardcore characters migrate to SSF Conquerors on death. The all-time character count before this league is not exposed by poe.ninja.</p>
+            <p class="rival-grave-fine">League-cycle view only. Dead characters are inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster. The all-time character count before this league is not exposed by poe.ninja.</p>
           </div>
           <div class="rival-dead-grid">
-            ${deadCards || `<div class="skill-side-empty"><p>No dead characters — suspiciously tidy.</p></div>`}
+            ${deadCards || `<div class="skill-side-empty"><p>No dead or deleted characters on this account.</p></div>`}
           </div>
         </div>`;
     }
@@ -2006,8 +2035,8 @@
       standingEl.innerHTML = `
         <div class="standing-title">
           <span class="grave-icon"><svg><use href="#i-eye"></use></svg></span>
-          <div><p class="kicker">Still breathing</p><h3>Still standing</h3></div>
-          <p class="standing-note">The current character (poe.ninja <code>isCurrent</code> ★) on each account is highlighted in gold; everyone else is on the HC SSF roster.</p>
+          <div><p class="kicker">Alive roster</p><h3>Still standing</h3></div>
+          <p class="standing-note">The current character (poe.ninja <code>isCurrent</code> ★) on each account is highlighted in gold; everyone else is an alive HC SSF character. Deceased and deleted characters are excluded.</p>
         </div>
         <div class="standing-grid">${standingSide(rival, "4lfalfa")}${standingSide(taste, "d3nd3")}</div>`;
     }
