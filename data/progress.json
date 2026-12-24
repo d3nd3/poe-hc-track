@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T09:45:02Z",
+  "generatedAt": "2026-12-24T16:42:41Z",
   "tracker": {
     "version": 1,
     "startedAt": "2026-12-20T11:34:14Z",
-    "lastCheckedAt": "2026-12-24T09:45:02Z",
-    "lastChangeAt": "2026-12-24T09:45:02Z",
-    "lastEventAt": "2026-12-24T09:45:02Z",
-    "pollCount": 1134,
+    "lastCheckedAt": "2026-12-24T16:42:41Z",
+    "lastChangeAt": "2026-12-24T16:42:41Z",
+    "lastEventAt": "2026-12-24T16:42:41Z",
+    "pollCount": 1218,
     "pollIntervalMinutes": 5,
     "accounts": {
       "rival": "4lfalfa-4706",
       "taste": "d3nd3-3053"
     },
-    "eventCount": 21,
-    "snapshotCount": 17
+    "eventCount": 23,
+    "snapshotCount": 18
   },
   "current": {
     "rival": {
@@ -26,7 +26,8 @@
       "hc": true,
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
-      "updated": "2026-12-24T09:41:05.948869Z"
+      "updated": "2026-12-24T09:41:05.948869Z",
+      "deletable": false
     },
     "taste": {
       "key": "conquerorsofwraeclasthcssf:silly_quest_explosion",
@@ -37,7 +38,8 @@
       "hc": true,
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
-      "updated": "2026-12-24T05:12:15.985686Z"
+      "updated": "2026-12-24T05:12:15.985686Z",
+      "deletable": false
     }
   },
   "accounts": {
@@ -53,6 +55,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-18T17:36:35.809214Z",
         "eligibility": "listed",
+        "deletable": false,
         "skills": [
           "Hollow Focus",
           "Devour",
@@ -72,6 +75,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-24T09:41:05.948869Z",
         "eligibility": "listed",
+        "deletable": false,
         "skills": [
           "Rend",
           "Hollow Focus",
@@ -93,6 +97,7 @@
         "leagueSlug": "conquerorsofwraeclastssf",
         "updated": null,
         "eligibility": "belowCutoff",
+        "deletable": false,
         "skills": []
       },
       {
@@ -106,6 +111,7 @@
         "leagueSlug": "conquerorsofwraeclastssf",
         "updated": null,
         "eligibility": "belowCutoff",
+        "deletable": false,
         "skills": []
       },
       {
@@ -119,6 +125,7 @@
         "leagueSlug": "conquerorsofwraeclastssf",
         "updated": "2026-12-16T08:57:48.432038Z",
         "eligibility": "belowCutoff",
+        "deletable": false,
         "skills": [
           "Raise Shield",
           "Rolling Slam",
@@ -138,6 +145,7 @@
         "leagueSlug": "conquerorsofwraeclastssf",
         "updated": null,
         "eligibility": "belowCutoff",
+        "deletable": false,
         "skills": []
       }
     ],
@@ -153,6 +161,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-23T12:20:55.708665Z",
         "eligibility": "listed",
+        "deletable": true,
         "skills": [
           "Arc",
           "Frost Bomb",
@@ -171,6 +180,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-21T18:04:06.389823Z",
         "eligibility": "listed",
+        "deletable": true,
         "skills": [
           "Arc",
           "Orb of Storms",
@@ -188,6 +198,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-20T10:47:01.81198Z",
         "eligibility": "listed",
+        "deletable": false,
         "skills": [
           "Forge Hammer",
           "Boneshatter",
@@ -207,6 +218,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-24T05:12:15.985686Z",
         "eligibility": "listed",
+        "deletable": false,
         "skills": [
           "Arc",
           "Frost Bomb",
@@ -227,7 +239,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 4,
       "lastLevel": 4,
       "lastClass": "Monk",
@@ -244,7 +256,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -261,7 +273,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 31,
       "lastLevel": 31,
       "lastClass": "Warbringer",
@@ -278,7 +290,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 33,
       "lastLevel": 33,
       "lastClass": "Martial Artist",
@@ -295,7 +307,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -312,7 +324,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 27,
       "lastLevel": 46,
       "lastClass": "Martial Artist",
@@ -329,11 +341,11 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 34,
       "lastLevel": 44,
       "lastClass": "Disciple of Varashta",
-      "status": "alive",
+      "status": "dead",
       "currentSeen": true,
       "updated": "2026-12-21T18:04:06.389823Z"
     },
@@ -346,7 +358,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 42,
       "lastLevel": 42,
       "lastClass": "Titan",
@@ -363,11 +375,11 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-22T02:55:01Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 17,
       "lastLevel": 47,
       "lastClass": "Disciple of Varashta",
-      "status": "alive",
+      "status": "dead",
       "currentSeen": true,
       "updated": "2026-12-23T12:20:55.708665Z"
     },
@@ -380,7 +392,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-23T17:40:01Z",
-      "lastSeen": "2026-12-24T09:45:02Z",
+      "lastSeen": "2026-12-24T16:42:41Z",
       "firstLevel": 1,
       "lastLevel": 31,
       "lastClass": "Sorceress",
@@ -662,6 +674,32 @@
       "class": "Martial Artist",
       "summary": "Vaelthakir reached level 46 (Martial Artist)",
       "snapshotId": 17
+    },
+    {
+      "id": 22,
+      "at": "2026-12-24T16:42:41Z",
+      "account": "taste",
+      "type": "character_died",
+      "character": "earthfireice",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 47,
+      "previousLevel": 47,
+      "class": "Disciple of Varashta",
+      "summary": "earthfireice died in HC SSF (Lv 47 Disciple of Varashta) — poe.ninja marks the character deletable",
+      "snapshotId": 18
+    },
+    {
+      "id": 23,
+      "at": "2026-12-24T16:42:41Z",
+      "account": "taste",
+      "type": "character_died",
+      "character": "from_the_grave_lulxd",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 44,
+      "previousLevel": 44,
+      "class": "Disciple of Varashta",
+      "summary": "from_the_grave_lulxd died in HC SSF (Lv 44 Disciple of Varashta) — poe.ninja marks the character deletable",
+      "snapshotId": 18
     }
   ],
   "snapshots": [
@@ -1651,6 +1689,70 @@
           "leagueSlug": "conquerorsofwraeclastssf",
           "hc": false,
           "current": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "at": "2026-12-24T16:42:41Z",
+      "account": "taste",
+      "trigger": "character_died",
+      "current": {
+        "key": "conquerorsofwraeclasthcssf:silly_quest_explosion",
+        "name": "silly_quest_explosion",
+        "level": 31,
+        "class": "Sorceress",
+        "current": true,
+        "hc": true,
+        "league": "HC SSF Conquerors of Wraeclast",
+        "leagueSlug": "conquerorsofwraeclasthcssf",
+        "updated": "2026-12-24T05:12:15.985686Z",
+        "deletable": false
+      },
+      "characters": [
+        {
+          "name": "earthfireice",
+          "level": 47,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "im_hc_haha_no_die",
+          "level": 42,
+          "class": "Titan",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": false,
+          "status": "alive"
+        },
+        {
+          "name": "silly_quest_explosion",
+          "level": 31,
+          "class": "Sorceress",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": true,
+          "deletable": false,
+          "status": "alive"
         }
       ]
     }
