@@ -70,7 +70,10 @@ The live site is deployed from this repository by
 
 Pages is configured with **Settings → Pages → Build and deployment → Source:
 GitHub Actions**. Every push to `main` (or a manual workflow run) republishes the
-site. No build step; the artifact is the repository root.
+site. The workflow stages only the static site files (`index.html`,
+`.nojekyll`, `assets/`, and `data/`) into `_site/`, so `node_modules/`,
+scripts, and other repo files are not uploaded. It only runs when those site
+files change.
 
 If you fork this, enable Pages for your fork and point the badge/live links at
 your own repository.
