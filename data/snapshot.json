@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-25T17:30:02Z",
+    "generatedAt": "2026-12-25T19:30:01Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -873,26 +873,22 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-25T17:00:32Z",
+    "generatedAt": "2026-12-25T19:30:33Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
-    "cutoffLevel": 89,
+    "cutoffLevel": 90,
     "medianLevel": 93,
     "meanLevel": 92.9,
     "bins": [
       {
-        "level": 85,
-        "count": 13
-      },
-      {
         "level": 90,
-        "count": 735
+        "count": 743
       },
       {
         "level": 95,
-        "count": 247
+        "count": 252
       },
       {
         "level": 100,
@@ -902,35 +898,35 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 292
+        "count": 290
       },
       {
         "class": "Duelist",
-        "count": 179
+        "count": 177
       },
       {
         "class": "Witch",
-        "count": 149
+        "count": 150
       },
       {
         "class": "Sorceress",
-        "count": 120
+        "count": 119
       },
       {
         "class": "Monk",
-        "count": 99
+        "count": 101
       },
       {
         "class": "Shadow",
-        "count": 55
+        "count": 56
       },
       {
         "class": "Mercenary",
-        "count": 36
+        "count": 38
       },
       {
         "class": "Huntress",
-        "count": 34
+        "count": 33
       },
       {
         "class": "Ranger",
@@ -938,11 +934,11 @@
       },
       {
         "class": "Druid",
-        "count": 16
+        "count": 17
       },
       {
         "class": "Witchb",
-        "count": 2
+        "count": 1
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
