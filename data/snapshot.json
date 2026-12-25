@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-25T17:00:01Z",
+    "generatedAt": "2026-12-25T17:30:02Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -139,7 +139,7 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 51 Martial Artist. 9 levels ahead.",
+      "quip": "Level 51 Martial Artist. 21 levels ahead.",
       "notes": "Current character (poe.ninja last logged in): Level 51 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 alive in HC SSF (Vaelthakir (51), Drevazhen (33)); 4 dead or deleted (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
       "sheet": {
         "attributes": "57 / 64 / 36",
@@ -679,29 +679,29 @@
     },
     {
       "id": "taste",
-      "name": "im_hc_haha_no_die",
+      "name": "surprise_me_i_dare_thee",
       "owner": "d3nd3",
       "status": "alive",
-      "class": "Titan",
+      "class": "Disciple of Varashta",
       "ascendancy": null,
-      "level": 42,
-      "lastSeen": "2026-12-24T16:59:49.303836Z",
+      "level": 30,
+      "lastSeen": "2026-12-25T17:06:35.805447Z",
       "deaths": 3,
-      "attempts": 4,
+      "attempts": 5,
       "build": [
-        "Titan",
+        "Disciple of Varashta",
         "HC SSF",
-        "Level 42",
-        "Forge Hammer"
+        "Level 30",
+        "Arc"
       ],
-      "portrait": "assets/img/warrior.webp",
+      "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
-      "danger": 60,
-      "quip": "Level 42 Titan. 9 levels behind.",
-      "notes": "Current character (poe.ninja last logged in): Level 42 Titan. Roster of 4 poe.ninja-indexed characters: 1 alive in HC SSF (im_hc_haha_no_die (42)); 3 dead or deleted (silly_quest_explosion (32), earthfireice (47), from_the_grave_lulxd (44)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
+      "danger": 53,
+      "quip": "Level 30 Disciple of Varashta. 21 levels behind.",
+      "notes": "Current character (poe.ninja last logged in): Level 30 Disciple of Varashta. Roster of 5 poe.ninja-indexed characters: 2 alive in HC SSF (surprise_me_i_dare_thee (30), im_hc_haha_no_die (42)); 3 dead or deleted (silly_quest_explosion (32), earthfireice (47), from_the_grave_lulxd (44)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
       "current": true,
       "account": "d3nd3#3053",
-      "profileUpdatedAt": "2026-12-24T16:59:49.303836Z",
+      "profileUpdatedAt": "2026-12-25T17:06:35.805447Z",
       "sheet": null,
       "sheetFetchedAt": null,
       "gear": null,
@@ -709,11 +709,31 @@
       "skillGroups": null,
       "characters": [
         {
+          "name": "surprise_me_i_dare_thee",
+          "level": 30,
+          "class": "Disciple of Varashta",
+          "hc": true,
+          "current": true,
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "updated": "2026-12-25T17:06:35.805447Z",
+          "eligibility": "listed",
+          "status": "alive",
+          "confirmed": false,
+          "skills": [
+            "Arc",
+            "Orb of Storms",
+            "Frost Bomb",
+            "Flame Wall",
+            "Ruzhan's Brand"
+          ]
+        },
+        {
           "name": "im_hc_haha_no_die",
           "level": 42,
           "class": "Titan",
           "hc": true,
-          "current": true,
+          "current": false,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-24T16:59:49.303836Z",
@@ -790,18 +810,18 @@
           ]
         }
       ],
-      "survivalRate": 0.25
+      "survivalRate": 0.4
     }
   ],
   "graveyard": {
     "account": "d3nd3#3053",
-    "leagueAttempts": 4,
+    "leagueAttempts": 5,
     "leagueDeaths": 3,
-    "survivalRate": 0.25,
+    "survivalRate": 0.4,
     "averageLifeMinutes": null,
     "longestLifeMinutes": null,
     "furthestLevel": 47,
-    "allTimeNote": "3 dead or deleted character(s) across 4 tracked poe.ninja character(s) on this account, inferred from non-HC league rows, poe.ninja's deletable flag, or removal from the roster; timestamps, areas and causes of death are not exposed by poe.ninja.",
+    "allTimeNote": "3 dead or deleted character(s) across 5 tracked poe.ninja character(s) on this account, inferred from non-HC league rows, poe.ninja's deletable flag, or removal from the roster; timestamps, areas and causes of death are not exposed by poe.ninja.",
     "characters": [
       {
         "name": "earthfireice",
@@ -844,12 +864,12 @@
       }
     ],
     "current": {
-      "name": "im_hc_haha_no_die",
-      "class": "Titan",
-      "level": 42,
+      "name": "surprise_me_i_dare_thee",
+      "class": "Disciple of Varashta",
+      "level": 30,
       "createdAt": null,
       "status": "alive",
-      "note": "Current poe.ninja character · Level 42 Titan."
+      "note": "Current poe.ninja character · Level 30 Disciple of Varashta."
     }
   },
   "ladder": {
