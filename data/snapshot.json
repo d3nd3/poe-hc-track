@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-25T19:30:01Z",
+    "generatedAt": "2026-12-26T12:30:02Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -25,26 +25,26 @@
       "status": "alive",
       "class": "Martial Artist",
       "ascendancy": null,
-      "level": 51,
-      "lastSeen": "2026-12-25T09:35:03.258696Z",
+      "level": 53,
+      "lastSeen": "2026-12-25T21:46:36.203716Z",
       "deaths": 4,
       "attempts": 6,
       "build": [
         "Martial Artist",
         "HC SSF",
-        "Level 51",
+        "Level 53",
         "Rend"
       ],
       "characters": [
         {
           "name": "Vaelthakir",
-          "level": 51,
+          "level": 53,
           "class": "Martial Artist",
           "hc": true,
           "current": true,
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
-          "updated": "2026-12-25T09:35:03.258696Z",
+          "updated": "2026-12-25T21:46:36.203716Z",
           "eligibility": "listed",
           "status": "alive",
           "confirmed": false,
@@ -65,7 +65,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-18T17:36:35.809214Z",
-          "eligibility": "listed",
+          "eligibility": "belowCutoff",
           "status": "alive",
           "confirmed": false,
           "skills": [
@@ -139,8 +139,8 @@
       "portrait": "assets/img/monk.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/4lfalfa-4706",
       "danger": 58,
-      "quip": "Level 51 Martial Artist. 21 levels ahead.",
-      "notes": "Current character (poe.ninja last logged in): Level 51 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 alive in HC SSF (Vaelthakir (51), Drevazhen (33)); 4 dead or deleted (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
+      "quip": "Level 53 Martial Artist. 23 levels ahead.",
+      "notes": "Current character (poe.ninja last logged in): Level 53 Martial Artist. 829 life · 778 ES · 308 mana · 160 armour · 17% block · 59% / 75% / 58% / 6% resists. Roster of 6 poe.ninja-indexed characters: 2 alive in HC SSF (Vaelthakir (53), Drevazhen (33)); 4 dead or deleted (Drevakthar (31), Drevakhai (4), Drevokhan (3), Drevakhor (3)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
       "sheet": {
         "attributes": "57 / 64 / 36",
         "movementSpeed": "97%",
@@ -674,7 +674,7 @@
         }
       ],
       "current": true,
-      "profileUpdatedAt": "2026-12-25T09:35:03.258696Z",
+      "profileUpdatedAt": "2026-12-25T21:46:36.203716Z",
       "survivalRate": 0.33
     },
     {
@@ -697,7 +697,7 @@
       "portrait": "assets/img/sorceress.webp",
       "profileUrl": "https://poe.ninja/poe2/profile/d3nd3-3053",
       "danger": 53,
-      "quip": "Level 30 Disciple of Varashta. 21 levels behind.",
+      "quip": "Level 30 Disciple of Varashta. 23 levels behind.",
       "notes": "Current character (poe.ninja last logged in): Level 30 Disciple of Varashta. Roster of 5 poe.ninja-indexed characters: 2 alive in HC SSF (surprise_me_i_dare_thee (30), im_hc_haha_no_die (42)); 3 dead or deleted (silly_quest_explosion (32), earthfireice (47), from_the_grave_lulxd (44)) — inferred from non-HC SSF Conquerors rows, poe.ninja's deletable flag, or removal from the roster.",
       "current": true,
       "account": "d3nd3#3053",
@@ -717,7 +717,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-25T17:06:35.805447Z",
-          "eligibility": "listed",
+          "eligibility": "belowCutoff",
           "status": "alive",
           "confirmed": false,
           "skills": [
@@ -737,7 +737,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-24T16:59:49.303836Z",
-          "eligibility": "listed",
+          "eligibility": "belowCutoff",
           "status": "alive",
           "confirmed": false,
           "skills": [
@@ -757,7 +757,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-23T12:20:55.708665Z",
-          "eligibility": "listed",
+          "eligibility": "belowCutoff",
           "status": "dead",
           "confirmed": true,
           "deletable": true,
@@ -777,7 +777,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-21T18:04:06.389823Z",
-          "eligibility": "listed",
+          "eligibility": "belowCutoff",
           "status": "dead",
           "confirmed": true,
           "deletable": true,
@@ -796,7 +796,7 @@
           "league": "HC SSF Conquerors of Wraeclast",
           "leagueSlug": "conquerorsofwraeclasthcssf",
           "updated": "2026-12-24T16:59:49.182555Z",
-          "eligibility": "listed",
+          "eligibility": "belowCutoff",
           "status": "dead",
           "confirmed": true,
           "deletable": true,
@@ -873,22 +873,22 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-25T19:30:33Z",
+    "generatedAt": "2026-12-26T12:30:28Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
     "topClass": "Witch",
     "cutoffLevel": 90,
     "medianLevel": 93,
-    "meanLevel": 92.9,
+    "meanLevel": 93.2,
     "bins": [
       {
         "level": 90,
-        "count": 743
+        "count": 724
       },
       {
         "level": 95,
-        "count": 252
+        "count": 271
       },
       {
         "level": 100,
@@ -898,43 +898,43 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 290
+        "count": 293
       },
       {
         "class": "Duelist",
-        "count": 177
+        "count": 180
       },
       {
         "class": "Witch",
-        "count": 150
+        "count": 144
       },
       {
         "class": "Sorceress",
-        "count": 119
+        "count": 120
       },
       {
         "class": "Monk",
-        "count": 101
+        "count": 99
       },
       {
         "class": "Shadow",
-        "count": 56
+        "count": 54
       },
       {
         "class": "Mercenary",
-        "count": 38
+        "count": 43
       },
       {
         "class": "Huntress",
-        "count": 33
-      },
-      {
-        "class": "Ranger",
-        "count": 18
+        "count": 32
       },
       {
         "class": "Druid",
-        "count": 17
+        "count": 19
+      },
+      {
+        "class": "Ranger",
+        "count": 15
       },
       {
         "class": "Witchb",
