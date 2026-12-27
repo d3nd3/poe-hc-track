@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T21:50:02Z",
+  "generatedAt": "2026-12-27T06:35:01Z",
   "tracker": {
     "version": 1,
     "startedAt": "2026-12-20T11:34:14Z",
-    "lastCheckedAt": "2026-12-25T21:50:02Z",
-    "lastChangeAt": "2026-12-25T21:50:02Z",
-    "lastEventAt": "2026-12-25T21:50:02Z",
-    "pollCount": 1568,
+    "lastCheckedAt": "2026-12-27T06:35:01Z",
+    "lastChangeAt": "2026-12-27T06:35:01Z",
+    "lastEventAt": "2026-12-27T06:35:01Z",
+    "pollCount": 1961,
     "pollIntervalMinutes": 5,
     "accounts": {
       "rival": "4lfalfa-4706",
       "taste": "d3nd3-3053"
     },
-    "eventCount": 31,
-    "snapshotCount": 24
+    "eventCount": 32,
+    "snapshotCount": 25
   },
   "current": {
     "rival": {
@@ -39,7 +39,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "updated": "2026-12-25T17:06:35.805447Z",
-      "deletable": false
+      "deletable": true
     }
   },
   "accounts": {
@@ -237,7 +237,7 @@
         "leagueSlug": "conquerorsofwraeclasthcssf",
         "updated": "2026-12-25T17:06:35.805447Z",
         "eligibility": "belowCutoff",
-        "deletable": false,
+        "deletable": true,
         "skills": [
           "Arc",
           "Orb of Storms",
@@ -258,7 +258,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 4,
       "lastLevel": 4,
       "lastClass": "Monk",
@@ -275,7 +275,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -292,7 +292,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 31,
       "lastLevel": 31,
       "lastClass": "Warbringer",
@@ -309,7 +309,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 33,
       "lastLevel": 33,
       "lastClass": "Martial Artist",
@@ -326,7 +326,7 @@
       "league": "SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclastssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 3,
       "lastLevel": 3,
       "lastClass": null,
@@ -343,7 +343,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 27,
       "lastLevel": 53,
       "lastClass": "Martial Artist",
@@ -360,7 +360,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 34,
       "lastLevel": 44,
       "lastClass": "Disciple of Varashta",
@@ -377,7 +377,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-20T11:34:14Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 42,
       "lastLevel": 42,
       "lastClass": "Titan",
@@ -394,7 +394,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-22T02:55:01Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 17,
       "lastLevel": 47,
       "lastClass": "Disciple of Varashta",
@@ -411,7 +411,7 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-23T17:40:01Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 1,
       "lastLevel": 32,
       "lastClass": "Disciple of Varashta",
@@ -428,11 +428,11 @@
       "league": "HC SSF Conquerors of Wraeclast",
       "leagueSlug": "conquerorsofwraeclasthcssf",
       "firstSeen": "2026-12-25T17:10:01Z",
-      "lastSeen": "2026-12-25T21:50:02Z",
+      "lastSeen": "2026-12-27T06:35:01Z",
       "firstLevel": 30,
       "lastLevel": 30,
       "lastClass": "Disciple of Varashta",
-      "status": "alive",
+      "status": "dead",
       "currentSeen": true,
       "updated": "2026-12-25T17:06:35.805447Z"
     }
@@ -840,6 +840,19 @@
       "class": "Martial Artist",
       "summary": "Vaelthakir reached level 53 (Martial Artist)",
       "snapshotId": 24
+    },
+    {
+      "id": 32,
+      "at": "2026-12-27T06:35:01Z",
+      "account": "taste",
+      "type": "character_died",
+      "character": "surprise_me_i_dare_thee",
+      "league": "HC SSF Conquerors of Wraeclast",
+      "level": 30,
+      "previousLevel": 30,
+      "class": "Disciple of Varashta",
+      "summary": "surprise_me_i_dare_thee died in HC SSF (Lv 30 Disciple of Varashta) — poe.ninja marks the character deletable",
+      "snapshotId": 25
     }
   ],
   "snapshots": [
@@ -2353,6 +2366,81 @@
           "hc": false,
           "current": false,
           "deletable": false,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "at": "2026-12-27T06:35:01Z",
+      "account": "taste",
+      "trigger": "character_died",
+      "current": {
+        "key": "conquerorsofwraeclasthcssf:surprise_me_i_dare_thee",
+        "name": "surprise_me_i_dare_thee",
+        "level": 30,
+        "class": "Disciple of Varashta",
+        "current": true,
+        "hc": true,
+        "league": "HC SSF Conquerors of Wraeclast",
+        "leagueSlug": "conquerorsofwraeclasthcssf",
+        "updated": "2026-12-25T17:06:35.805447Z",
+        "deletable": true
+      },
+      "characters": [
+        {
+          "name": "earthfireice",
+          "level": 47,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "from_the_grave_lulxd",
+          "level": 44,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "im_hc_haha_no_die",
+          "level": 42,
+          "class": "Titan",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": false,
+          "status": "alive"
+        },
+        {
+          "name": "silly_quest_explosion",
+          "level": 32,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": false,
+          "deletable": true,
+          "status": "dead"
+        },
+        {
+          "name": "surprise_me_i_dare_thee",
+          "level": 30,
+          "class": "Disciple of Varashta",
+          "league": "HC SSF Conquerors of Wraeclast",
+          "leagueSlug": "conquerorsofwraeclasthcssf",
+          "hc": true,
+          "current": true,
+          "deletable": true,
           "status": "dead"
         }
       ]
