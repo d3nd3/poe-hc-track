@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-31T20:30:01Z",
+    "generatedAt": "2026-12-31T21:00:01Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -285,7 +285,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-27T20:30:43.777Z",
+      "sheetFetchedAt": "2026-12-27T21:00:42.260Z",
       "gear": {
         "updatedAt": "2026-12-28T04:30:45.414532Z",
         "items": [
@@ -932,7 +932,7 @@
           }
         ]
       },
-      "sheetFetchedAt": "2026-12-31T05:31:24.571Z",
+      "sheetFetchedAt": "2026-12-31T06:01:22.497Z",
       "gear": {
         "updatedAt": "2026-12-30T01:32:42.23869Z",
         "items": [
@@ -1571,7 +1571,7 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-31T18:31:25Z",
+    "generatedAt": "2026-12-31T21:01:25Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
@@ -1582,11 +1582,11 @@
     "bins": [
       {
         "level": 90,
-        "count": 481
+        "count": 480
       },
       {
         "level": 95,
-        "count": 505
+        "count": 506
       },
       {
         "level": 100,
@@ -1596,19 +1596,19 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 276
+        "count": 278
       },
       {
         "class": "Duelist",
-        "count": 200
+        "count": 201
       },
       {
         "class": "Witch",
-        "count": 133
+        "count": 132
       },
       {
         "class": "Sorceress",
-        "count": 118
+        "count": 117
       },
       {
         "class": "Monk",
@@ -1620,7 +1620,7 @@
       },
       {
         "class": "Mercenary",
-        "count": 39
+        "count": 40
       },
       {
         "class": "Huntress",
@@ -1632,11 +1632,7 @@
       },
       {
         "class": "Druid",
-        "count": 18
-      },
-      {
-        "class": "Witchb",
-        "count": 1
+        "count": 17
       }
     ],
     "note": "Snapshot of the top 1,000 characters on the HC SSF Conquerors of Wraeclast ladder. The real ladder is longer; this is the visible portion."
