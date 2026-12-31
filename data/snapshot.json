@@ -4,7 +4,7 @@
     "league": "HC SSF Conquerors of Wraeclast",
     "leagueShort": "HC SSF",
     "leagueStart": "2026-12-11T19:00:00Z",
-    "generatedAt": "2026-12-31T06:00:01Z",
+    "generatedAt": "2026-12-31T08:30:01Z",
     "generatedBy": "poe.ninja profiles + official ladder snapshot (auto-sync)",
     "patch": "Conquerors of Wraeclast",
     "tagline": "HC SSF tracker for 4lfalfa and d3nd3.",
@@ -887,7 +887,7 @@
     }
   },
   "ladder": {
-    "generatedAt": "2026-12-31T06:00:48Z",
+    "generatedAt": "2026-12-31T08:30:49Z",
     "sampled": 1000,
     "topLevel": 100,
     "topName": "archoloswaitingroom",
@@ -898,11 +898,11 @@
     "bins": [
       {
         "level": 90,
-        "count": 503
+        "count": 502
       },
       {
         "level": 95,
-        "count": 483
+        "count": 484
       },
       {
         "level": 100,
@@ -912,11 +912,11 @@
     "classCounts": [
       {
         "class": "Warrior",
-        "count": 278
+        "count": 277
       },
       {
         "class": "Duelist",
-        "count": 197
+        "count": 199
       },
       {
         "class": "Witch",
@@ -928,11 +928,11 @@
       },
       {
         "class": "Monk",
-        "count": 112
+        "count": 113
       },
       {
         "class": "Shadow",
-        "count": 48
+        "count": 47
       },
       {
         "class": "Mercenary",
@@ -944,7 +944,7 @@
       },
       {
         "class": "Ranger",
-        "count": 22
+        "count": 21
       },
       {
         "class": "Druid",
